@@ -14,7 +14,7 @@
 
 ### 👋 Hi, I'm Shakil
 
-**Full-Stack Web Developer** · 4+ years shipping production Next.js & Node.js applications. Currently building scalable frontends at **GKC IT**.
+**Full-Stack Web Developer** · 2+ years with US-based companies shipping production Next.js & React applications. Currently a Front-End Developer at **SpaceCats Tech**.
 
 I care about clean architecture, smooth interactions, and shipping work that actually feels good to use.
 
@@ -26,7 +26,7 @@ I care about clean architecture, smooth interactions, and shipping work that act
 
 Web developer who treats the codebase like a product surface — modular, predictable, and fast. I think on paper, decompose features before I touch a keyboard, and obsess over the last 10% that turns a working UI into one that feels right.
 
-- 🔭 Currently building **scalable Next.js apps** at GKC IT — performance & DX initiatives
+- 🔭 Currently building **production Next.js apps** at SpaceCats Tech
 - 🛠️ Shipping a **3D-parallax portfolio** with Three.js, GSAP, and Framer Motion
 - 🎓 Studying **Machine Learning at Phitron** (Sem 3) + Anthropic LLM coursework
 - 📖 Sharpening fundamentals via **DSA + competitive programming** (188 solved across CF · CC · LC)

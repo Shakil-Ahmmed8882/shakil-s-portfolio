@@ -99,7 +99,7 @@ export const content = {
   experience: {
     eyebrow: "03 — Professional Journey",
     title: "Experience & milestones.",
-    subtitle: "Three companies. One year at GKC IT. Consistent delivery.",
+    subtitle: "Three companies. 2+ years with US-based teams.",
     timeline: {
       label: "Timeline",
     },

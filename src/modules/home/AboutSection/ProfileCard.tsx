@@ -21,8 +21,8 @@ const iconMap = {
 
 const skills = [
   "4+ years of experience",
-  "1+ yr at GKC IT — Frontend",
-  "SCIC — highest mark, year-long course",
+  "Front-End Developer at SpaceCats Tech",
+  "Complete Web Development — year-long course",
   "Advanced Full-Stack — 10+ technologies",
   "Data Structures & Algorithms certified",
   "Problem solver — 188+ solved",

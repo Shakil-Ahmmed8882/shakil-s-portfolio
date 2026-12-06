@@ -14,7 +14,7 @@ export const projects: TProject[] = [
     id: "rest-os",
     title: "RestOS — Restaurant OS",
     description:
-      "A full restaurant management & customer engagement platform: ordering with filters, blogs with Gemini AI descriptions, recipes, comments, role-based admin, and live order tracking.",
+      "A full restaurant management & customer engagement platform: ordering with filters, blogs, recipes, comments, role-based admin, and live order tracking.",
     tech: [
       "React",
       "Vite",
@@ -23,7 +23,6 @@ export const projects: TProject[] = [
       "Firebase",
       "Tailwind",
       "Framer Motion",
-      "Gemini AI",
     ],
     image: "/project-image/rest-os.png",
     live: "https://rest-os-client.vercel.app/",
