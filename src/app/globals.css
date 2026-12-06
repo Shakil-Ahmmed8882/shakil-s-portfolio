@@ -96,9 +96,46 @@
     overscroll-behavior-y: none;
   }
 
+  html.dark, html.dark body {
+    background: #0A0A0A url("/tile.svg") 0 0 repeat;
+  }
+
   ::selection {
     background: hsl(var(--accent-primary) / 0.25);
     color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .foam-card {
+    background: rgba(20, 20, 22, .9);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 20px;
+  }
+
+  .foam-card--dashed {
+    border-style: dashed;
+  }
+
+  .foam-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(244, 244, 245, .6);
+    font: 400 12px/1.2 var(--font-space-mono), ui-monospace, monospace;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+
+  .foam-eyebrow::before {
+    content: "";
+    flex: 0 0 34px;
+    height: 1px;
+    background: rgba(244, 244, 245, .5);
+  }
+
+  .font-ui-mono {
+    font-family: var(--font-space-mono), ui-monospace, monospace;
   }
 }
 

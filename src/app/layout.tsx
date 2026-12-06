@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk, Space_Mono } from "next/font/google";
 import { SmoothScrollProvider } from "@/modules/shared/scroll/SmoothScrollProvider";
-import { AmbientScene } from "@/modules/shared/background/AmbientScene";
 import { SocialBar } from "@/modules/shared/components/SocialBar";
 import { ClickRipple } from "@/modules/shared/effects/ClickRipple";
 import { DynamicFavicon } from "@/modules/shared/components/DynamicFavicon";
@@ -21,6 +20,13 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const spaceMono = Space_Mono({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-space-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: content.site.metaTitle,
   description: content.site.metaDescription,
@@ -33,16 +39,15 @@ export default function RootLayout(props: Props) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} dark`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${spaceMono.variable} dark`}
       suppressHydrationWarning
     >
       <body className="font-sans">
         <DynamicFavicon />
         <SmoothScrollProvider>
-          <AmbientScene />
           <SocialBar />
           <ClickRipple />
-          <div className="relative z-10">{children}</div>
+          <div className="relative z-10 overflow-x-clip">{children}</div>
           <Toaster position="bottom-right" theme="dark" />
         </SmoothScrollProvider>
       </body>
