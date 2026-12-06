@@ -10,16 +10,18 @@ import { ProfileSidebar } from "@/modules/shared/components/ProfileSidebar";
 export default function Page() {
   return (
     <main>
-      <NavbarLayout />
-      <div className="mx-auto xl:flex xl:items-start xl:gap-10 xl:max-w-[1440px] xl:px-6">
+      <div className="mx-auto xl:flex xl:min-h-screen xl:max-w-[1440px] xl:gap-10 xl:px-6">
         <ProfileSidebar />
-        <div className="flex-1 min-w-0">
-          <HomeLayout />
-          <SkillLayout />
-          <ExperienceLayout />
-          <ProjectsLayout />
-          <ContactLayout />
-          <FooterLayout />
+        <div className="min-w-0 flex-1">
+          <NavbarLayout />
+          <div className="mx-auto max-w-[1440px] px-4 md:px-6">
+            <HomeLayout />
+            <SkillLayout />
+            <ExperienceLayout />
+            <ProjectsLayout />
+            <ContactLayout />
+            <FooterLayout />
+          </div>
         </div>
       </div>
     </main>

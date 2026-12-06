@@ -15,7 +15,7 @@ export const NavbarContent = () => {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-[padding] duration-300",
+        "fixed inset-x-0 top-0 z-40 transition-[padding] duration-300 xl:sticky xl:inset-x-auto xl:top-0 xl:w-full xl:py-0",
         scrolled ? "py-0" : "py-4"
       )}
     >

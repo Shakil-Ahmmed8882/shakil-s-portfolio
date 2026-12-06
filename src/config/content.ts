@@ -35,6 +35,15 @@ export const content = {
     ],
   },
 
+  /** Profile sidebar */
+  sidebar: {
+    role: "Full-stack Developer",
+    statsLabel: "Years building and projects shipped",
+    navLabel: "Sections",
+    contactLabel: "Get in touch",
+    navItems: ["Profile", "Skills", "Experience", "Projects", "Contact"],
+  },
+
   /** Hero (home) */
   hero: {
     
@@ -141,6 +150,7 @@ export const content = {
     connectLabel: "Connect with me",
     rightsSuffix: "All rights reserved.",
   },
+
 
   /** Ghost watermark titles per section (cinematic background text) */
   ghost: {

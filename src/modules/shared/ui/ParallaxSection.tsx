@@ -46,22 +46,6 @@ export const ParallaxSection = (props: Props) => {
           },
         },
       );
-
-      gsap.fromTo(
-        inner,
-        { opacity: 0 },
-        {
-          opacity: 1,
-          duration: 0.7,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        },
-      );
     });
 
     return () => ctx.revert();
@@ -85,7 +69,7 @@ export const ParallaxSection = (props: Props) => {
       >
         {ghostTitle}
       </span>
-      <div ref={innerRef} className="relative opacity-0 px-3 md:px-0">
+      <div ref={innerRef} className="relative px-3 md:px-0">
         {children}
       </div>
     </section>

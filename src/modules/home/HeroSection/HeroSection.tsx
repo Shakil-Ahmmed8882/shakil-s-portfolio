@@ -76,24 +76,6 @@ export const HeroSection = () => {
     >
       <ParallaxGalleryBackground heroRef={rootRef} />
 
-      {/* Soft accent spotlight — fixed to the viewport, bleeds far beyond
-          any container max-width on every axis. Sits between the gallery
-          and the foreground content. */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed"
-        style={{
-          top: "-30vh",
-          right: "-30vw",
-          width: "120vw",
-          height: "120vh",
-          background:
-            "radial-gradient(circle at 70% 30%, hsl(var(--accent-primary)/0.18) 0%, hsl(var(--accent-primary)/0.06) 35%, transparent 65%)",
-          filter: "blur(60px)",
-          zIndex: 0,
-        }}
-      />
-
       <ScrollHint heroRef={rootRef} />
 
       <div className="relative z-10 px-3 md:px-6 lg:container">

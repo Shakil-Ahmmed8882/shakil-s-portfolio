@@ -2,7 +2,11 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { TCommonProps } from "@/types/global.type";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const SmoothScrollProvider = (props: TCommonProps) => {
   const { children } = props;
@@ -17,12 +21,11 @@ export const SmoothScrollProvider = (props: TCommonProps) => {
       lerp: 0.08,
     });
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const updateLenis = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
 
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -39,7 +42,7 @@ export const SmoothScrollProvider = (props: TCommonProps) => {
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(updateLenis);
       document.removeEventListener("click", handleAnchorClick);
       lenis.destroy();
     };
