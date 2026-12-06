@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Preview pending">
+  <rect width="1200" height="675" fill="#101820"/>
+  <rect x="80" y="70" width="1040" height="535" rx="28" fill="#18232c" stroke="#38505a" stroke-width="3"/>
+  <rect x="80" y="70" width="1040" height="70" rx="28" fill="#24343e"/>
+  <circle cx="125" cy="105" r="9" fill="#38bccc"/><circle cx="156" cy="105" r="9" fill="#4b6b73"/><circle cx="187" cy="105" r="9" fill="#4b6b73"/>
+  <rect x="130" y="188" width="250" height="34" rx="10" fill="#38505a"/>
+  <rect x="130" y="248" width="940" height="110" rx="16" fill="#24343e"/>
+  <rect x="130" y="382" width="290" height="160" rx="16" fill="#24343e"/>
+  <rect x="455" y="382" width="290" height="160" rx="16" fill="#24343e"/>
+  <rect x="780" y="382" width="290" height="160" rx="16" fill="#24343e"/>
+  <text x="600" y="330" fill="#9bafb6" font-family="sans-serif" font-size="28" text-anchor="middle">Preview pending</text>
+</svg>

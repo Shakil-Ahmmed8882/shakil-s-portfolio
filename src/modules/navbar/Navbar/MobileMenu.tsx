@@ -14,10 +14,10 @@ export const MobileMenu = () => {
   const pathname = usePathname();
 
   return (
-    <div className="md:hidden flex items-center gap-1">
+    <div className="lg:hidden flex items-center gap-1">
       <ThemeToggle />
       <button
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full glass text-muted-foreground hover:text-foreground transition-colors"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full glass text-muted-foreground hover:text-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         aria-label="Toggle menu"
         onClick={() => setOpen(!open)}
       >
@@ -60,6 +60,7 @@ export const MobileMenu = () => {
                   </span>
                 </a>
               ))}
+              <a href={pathname === "/me" ? "/#contact" : "#contact"} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-sm text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{content.navbar.ctaLabel}</a>
               <a href="/me" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-sm text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{content.navbar.meLabel}</a>
             </nav>
           </motion.div>

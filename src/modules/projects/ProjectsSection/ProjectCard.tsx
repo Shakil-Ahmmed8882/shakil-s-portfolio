@@ -9,7 +9,8 @@ import { content } from "@/config/content";
 
 type Props = { project: TProject; index: number; layout?: "vertical" | "horizontal" };
 export const ProjectCard = ({ project, index, layout = "vertical" }: Props) => {
-  const [active, setActive] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [4, -4]), { stiffness: 120, damping: 25 });
@@ -32,15 +33,15 @@ export const ProjectCard = ({ project, index, layout = "vertical" }: Props) => {
     <motion.article tabIndex={0} aria-label={project.title}
       initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, delay: Math.min(index, 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") setActive(true); }}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
       onPointerMove={onMove}
-      onPointerLeave={() => { setActive(false); mx.set(0); my.set(0); }}
-      onFocus={() => setActive(true)}
-      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(false); }}
+      onPointerLeave={() => { setHovered(false); mx.set(0); my.set(0); }}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
       style={{ rotateX: rx, rotateY: ry }}
       className={`glass-card group flex h-full min-w-0 gap-5 rounded-2xl p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${layout === "horizontal" ? "flex-col md:flex-row md:items-center" : "flex-col"}`}
     >
-      <div className={layout === "horizontal" ? "w-full shrink-0 md:w-[38%]" : "w-full"}><ProjectPreview project={project} active={active} /></div>
+      <div className={layout === "horizontal" ? "w-full shrink-0 md:w-[38%]" : "w-full"}><ProjectPreview project={project} active={hovered || focused} /></div>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <span className="w-fit rounded-full border border-primary/30 px-2.5 py-1 text-[10px] uppercase tracking-wider text-primary">{project.label}</span>
         <h3 className="font-display text-xl font-semibold tracking-tight">{project.title}</h3>

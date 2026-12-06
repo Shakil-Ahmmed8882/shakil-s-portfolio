@@ -11,7 +11,7 @@ export const NavLink = (props: Props) => {
   const { id, label } = props;
   const { active } = useNavbarSelector();
   const pathname = usePathname();
-  const isActive = active === id;
+  const isActive = pathname !== "/me" && active === id;
 
   return (
     <a

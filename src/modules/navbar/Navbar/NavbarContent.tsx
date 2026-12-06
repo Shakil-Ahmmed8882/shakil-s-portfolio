@@ -46,7 +46,7 @@ export const NavbarContent = () => {
           </a>
 
           {/* desktop nav */}
-          <nav className="hidden md:flex items-center gap-0.5">
+          <nav className="hidden lg:flex items-center gap-0.5">
             {links.map((l) => (
               <NavLink key={l.id} id={l.id} label={l.label} />
             ))}
@@ -54,7 +54,7 @@ export const NavbarContent = () => {
           </nav>
 
           {/* right controls */}
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <ThemeToggle />
             <a
               href={pathname === "/me" ? `/${ctaHref}` : ctaHref}
