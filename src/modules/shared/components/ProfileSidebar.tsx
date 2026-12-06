@@ -4,11 +4,19 @@ import { useEffect, useState } from "react";
 import { content } from "@/config/content";
 import { SidebarNav } from "./profile-sidebar/SidebarNav";
 import { SidebarSocials } from "./profile-sidebar/SidebarSocials";
+import { ProfileSidebarV4 } from "./profile-sidebar/ProfileSidebarV4";
 import Image from "next/image";
 import { ArrowDownToLine, ArrowUpRight, Mail, MapPin } from "lucide-react";
 import type { VariantName } from "@/config/variants";
 
-export const ProfileSidebar = ({ variant = "base", isMe = false }: { variant?: VariantName; isMe?: boolean }) => {
+type ProfileSidebarProps = { variant?: VariantName; isMe?: boolean };
+
+export const ProfileSidebar = (props: ProfileSidebarProps) => {
+  if (props.variant === "v4") return <ProfileSidebarV4 isMe={props.isMe ?? false} />;
+  return <ProfileSidebarBase {...props} />;
+};
+
+const ProfileSidebarBase = ({ variant = "base", isMe = false }: ProfileSidebarProps) => {
   const [showPhoto, setShowPhoto] = useState(isMe);
 
   useEffect(() => {
