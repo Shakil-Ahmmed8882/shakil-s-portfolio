@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Facebook, Mail } from "lucide-react";
+import { Github, Linkedin, Facebook, Mail, MessageCircle, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { socialLinks } from "@/modules/shared/data/socials";
 
@@ -9,6 +9,8 @@ const iconMap = {
   linkedin: Linkedin,
   facebook: Facebook,
   email: Mail,
+  whatsapp: MessageCircle,
+  x: X,
 };
 
 export const SocialBar = () => {
@@ -20,7 +22,7 @@ export const SocialBar = () => {
       className="hidden lg:flex xl:hidden fixed left-5 bottom-0 z-30 flex-col items-center gap-3 pb-8"
       aria-label="Social links"
     >
-      {socialLinks.map((s, i) => {
+      {socialLinks.filter((s) => s.href).map((s, i) => {
         const Icon = iconMap[s.id];
         return (
           <motion.a

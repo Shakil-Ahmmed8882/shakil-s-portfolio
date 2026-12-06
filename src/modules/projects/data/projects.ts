@@ -1,92 +1,17 @@
 export type TProject = {
-  id: string;
-  title: string;
-  description: string;
-  tech: string[];
-  image?: string;
-  live?: string;
-  repo?: string;
-  accent: "purple" | "blue" | "pink";
+  id: string; title: string; label: "Company project" | "Client project" | "Personal project" | "Course project" | "In development";
+  description: string; contribution?: string; tech: string[]; image?: string; preview?: string;
+  live?: string; demo?: string; video?: string; repo?: string; serverRepo?: string; api?: string;
 };
-
 export const projects: TProject[] = [
-  {
-    id: "rest-os",
-    title: "RestOS — Restaurant OS",
-    description:
-      "A full restaurant management & customer engagement platform: ordering with filters, blogs, recipes, comments, role-based admin, and live order tracking.",
-    tech: [
-      "React",
-      "Vite",
-      "Redux Toolkit",
-      "React Query",
-      "Firebase",
-      "Tailwind",
-      "Framer Motion",
-    ],
-    image: "/project-image/rest-os.png",
-    live: "https://rest-os-client.vercel.app/",
-    repo: "https://github.com/Shakil-Ahmmed8882/RestOS",
-    accent: "purple",
-  },
-  {
-    id: "help-tech",
-    title: "HelpTech — Tech Insights Platform",
-    description:
-      "Community platform for tech tips and tutorials with rich-text posts, premium content via payments, upvotes, comments, following, and JWT-based auth.",
-    tech: [
-      "Next.js",
-      "NextUI",
-      "React Query",
-      "React Hook Form",
-      "Zod",
-      "Tailwind",
-      "JWT",
-      "SSL Payment",
-    ],
-    image: "/project-image/help-tech.png",
-    live: "https://help-tech-client.vercel.app/",
-    repo: "https://github.com/Shakil-Ahmmed8882/HelpTech-frontend-",
-    accent: "blue",
-  },
-  {
-    id: "plan-pixel",
-    title: "Plan Pixel — Team Workspace",
-    description:
-      "Realtime task and team collaboration app with Stripe billing, live updates over sockets, and a clean dashboard for planning and tracking work.",
-    tech: [
-      "Next.js",
-      "React Query",
-      "Ably",
-      "Socket.IO",
-      "Stripe",
-      "Firebase",
-      "Ant Design",
-      "Tailwind",
-    ],
-    image: "/project-image/plan-pixel.jpeg",
-    live: "https://plan-pixel.vercel.app/",
-    repo: "https://github.com/Shakil-Ahmmed8882/Plan-pixel-client",
-    accent: "pink",
-  },
-  {
-    id: "acc",
-    title: "ACC — Marketing & Booking Site",
-    description:
-      "A polished marketing site with smooth scroll, motion-rich sections, secure auth, transactional emails, and Cloudinary-backed media.",
-    tech: [
-      "Next.js",
-      "MongoDB",
-      "NextAuth",
-      "Cloudinary",
-      "Nodemailer",
-      "Framer Motion",
-      "Lenis",
-      "Tailwind",
-    ],
-    image: "/project-image/acc.png",
-    live: "https://acc1952.com/",
-    repo: "https://github.com/Shakil-Ahmmed8882/acc-project",
-    accent: "purple",
-  },
+  { id: "metro", title: "Metro Hospitality", label: "Company project", description: "Guest check-in and stay portal with a direct-booking site. I built check-in v2 with document verification and e-signature, maintenance requests with camera upload, payment layouts, late-payment rules, coupons, discounts and checkout price details.", contribution: "Co-built the add-on store.", tech: ["Next.js", "React", "TypeScript"], live: "https://metrohospitality.com/", demo: "https://drive.google.com/file/d/1P-GyjhCCrO1MCd4NiAH9nNTJgigzZLpX/view?usp=sharing" },
+  { id: "ourown", title: "OurOwn", label: "Company project", description: "Community platform with feeds, reactions, threaded replies, communities, events, jobs, housing, marketplace and reels.", contribution: "About 73% of front-end commits.", tech: ["React", "TypeScript"], live: "https://www.joinourown.com/feeds", demo: "https://drive.google.com/file/d/1i2dkNFcBWePpNbm-PrElLRHSzKtLSLhp/view?usp=sharing" },
+  { id: "hotel-ops", title: "Hotel Operations Platform", label: "Company project", description: "Internal hotel operations UI for scheduling, attendance, tasks, supplies, role-based access and vendor bidding. Includes an AI assistant widget UI.", contribution: "Largest front-end contributor, about 46%.", tech: ["Next.js", "React", "TypeScript"] },
+  { id: "tfood", title: "T-Food", label: "Client project", description: "Multi-restaurant ordering platform with admin, customer and shop-owner roles, orders, menus, dashboards, analytics and points.", contribution: "Built the front end and back end from scratch with one teammate; about 70–80% of the launched version.", tech: ["Full stack", "Role-based auth"], live: "https://tfoodbd.com", repo: "https://github.com/Shakil-Ahmmed8882/tfood-client", serverRepo: "https://github.com/Shakil-Ahmmed8882/tfood-server" },
+  { id: "content-automation", title: "Content Automation", label: "Personal project", description: "Write a post once and publish it to LinkedIn and a Facebook Page through a BullMQ / Redis queue with retries.", contribution: "Solo build: about 54 endpoints, AES-256-GCM token encryption and 12 end-to-end tests.", tech: ["BullMQ", "Redis", "AES-256-GCM"], live: "https://content-automation-frontend-ten.vercel.app", video: "https://www.youtube.com/watch?v=rs4ySp01_gM", repo: "https://github.com/Shakil-Ahmmed8882/content-automation-frontend", serverRepo: "https://github.com/Shakil-Ahmmed8882/content-automation-backend" },
+  { id: "rest-os", title: "RestOS", label: "Personal project", description: "Restaurant management with menus, ordering, role-based admin, order tracking and analytics. Payments use a sandbox.", contribution: "Solo build: about 90 routes across 15 modules.", tech: ["React", "Vite", "Redux Toolkit", "React Query", "Firebase", "Tailwind", "Framer Motion", "Express", "MongoDB", "Mongoose", "Cloudinary", "SSLCommerz sandbox"], image: "/project-image/rest-os.png", live: "https://rest-os-client.vercel.app/", repo: "https://github.com/Shakil-Ahmmed8882/RestOS", serverRepo: "https://github.com/Shakil-Ahmmed8882/RestOs-server" },
+  { id: "acc", title: "ACC", label: "Client project", description: "Brand site with catalog, authentication and an admin area.", contribution: "Main contributor in a three-person team (261 commits).", tech: ["Next.js", "MongoDB", "NextAuth", "Cloudinary", "Tailwind"], image: "/project-image/acc.png", live: "https://acc1952.com", repo: "https://github.com/Shakil-Ahmmed8882/acc-project" },
+  { id: "fixitnow", title: "FixItNow", label: "Course project", description: "Technician booking app with admin, customer and technician dashboards, booking status flow, Stripe Checkout with webhook and Zod validation.", contribution: "Solo build: about 35 endpoints.", tech: ["Stripe Checkout", "Zod"], live: "", repo: "https://github.com/Shakil-Ahmmed8882/fix-mate-frontend", serverRepo: "https://github.com/Shakil-Ahmmed8882/fix-mate", api: "https://fixmate-backend-hazel.vercel.app" },
+  { id: "help-tech", title: "HelpTech", label: "Course project", description: "Tech tips community with rich-text posts, upvotes, comments, following, premium content and JWT authentication.", contribution: "Solo course project.", tech: ["Next.js", "React Query", "Zod", "JWT"], image: "/project-image/help-tech.png", live: "https://help-tech-client.vercel.app/", repo: "https://github.com/Shakil-Ahmmed8882/HelpTech-frontend-", serverRepo: "https://github.com/Shakil-Ahmmed8882/HelpTech-backend" },
+  { id: "thakiba", title: "Thakiba", label: "In development", description: "A booking product being built with a partner. It has not launched.", tech: [] },
 ];

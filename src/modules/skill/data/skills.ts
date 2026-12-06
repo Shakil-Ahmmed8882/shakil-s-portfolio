@@ -1,20 +1,35 @@
-export type TSkill = {
-  name: string;
-  icon: string;
-  darkIcon?: string;
-};
-
+export type TSkill = { name: string; group: string; icon?: string; darkIcon?: string; note?: string };
+export const skillGroups = ["AI-powered workflow", "Front end", "Back end", "Databases", "Tools", "Foundations", "Learning now"] as const;
 export const skills: TSkill[] = [
-  { name: "Next.js",     icon: "/skill-icons/nextJs.png" },
-  { name: "React",       icon: "/skill-icons/react.png" },
-  { name: "Redux",       icon: "/skill-icons/redux.png" },
-  { name: "TypeScript",  icon: "/skill-icons/typescript.png" },
-  { name: "Tailwind CSS", icon: "/skill-icons/tailwind.png" },
-  { name: "Node.js",     icon: "/skill-icons/node.png" },
-  { name: "Express.js",  icon: "/skill-icons/expressJs.png", darkIcon: "/skill-icons/expressjsWhite.png" },
-  { name: "PostgreSQL",  icon: "/skill-icons/postgreSQL.png" },
-  { name: "Prisma",      icon: "/skill-icons/prismaorm.png" },
-  { name: "MongoDB",     icon: "/skill-icons/mongodb.png" },
-  { name: "Mongoose",    icon: "/skill-icons/mongoose.png" },
-  { name: "C / C++",     icon: "/skill-icons/c-c++.png" },
+  { name: "Claude Code", group: "AI-powered workflow" },
+  { name: "Codex", group: "AI-powered workflow" },
+  { name: "Spec-driven planning", group: "AI-powered workflow" },
+  { name: "Automated testing", group: "AI-powered workflow" },
+  { name: "Next.js", group: "Front end", icon: "/skill-icons/nextJs.png" },
+  { name: "React", group: "Front end", icon: "/skill-icons/react.png" },
+  { name: "Redux", group: "Front end", icon: "/skill-icons/redux.png" },
+  { name: "TypeScript", group: "Front end", icon: "/skill-icons/typescript.png" },
+  { name: "Tailwind CSS", group: "Front end", icon: "/skill-icons/tailwind.png" },
+  { name: "Figma-to-code", group: "Front end" },
+  { name: "React Query", group: "Front end" },
+  { name: "Zod", group: "Front end" },
+  { name: "Node.js", group: "Back end", icon: "/skill-icons/node.png" },
+  { name: "Express.js", group: "Back end", icon: "/skill-icons/expressJs.png", darkIcon: "/skill-icons/expressjsWhite.png" },
+  { name: "REST APIs", group: "Back end" },
+  { name: "JWT auth", group: "Back end" },
+  { name: "Role-based access", group: "Back end" },
+  { name: "Stripe Checkout", group: "Back end" },
+  { name: "BullMQ / Redis queues", group: "Back end" },
+  { name: "PostgreSQL", group: "Databases", icon: "/skill-icons/postgreSQL.png" },
+  { name: "Prisma", group: "Databases", icon: "/skill-icons/prismaorm.png" },
+  { name: "Drizzle", group: "Databases" },
+  { name: "MongoDB", group: "Databases", icon: "/skill-icons/mongodb.png" },
+  { name: "Mongoose", group: "Databases", icon: "/skill-icons/mongoose.png" },
+  { name: "Git & GitHub", group: "Tools" },
+  { name: "Docker", group: "Tools", note: "Practice project" },
+  { name: "Vitest", group: "Tools" },
+  { name: "C / C++", group: "Foundations", icon: "/skill-icons/c-c++.png" },
+  { name: "Data structures & algorithms", group: "Foundations" },
+  { name: "LLM apps and RAG", group: "Learning now", note: "Exploring at a basic level" },
+  { name: "Scalable PostgreSQL", group: "Learning now", note: "In progress" },
 ];

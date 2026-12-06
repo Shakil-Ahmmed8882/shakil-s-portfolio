@@ -28,6 +28,7 @@ export const ProfileSidebar = () => (
       </div>
 
       <SidebarNav />
+      <a href="/me" className="profile-sidebar-nav-link mx-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{content.navbar.meLabel}</a>
 
       <SidebarActions />
 

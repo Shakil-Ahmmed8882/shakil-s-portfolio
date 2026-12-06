@@ -63,7 +63,7 @@ export const ExperienceTimelineSection = () => {
                   className="font-display text-base font-bold tabular-nums"
                   style={{ color: "hsl(var(--accent-primary))" }}
                 >
-                  {totalProblemsSolved}+
+                  {totalProblemsSolved}
                 </span>{" "}
                 {t.cp.solvedSuffix}
               </span>

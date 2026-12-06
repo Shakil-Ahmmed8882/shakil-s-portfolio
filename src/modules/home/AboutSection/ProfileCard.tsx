@@ -5,8 +5,9 @@ import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Github, Linkedin, Facebook, Mail } from "lucide-react";
+import { Github, Linkedin, Facebook, Mail, MessageCircle, X } from "lucide-react";
 import { socialLinks } from "@/modules/shared/data/socials";
+import { content } from "@/config/content";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -17,16 +18,9 @@ const iconMap = {
   linkedin: Linkedin,
   facebook: Facebook,
   email: Mail,
+  whatsapp: MessageCircle,
+  x: X,
 };
-
-const skills = [
-  "4+ years of experience",
-  "Front-End Developer at SpaceCats Tech",
-  "Complete Web Development — year-long course",
-  "Advanced Full-Stack — 10+ technologies",
-  "Data Structures & Algorithms certified",
-  "Problem solver — 188+ solved",
-];
 
 export const ProfileCard = () => {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -154,13 +148,13 @@ export const ProfileCard = () => {
 
           <div className="flex flex-col items-center text-center gap-1">
             <h3 className="font-display text-xl font-semibold tracking-tight">
-              Shakil Ahmmed
+              {content.site.name}
             </h3>
             <span
               className="text-[11px] uppercase tracking-[0.32em]"
               style={{ color: "hsl(var(--accent-primary))" }}
             >
-              Web Developer
+              {content.site.role}
             </span>
           </div>
         </div>
@@ -177,7 +171,7 @@ export const ProfileCard = () => {
 
         {/* Skills */}
         <ul className="flex flex-col gap-3">
-          {skills.map((s) => (
+          {content.about.profileFacts.map((s) => (
             <li
               key={s}
               data-skill
@@ -202,7 +196,7 @@ export const ProfileCard = () => {
             Connect
           </span>
           <div className="flex items-center gap-2.5">
-            {socialLinks.map((s, i) => {
+            {socialLinks.filter((s) => s.href).map((s, i) => {
               const Icon = iconMap[s.id];
               return (
                 <motion.a

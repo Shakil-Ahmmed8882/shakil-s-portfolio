@@ -1,165 +1,44 @@
-/**
- * ─────────────────────────────────────────────────────────────
- *  CENTRAL CONTENT CONFIG
- *  All page text (titles, descriptions, eyebrows, labels, copy)
- *  lives here. One place to maintain. No icons or images here —
- *  those stay with the data files (skills.ts, experiences.ts,
- *  projects.ts, socials.ts) so refactors don't move binaries.
- *
- *  Shape: each section is exactly one level of nesting.
- *  Nested groups are allowed only one level deep
- *  (e.g. experience.timeline, experience.certificates).
- * ─────────────────────────────────────────────────────────────
- */
-
+/** Shared public copy for the base layout and every variant. */
 export const content = {
-  /** Site-wide / metadata */
-  site: {
-    name: "Shakil Ahmmed",
-    metaTitle: "Shakil Ahmmed — Web Developer",
-    metaDescription:
-      "Full-stack developer with 4+ years experience building scalable, performant web applications.",
-  },
-
-  /** Top navigation */
-  navbar: {
-    logoLabel: "",
-    ctaLabel: "Contact",
-    ctaHref: "#contact",
-    links: [
-      { id: "home", label: "Home" },
-      { id: "about", label: "About" },
-      { id: "skills", label: "Skills" },
-      { id: "experience", label: "Experience" },
-      { id: "projects", label: "Projects" },
-    ],
-  },
-
-  /** Profile sidebar */
-  sidebar: {
-    role: "Full-stack Developer",
-    statsLabel: "Years building and projects shipped",
-    navLabel: "Sections",
-    contactLabel: "Get in touch",
-    navItems: ["Profile", "Skills", "Experience", "Projects", "Contact"],
-  },
-
-  /** Hero (home) */
+  site: { name: "Shakil Ahmmed", role: "AI-Powered Full-Stack Developer", headline: "AI-Powered Full-Stack Developer | Spec-Driven Planning & Execution, Automated Testing · High-Velocity Shipping", metaTitle: "Shakil Ahmmed - AI-Powered Full-Stack Developer", metaDescription: "AI-powered full-stack developer with 3+ years of hands-on experience building web applications." },
+  navbar: { logoLabel: "", ctaLabel: "Contact", ctaHref: "#contact", meLabel: "Learn more about me", links: [
+    { id: "home", label: "Home" }, { id: "about", label: "About" }, { id: "skills", label: "Skills" }, { id: "experience", label: "Experience" }, { id: "projects", label: "Projects" },
+  ] },
+  sidebar: { role: "AI-Powered Full-Stack Developer", statsLabel: "Hands-on experience and problems solved", navLabel: "Sections", contactLabel: "Get in touch", navItems: ["Profile", "Skills", "Experience", "Projects", "Contact"] },
   hero: {
-    
-    
-    title: "Building ",
-    titleAccent: "web apps",
-    description:
-      "Full-stack developer with 4+ years building scalable Next.js & Node.js apps. I care about clean architecture, smooth interactions, and shipping work that actually feels good to use.",
-    primaryCtaLabel: "See my work",
-    primaryCtaHref: "#projects",
-    secondaryCtaLabel: "Download Resume",
-    secondaryCtaHref: "/resume.pdf",
-    location: "Bangladesh · Remote-friendly",
-    yearsLabel: "Years building",
-    yearsValue: "4+",
-    projectsLabel: "Projects shipped",
-    projectsValue: "20+",
-    stackLabel: "Core stack",
-    stackValue: "Next.js · TS · Node",
+    title: "AI-Powered Full-Stack Developer", titleAccent: "Full-Stack Developer",
+    description: "I have 3+ years of hands-on experience building web apps across front end and back end. At SpaceCats Tech, I build production Next.js front ends for a US hospitality client. In client and personal projects, I build APIs, databases and payments. I plan with written specs, use Claude Code and Codex, and review and test the result.",
+    primaryCtaLabel: "Contact", primaryCtaHref: "#contact", secondaryCtaLabel: "Download Resume", secondaryCtaHref: "/resume.pdf",
+    location: "Chittagong, Bangladesh · Remote", yearsLabel: "Years hands-on", yearsValue: "3+", projectsLabel: "Problems solved", projectsValue: "188", stackLabel: "How I work", stackValue: "Plan · Build · Test · Ship",
   },
-
-  /** About / manifesto */
   about: {
-    eyebrow: "01 — Who I Am",
-    title: "My top",
-    titleAccent: "3 qualifications",
-    titleSuffix: "includes :",
-    qualificationOneLabel: "Communication & Collaboration",
-    qualificationOne:
-      "Communicated with 1,000+ individuals across global platforms (Clubhouse, HelloTalk, Duolingo). Worked across 3 companies, SCIC team, project clients and active developer networks.",
-    qualificationTwoLabel: "Problem Breakdown",
-    qualificationTwo:
-      "I think on paper. I decompose large features into smaller pieces. I strongly believe clarity is the key.",
-    qualificationThreeLabel: "Continuous Learning",
-    qualificationThree:
-      "My highest priority is investing in myself to produce high-quality output. Here's what's on my list now:",
-    learningPhitron:
-      "Phitron Machine Learning (3rd semester, after completing Data Structures, Algorithms & Problem Solving Club)",
-    learningBootcamp:
-      "Next-Level AI-driven Software Engineering Bootcamp and Anthropic academic courses for deeper LLM understanding",
-    learningFocus:
-      "Deep focus study sessions by Fahim Abdullah to learn complex things faster.",
+    eyebrow: "01 — Who I Am", title: "My top", titleAccent: "3 qualifications", titleSuffix: "include:",
+    qualificationOneLabel: "Communication & Collaboration", qualificationOne: "I work daily with designers, a tech lead, PM and QA in a remote Scrum team, and guide new front-end teammates and interns. I have spoken with 1,000+ people on Clubhouse, HelloTalk and Duolingo.",
+    qualificationTwoLabel: "Problem Breakdown", qualificationTwo: "I think on paper and split large features into small pieces. Clarity helps me build and test each part.",
+    qualificationThreeLabel: "Continuous Learning", qualificationThree: "I am exploring LLMs and RAG at a basic level, heading toward AI engineering.",
+    learningBootcamp: "Next Level AI-Driven Software Engineering Bootcamp (Programming Hero) — almost done.",
+    learningDatabase: "Scalable Databases with PostgreSQL (Stack Learner) — in progress.",
+    learningFocus: "Deep-focus study sessions by Fahim Abdullah.",
+    learningFinished: "Data Structures & Algorithms (Phitron, 2026) — completed.",
+    profileFacts: ["3+ years hands-on experience", "Front-End Developer at SpaceCats Tech", "Complete Web Development, year-long course", "Full-Stack track, 10+ technologies", "Data Structures & Algorithms, Certificate of Recognition", "Problem solver, 188 solved"],
   },
-
-  /** Skills */
-  skills: {
-    title: "Tech",
-    titleAccent: "Stack",
-    description: "Languages, frameworks, and tools I work with daily.",
+  skills: { title: "Tech", titleAccent: "Stack", description: "The tools I plan, build, test and ship with." },
+  experience: { eyebrow: "03 — Professional Journey", title: "Experience & milestones.", subtitle: "Front-end work on production teams, full-stack work in client and personal projects.", timeline: { label: "Timeline" }, certificates: { label: "Certificates", openOriginal: "Open original", close: "Close certificate" }, cp: { label: "Problem solving", solvedSuffix: "solved" } },
+  projects: { eyebrow: "04 — Selected Work", title: "Selected projects.", subtitle: "Company, client, personal and course work, with each contribution labelled.", caseStudyLabel: "project", liveLabel: "Live", repoLabel: "Code", demoLabel: "Demo", videoLabel: "Video", apiLabel: "API" },
+  contact: { eyebrow: "05 — Contact", title: "Say hello", subtitle: "I can help with full-stack web apps, production front ends and AI-assisted delivery.", emailLabel: "Email", formNameLabel: "Name", formEmailLabel: "Email", formMessageLabel: "Message", formNamePlaceholder: "Your name", formEmailPlaceholder: "you@domain.com", formMessagePlaceholder: "Tell me about your project, timeline, and goals…", formSubmitLabel: "Send message", formSendingLabel: "Sending…", formSuccess: "Thanks — I'll get back to you within a day or two.", formError: "Something went wrong. Please try again or email me directly." },
+  me: {
+    eyebrow: "Learn more about me", title: "The person behind the work", intro: "I build web applications and keep learning how to own the whole software lifecycle: planning, building, testing and shipping.",
+    blocks: [
+      { id: "work", title: "How I work", body: "I think on paper, write specs and break large features into smaller pieces. Clarity helps me decide what to build and how to check it." },
+      { id: "ai", title: "AI in my workflow", body: "I use Claude Code and Codex in a spec-driven workflow. I review what they produce and run typechecks, lint, unit tests and end-to-end tests on my own backend. I keep ownership of the result." },
+      { id: "learning", title: "Learning now", body: "I am exploring LLMs and RAG at a basic level, heading toward AI engineering. My AI-driven software engineering bootcamp is almost done, and I am studying scalable PostgreSQL." },
+      { id: "path", title: "How I got here", body: "I left school early and worked physical jobs before deciding to build a skill. Programming Hero courses in 2023 and 2024 helped me learn web development. I built projects, then moved into developer roles." },
+      { id: "beyond", title: "Beyond code", body: "I exercise, read and practise English. I have played a lot of cricket and enjoy drawing, small circuits, space and astronomy, psychology, general knowledge and habit building. I also teach my sister English." },
+      { id: "connection", title: "Communication", body: "I work in English with US teammates and have spoken with 1,000+ people through Clubhouse, HelloTalk and Duolingo." },
+    ], closing: "Say hello",
   },
-
-  /** Experience */
-  experience: {
-    eyebrow: "03 — Professional Journey",
-    title: "Experience & milestones.",
-    subtitle: "Three companies. 2+ years with US-based teams.",
-    timeline: {
-      label: "Timeline",
-    },
-    certificates: {
-      label: "Certificates",
-    },
-    cp: {
-      label: "Competitive Programming",
-      solvedSuffix: "solved",
-    },
-  },
-
-  /** Projects */
-  projects: {
-    eyebrow: "04 — Selected Work",
-    title: "My projects.",
-    subtitle: "A handful of things I've built, shipped, and shaped.",
-    caseStudyLabel: "case study",
-    liveLabel: "Live",
-    repoLabel: "Repo",
-  },
-
-  /** Contact */
-  contact: {
-    eyebrow: "05 — Contact",
-    title: "Say Hello",
-    subtitle:
-      "I'd love to hear about your next project. Drop a message and let's talk about how I can help bring your ideas to life.",
-    emailLabel: "Email",
-    formNameLabel: "Name",
-    formEmailLabel: "Email",
-    formMessageLabel: "Message",
-    formNamePlaceholder: "Your name",
-    formEmailPlaceholder: "you@domain.com",
-    formMessagePlaceholder: "Tell me about your project, timeline, and goals…",
-    formSubmitLabel: "Send message",
-    formSendingLabel: "Sending…",
-    formSuccess: "Thanks — I'll get back to you within a day or two.",
-    formError: "Something went wrong. Please try again or email me directly.",
-  },
-
-  /** Footer */
-  footer: {
-    tagline:
-      "Web developer with 4+ years of experience crafting scalable, performant applications across the full stack.",
-    yearsHighlight: "4+ years",
-    quickLinksLabel: "Quick Links",
-    connectLabel: "Connect with me",
-    rightsSuffix: "All rights reserved.",
-  },
-
-
-  /** Ghost watermark titles per section (cinematic background text) */
-  ghost: {
-    about: "Self",
-    skills: "Skills",
-    experience: "EX:",
-    projects: "WORKs",
-    contact: "Contact",
-  },
+  footer: { tagline: "AI-powered full-stack developer with 3+ years of hands-on experience building web applications.", yearsHighlight: "3+ years", quickLinksLabel: "Quick Links", connectLabel: "Connect with me", rightsSuffix: "All rights reserved." },
+  ghost: { about: "Self", skills: "Skills", experience: "EX:", projects: "WORKs", contact: "Contact", me: "ME" },
 } as const;
 
 export type TContent = typeof content;

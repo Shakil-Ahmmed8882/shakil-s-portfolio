@@ -1,4 +1,4 @@
-<!-- BANNER -->
+﻿<!-- BANNER -->
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=220&section=header&text=Shakil%20Ahmmed&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=Full-Stack%20Web%20Developer%20%E2%80%94%20Next.js%20%C2%B7%20Node.js%20%C2%B7%20TypeScript&descAlignY=60&descSize=16" alt="banner" />
 </p>
@@ -7,34 +7,34 @@
   <a href="https://www.linkedin.com/in/shakil--ahmmed/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="mailto:shakilahmmed8882@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
   <a href="https://github.com/Shakil-Ahmmed8882"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-  <img src="https://img.shields.io/badge/📍-Bangladesh%20·%20Remote--friendly-1f2937?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/ðŸ“-Bangladesh%20Â·%20Remote--friendly-1f2937?style=for-the-badge" />
 </p>
 
 ---
 
-### 👋 Hi, I'm Shakil
+### ðŸ‘‹ Hi, I'm Shakil
 
-**Full-Stack Web Developer** · 2+ years with US-based companies shipping production Next.js & React applications. Currently a Front-End Developer at **SpaceCats Tech**.
+**Full-Stack Web Developer** Â· 2+ years with US-based companies shipping production Next.js & React applications. Currently a Front-End Developer at **SpaceCats Tech**.
 
 I care about clean architecture, smooth interactions, and shipping work that actually feels good to use.
 
-📫 **shakilahmmed8882@gmail.com** &nbsp;·&nbsp; 📍 **Bangladesh (Remote-friendly)**
+ðŸ“« **shakilahmmed8882@gmail.com** &nbsp;Â·&nbsp; ðŸ“ **Bangladesh (Remote-friendly)**
 
 ---
 
-### 🧭 About Me
+### ðŸ§­ About Me
 
-Web developer who treats the codebase like a product surface — modular, predictable, and fast. I think on paper, decompose features before I touch a keyboard, and obsess over the last 10% that turns a working UI into one that feels right.
+Web developer who treats the codebase like a product surface â€” modular, predictable, and fast. I think on paper, decompose features before I touch a keyboard, and obsess over the last 10% that turns a working UI into one that feels right.
 
-- 🔭 Currently building **production Next.js apps** at SpaceCats Tech
-- 🛠️ Shipping a **3D-parallax portfolio** with Three.js, GSAP, and Framer Motion
-- 🎓 Studying **Machine Learning at Phitron** (Sem 3) + Anthropic LLM coursework
-- 📖 Sharpening fundamentals via **DSA + competitive programming** (188 solved across CF · CC · LC)
-- 🎯 Focused on: clean architecture, motion-driven UX, and AI-augmented workflows
+- ðŸ”­ Currently building **production Next.js apps** at SpaceCats Tech
+- ðŸ› ï¸ Shipping a **3D-parallax portfolio** with Three.js, GSAP, and Framer Motion
+- ðŸŽ“ Exploring LLM applications and RAG at a basic level
+- ðŸ“– Sharpening fundamentals via **DSA + competitive programming** (188 solved across CF Â· CC Â· LC)
+- ðŸŽ¯ Focused on: clean architecture, motion-driven UX, and AI-augmented workflows
 
 ---
 
-### 🧰 Tech Stack
+### ðŸ§° Tech Stack
 
 **Frontend**
 <p>
@@ -69,7 +69,7 @@ Web developer who treats the codebase like a product surface — modular, predic
 
 ---
 
-### 📊 GitHub Stats
+### ðŸ“Š GitHub Stats
 
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=Shakil-Ahmmed8882&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" width="49%" />
@@ -81,7 +81,7 @@ Web developer who treats the codebase like a product surface — modular, predic
 
 ---
 
-### 🔗 Connect
+### ðŸ”— Connect
 
 <p align="center">
   <a href="https://www.linkedin.com/in/shakil--ahmmed/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" /></a>&nbsp;&nbsp;
@@ -91,4 +91,5 @@ Web developer who treats the codebase like a product surface — modular, predic
   <a href="https://leetcode.com/u/shakilahmmed8882/"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=flat-square&logo=leetcode&logoColor=white" /></a>
 </p>
 
-<sub>📌 Open to remote opportunities · full-stack roles · Next.js / TypeScript-heavy teams.</sub>
+<sub>ðŸ“Œ Open to remote opportunities Â· full-stack roles Â· Next.js / TypeScript-heavy teams.</sub>
+

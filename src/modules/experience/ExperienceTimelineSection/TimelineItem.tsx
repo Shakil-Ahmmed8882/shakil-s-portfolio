@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, FileText, Briefcase } from "lucide-react";
 import type { TExperience } from "../data/experiences";
 
 type Props = { experience: TExperience; index: number; isLast: boolean };
@@ -41,7 +40,7 @@ export const TimelineItem = (props: Props) => {
             className="object-contain p-1"
           />
         ) : (
-          <Briefcase size={12} className="text-white/80" />
+          <span className="font-display text-xs font-bold text-foreground">{experience.company.slice(0, 1)}</span>
         )}
       </span>
 
@@ -87,18 +86,6 @@ export const TimelineItem = (props: Props) => {
           </li>
         ))}
       </ul>
-      {experience.document && (
-        <a
-          href={experience.document.href}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/30 px-3 py-1.5 text-xs text-muted-foreground transition-all hover:text-foreground hover:border-[hsl(var(--accent-primary)/0.5)]"
-        >
-          <FileText size={12} style={{ color: "hsl(var(--accent-primary))" }} />
-          {experience.document.label}
-          <ArrowUpRight size={12} className="opacity-60" />
-        </a>
-      )}
     </motion.div>
   );
 };
