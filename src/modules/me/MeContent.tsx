@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { content } from "@/config/content";
 import { ParallaxSection } from "@/modules/shared/ui/ParallaxSection";
 
@@ -18,6 +19,6 @@ export const MeContent = ({ mode }: { mode: Mode }) => (
         <span className="text-xs tabular-nums text-primary">0{index + 1}</span><div><h2 className="font-display text-xl font-semibold">{block.title}</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{block.body}</p></div>
       </article>)}
     </div>
-    <div className="mt-14 border-t border-border/60 pt-8"><a href="/#contact" className="inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.closing}</a></div>
+    <div className="mt-14 border-t border-border/60 pt-8"><Link href="/#contact" className="inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t.closing}</Link></div>
   </ParallaxSection>
 );

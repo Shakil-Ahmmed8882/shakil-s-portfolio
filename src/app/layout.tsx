@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore – CSS side-effect import, resolved by Next.js
 import "./globals.css";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "@/modules/shared/theme/ThemeProvider";
