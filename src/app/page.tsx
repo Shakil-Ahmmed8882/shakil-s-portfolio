@@ -4,6 +4,7 @@ import { AboutArea } from "@/modules/home/AboutSection/AboutArea";
 import { SkillsArea } from "@/modules/skill/SkillsArea";
 import { ExperienceArea } from "@/modules/experience/ExperienceArea";
 import { ProjectsArea } from "@/modules/projects/ProjectsArea";
+import { ImpactSection } from "@/modules/impact/ImpactSection";
 import { ContactArea } from "@/modules/contact/ContactArea";
 import { FooterLayout } from "@/modules/footer/FooterLayout";
 import { ProfileSidebar } from "@/modules/shared/components/ProfileSidebar";
@@ -23,6 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Var
             <SkillsArea variant={selection.skills} />
             <ExperienceArea variant={selection.experience} />
             <ProjectsArea variant={selection.projects} />
+            <ImpactSection />
             <ContactArea variant={selection.contact} />
             <FooterLayout variant={selection.contact} />
           </div>

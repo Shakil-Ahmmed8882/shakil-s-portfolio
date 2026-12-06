@@ -60,7 +60,7 @@ export const ContactV4 = () => {
     >
       <div className="w-full">
         <header>
-          <div className="foam-eyebrow">{content.contact.eyebrow}</div>
+          <div className="foam-eyebrow">{content.contact.eyebrow.replace(/^05/, "06")}</div>
           <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-none tracking-[-.035em]">
             {titleParts[0]}{" "}
             <span className="text-primary">{titleParts.slice(1).join(" ")}</span>
