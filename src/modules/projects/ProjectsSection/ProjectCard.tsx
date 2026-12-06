@@ -1,141 +1,54 @@
 "use client";
 
+import { useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
-import { useRef } from "react";
+import { ExternalLink } from "lucide-react";
 import type { TProject } from "../data/projects";
+import { ProjectPreview } from "./ProjectPreview";
 import { content } from "@/config/content";
 
-type Props = { project: TProject; index: number };
-
-export const ProjectCard = (props: Props) => {
-  const { project, index } = props;
-  const cardRef = useRef<HTMLAnchorElement>(null);
-
+type Props = { project: TProject; index: number; layout?: "vertical" | "horizontal" };
+export const ProjectCard = ({ project, index, layout = "vertical" }: Props) => {
+  const [active, setActive] = useState(false);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 120, damping: 25 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 120, damping: 25 });
-  const glowX = useTransform(mx, [-0.5, 0.5], ["0%", "100%"]);
-  const glowY = useTransform(my, [-0.5, 0.5], ["0%", "100%"]);
-
-  const onMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - rect.left) / rect.width - 0.5);
-    my.set((e.clientY - rect.top) / rect.height - 0.5);
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [4, -4]), { stiffness: 120, damping: 25 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-4, 4]), { stiffness: 120, damping: 25 });
+  const links = [
+    { label: content.projects.liveLabel, href: project.live },
+    { label: content.projects.demoLabel, href: project.demo },
+    { label: content.projects.videoLabel, href: project.video },
+    { label: content.projects.frontendLabel, href: project.repo },
+    { label: content.projects.backendLabel, href: project.serverRepo },
+    { label: content.projects.apiLabel, href: project.api },
+  ].filter((link) => Boolean(link.href)).map((link) => ({ label: link.label, href: link.href! }));
+  const onMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    mx.set((event.clientX - rect.left) / rect.width - 0.5);
+    my.set((event.clientY - rect.top) / rect.height - 0.5);
   };
-  const onMouseLeave = () => { mx.set(0); my.set(0); };
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay: index * 0.09, ease: [0.22, 1, 0.36, 1] }}
-      className="perspective h-full"
+    <motion.article tabIndex={0} aria-label={project.title}
+      initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, delay: Math.min(index, 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") setActive(true); }}
+      onPointerMove={onMove}
+      onPointerLeave={() => { setActive(false); mx.set(0); my.set(0); }}
+      onFocus={() => setActive(true)}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(false); }}
+      style={{ rotateX: rx, rotateY: ry }}
+      className={`glass-card group flex h-full min-w-0 gap-5 rounded-2xl p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${layout === "horizontal" ? "flex-col md:flex-row md:items-center" : "flex-col"}`}
     >
-      <motion.a
-        ref={cardRef}
-        href={project.live || "#"}
-        target="_blank"
-        rel="noreferrer"
-        style={{ rotateX: rx, rotateY: ry }}
-        onMouseMove={onMouseMove}
-        onMouseLeave={onMouseLeave}
-        className="preserve-3d glass-card rounded-2xl p-6 h-full flex flex-col gap-5 cursor-pointer  no-underline transition-all hover:shadow-lg"
-      >
-        {/* moving spotlight */}
-        <motion.div
-          className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            background: `radial-gradient(circle at ${glowX} ${glowY}, hsl(var(--accent-primary)/0.12) 0%, transparent 60%)`,
-          }}
-        />
-
-        {/* preview bar */}
-        <div
-          className="relative aspect-[16/9] rounded-xl overflow-hidden border border-border/40"
-          style={{
-            background: "linear-gradient(135deg, hsl(var(--card)/0.8), hsl(var(--background)/0.5))",
-          }}
-        >
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={project.title}
-              className="absolute inset-0 h-full w-full object-cover"
-              loading="lazy"
-            />
-          ) : (
-            <div className="absolute inset-0 grid-pattern" />
-          )}
-          {/* accent glow in corner */}
-          <div
-            className="absolute -bottom-4 -right-4 h-24 w-24 rounded-full blur-2xl opacity-40"
-            style={{ background: "hsl(var(--accent-primary))" }}
-          />
-          <div className="absolute left-3 top-3 flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-red-400/70" />
-            <span className="h-2 w-2 rounded-full bg-yellow-400/70" />
-            <span className="h-2 w-2 rounded-full" style={{ background: "hsl(var(--accent-primary)/0.7)" }} />
-          </div>
-          <div className="absolute inset-x-3 bottom-3">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-white/90 drop-shadow">
-              {String(index + 1).padStart(2, "0")} — {content.projects.caseStudyLabel}
-            </span>
-          </div>
-        </div>
-
-        {/* content */}
-        <div className="flex flex-col gap-2">
-          <h3 className="font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-[hsl(var(--accent-primary))]">
-            {project.title}
-          </h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">{project.description}</p>
-        </div>
-
-        {/* tech tags */}
-        <ul className="flex flex-wrap gap-1.5 mt-auto">
-          {project.tech.map((t) => (
-            <li
-              key={t}
-              className="rounded-full border border-border/50 bg-background/30 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-muted-foreground"
-            >
-              {t}
-            </li>
-          ))}
-        </ul>
-
-        {/* links */}
-        <div className="flex items-center gap-3 pt-1 border-t border-border/40">
-          {project.live && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-medium transition-colors hover:text-[hsl(var(--accent-primary))]"
-            >
-              <ExternalLink size={12} />
-              {content.projects.liveLabel}
-            </a>
-          )}
-          {project.repo && (
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Github size={12} />
-              {content.projects.repoLabel}
-            </a>
-          )}
-          <ArrowUpRight
-            size={14}
-            className="ml-auto text-muted-foreground/40"
-          />
-        </div>
-      </motion.a>
-    </motion.div>
+      <div className={layout === "horizontal" ? "w-full shrink-0 md:w-[38%]" : "w-full"}><ProjectPreview project={project} active={active} /></div>
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <span className="w-fit rounded-full border border-primary/30 px-2.5 py-1 text-[10px] uppercase tracking-wider text-primary">{project.label}</span>
+        <h3 className="font-display text-xl font-semibold tracking-tight">{project.title}</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+        {project.contribution && <p className="text-xs font-medium text-foreground/80">{project.contribution}</p>}
+        {project.tech.length > 0 && <ul className="flex flex-wrap gap-1.5">{project.tech.map((item) => <li key={item} className="rounded-full border border-border/60 px-2.5 py-1 text-[10px] text-muted-foreground">{item}</li>)}</ul>}
+        {links.length > 0 && <div className="mt-auto flex flex-wrap gap-3 border-t border-border/50 pt-3">{links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium underline-offset-4 hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><ExternalLink size={12} aria-hidden="true" />{link.label}</a>)}</div>}
+      </div>
+    </motion.article>
   );
 };
