@@ -24,7 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Var
             <ExperienceArea variant={selection.experience} />
             <ProjectsArea variant={selection.projects} />
             <ContactArea variant={selection.contact} />
-            <FooterLayout />
+            <FooterLayout variant={selection.contact} />
           </div>
         </div>
       </div>
