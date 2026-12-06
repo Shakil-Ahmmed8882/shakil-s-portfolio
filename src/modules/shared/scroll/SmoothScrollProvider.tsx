@@ -22,6 +22,11 @@ export const SmoothScrollProvider = (props: TCommonProps) => {
     });
 
     lenis.on("scroll", ScrollTrigger.update);
+    const onModalScroll = (event: Event) => {
+      if ((event as CustomEvent<"stop" | "start">).detail === "stop") lenis.stop();
+      else lenis.start();
+    };
+    window.addEventListener("portfolio-modal-scroll", onModalScroll);
 
     const updateLenis = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(updateLenis);
@@ -44,6 +49,7 @@ export const SmoothScrollProvider = (props: TCommonProps) => {
     return () => {
       gsap.ticker.remove(updateLenis);
       document.removeEventListener("click", handleAnchorClick);
+      window.removeEventListener("portfolio-modal-scroll", onModalScroll);
       lenis.destroy();
     };
   }, []);
