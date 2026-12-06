@@ -3,17 +3,19 @@
 import { cn } from "@/lib/utils";
 import { useNavbarSelector } from "./NavbarContext";
 import type { TSectionId } from "./useNavbarContextHelper";
+import { usePathname } from "next/navigation";
 
 type Props = { id: TSectionId; label: string };
 
 export const NavLink = (props: Props) => {
   const { id, label } = props;
   const { active } = useNavbarSelector();
+  const pathname = usePathname();
   const isActive = active === id;
 
   return (
     <a
-      href={`#${id}`}
+      href={pathname === "/me" ? `/#${id}` : `#${id}`}
       className={cn(
         "relative px-3 py-1.5 text-sm font-medium transition-colors duration-200 rounded-full",
         isActive

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowDownToLine, Mail } from "lucide-react";
 import type { VariantName } from "@/config/variants";
 
-export const ProfileSidebar = ({ variant = "base" }: { variant?: VariantName }) => (
+export const ProfileSidebar = ({ variant = "base", isMe = false }: { variant?: VariantName; isMe?: boolean }) => (
   <div className={`profile-sidebar profile-sidebar-${variant}`}>
     <aside aria-label="Profile sidebar" className="profile-sidebar-card">
       <div className="profile-sidebar-top">
@@ -31,7 +31,7 @@ export const ProfileSidebar = ({ variant = "base" }: { variant?: VariantName }) 
       <SidebarNav />
       <a href="/me" className="profile-sidebar-nav-link mx-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{content.navbar.meLabel}</a>
 
-      <SidebarActions />
+      <SidebarActions contactHref={isMe ? "/#contact" : content.navbar.ctaHref} />
 
       <SidebarSocials />
 
@@ -46,12 +46,12 @@ const SidebarStats = () => (
   </div>
 );
 
-const SidebarActions = () => (
+const SidebarActions = ({ contactHref }: { contactHref: string }) => (
   <div className="profile-sidebar-actions">
     <a className="profile-sidebar-button profile-sidebar-button-primary" href={content.hero.secondaryCtaHref} download>
       <ArrowDownToLine size={16} aria-hidden="true" />{content.hero.secondaryCtaLabel}
     </a>
-    <a className="profile-sidebar-button profile-sidebar-button-secondary" href={content.navbar.ctaHref}>
+    <a className="profile-sidebar-button profile-sidebar-button-secondary" href={contactHref}>
       <Mail size={16} aria-hidden="true" />{content.sidebar.contactLabel}
     </a>
   </div>

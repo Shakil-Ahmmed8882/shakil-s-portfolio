@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BriefcaseBusiness, Code2, Grid2X2, Mail, UserRound } from "lucide-react";
 import { content } from "@/config/content";
+import { usePathname } from "next/navigation";
 
 const sections = [
   { id: "home", number: "01", Icon: UserRound },
@@ -13,7 +14,8 @@ const sections = [
 ];
 
 export const SidebarNav = () => {
-  const [active, setActive] = useState("home");
+  const pathname = usePathname();
+  const [active, setActive] = useState(pathname === "/me" ? "" : "home");
 
   useEffect(() => {
     const targets = sections
@@ -41,7 +43,7 @@ export const SidebarNav = () => {
   return (
     <nav className="profile-sidebar-nav" aria-label={content.sidebar.navLabel}>
       {sections.map(({ id, number, Icon }, index) => (
-        <a key={id} href={`#${id}`} className="profile-sidebar-nav-link" aria-current={active === id ? "location" : undefined}>
+        <a key={id} href={pathname === "/me" ? `/#${id}` : `#${id}`} className="profile-sidebar-nav-link" aria-current={active === id ? "location" : undefined}>
           <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
           <span>{content.sidebar.navItems[index]}</span>
           <em>{number}</em>

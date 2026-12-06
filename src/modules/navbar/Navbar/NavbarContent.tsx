@@ -7,9 +7,11 @@ import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "@/modules/shared/components/ThemeToggle";
 import { Logo } from "@/modules/shared/components/Logo";
 import { content } from "@/config/content";
+import { usePathname } from "next/navigation";
 
 export const NavbarContent = () => {
   const { scrolled } = useNavbarSelector();
+  const pathname = usePathname();
   const { logoLabel, ctaLabel, ctaHref, links } = content.navbar;
 
   return (
@@ -34,7 +36,7 @@ export const NavbarContent = () => {
         >
           {/* logo */}
           <a
-            href="#home"
+            href={pathname === "/me" ? "/#home" : "#home"}
             className="flex items-center gap-2 font-display text-base font-bold tracking-tight"
           >
             <div className="inline-flex h-7 w-7 items-center justify-center">
@@ -48,13 +50,14 @@ export const NavbarContent = () => {
             {links.map((l) => (
               <NavLink key={l.id} id={l.id} label={l.label} />
             ))}
+            <a href="/me" className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{content.navbar.meLabel}</a>
           </nav>
 
           {/* right controls */}
           <div className="hidden md:flex items-center gap-2">
             <ThemeToggle />
             <a
-              href={ctaHref}
+              href={pathname === "/me" ? `/${ctaHref}` : ctaHref}
               className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-white transition-all hover:scale-105"
               style={{
                 background: "hsl(var(--accent-primary))",

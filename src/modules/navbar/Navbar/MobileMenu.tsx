@@ -5,11 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useNavbarSelector } from "./NavbarContext";
 import { ThemeToggle } from "@/modules/shared/components/ThemeToggle";
 import { content } from "@/config/content";
+import { usePathname } from "next/navigation";
 
 const links = content.navbar.links;
 
 export const MobileMenu = () => {
   const { open, setOpen, active } = useNavbarSelector();
+  const pathname = usePathname();
 
   return (
     <div className="md:hidden flex items-center gap-1">
@@ -35,7 +37,7 @@ export const MobileMenu = () => {
               {links.map((l) => (
                 <a
                   key={l.id}
-                  href={`#${l.id}`}
+                  href={pathname === "/me" ? `/#${l.id}` : `#${l.id}`}
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"
                   style={
@@ -58,6 +60,7 @@ export const MobileMenu = () => {
                   </span>
                 </a>
               ))}
+              <a href="/me" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-sm text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{content.navbar.meLabel}</a>
             </nav>
           </motion.div>
         )}
