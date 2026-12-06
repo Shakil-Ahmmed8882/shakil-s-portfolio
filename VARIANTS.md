@@ -1,9 +1,9 @@
 # Portfolio variants
 
-Each area reads its default from [src/config/variants.ts](src/config/variants.ts). The default is `base` in all six areas. A valid query parameter overrides one area for that request. The floating **Compare layouts** control is visible in production builds and changes the current page's sections; selecting a version updates the URL so the preview can be shared. The base sections retain their original layout components and use the corrected shared facts. Change one value in `variants` to set a permanent default.
+Each area reads its default from [src/config/variants.ts](src/config/variants.ts). The current recruiter-facing combination is `profile=v1`, `about=base`, `skills=v2`, `experience=v3`, `projects=v2`, `contact=v1`, and `me=v1`. A valid query parameter overrides one area for that request, including `base`. The floating **Compare layouts** control appears in development only; query links work in production. The base sections remain available. Change one value in `variants` to set a permanent default.
 
 Plan: keep the original sections as base and route each area independently.
-Profile uses editorial, centered and portrait-led compositions.
+Profile uses editorial, centered and portrait-led hero compositions. About is a separate section with its own layout selection.
 Skills uses cards, an index and icon grids.
 Experience uses a career-first timeline, an evidence rail and a compact chronology.
 Projects uses a regular grid, a featured opening and a horizontal list.
@@ -12,13 +12,23 @@ The /me page uses a narrative list, alternating chapters and a compact index.
 
 ## Profile
 
-**v1 — Editorial introduction.** A large left-aligned role and description lead to the contact actions; proof sits in a narrow right rail. About uses a heading column and stacked qualification cards, while the sidebar uses a small horizontal identity. It gives the copy room but has a taller first screen. Preview: `/?profile=v1`.
+**v1 — Editorial introduction.** A large left-aligned role and description lead to the contact actions; proof sits in a narrow right rail. It gives the copy room but has a taller first screen. Preview: `/?profile=v1`.
 
-**v2 — Centered statement.** The role, description and actions are centered above a compact stat strip. About becomes a three-card row and the sidebar portrait becomes square. It scans quickly, though the three About cards become a vertical stack on phones. Preview: `/?profile=v2`.
+**v2 — Centered statement.** The role, description and actions are centered above a compact stat strip. It scans quickly on large screens. Preview: `/?profile=v2`.
 
-**v3 — Portrait introduction.** The photo leads a split hero, with the role and proof alongside it. About uses a left border and a sequence of qualifications; the sidebar uses a narrow portrait. The portrait occupies more of the first screen. Preview: `/?profile=v3`.
+**v3 — Portrait introduction.** The photo leads a split hero, with the role and proof alongside it. The portrait occupies more of the first screen. Preview: `/?profile=v3`.
 
-Recommended: **v1** for recruiter scanning. Base: `/`.
+Current default: **v1** for recruiter scanning. Base: `/?profile=base`.
+
+## About
+
+The default **base** restores the independent, numbered qualification list shown in the earlier design. Preview: `/#about`.
+
+**v1 — Editorial cards.** A heading and evidence column sit beside three stacked qualification cards. Preview: `/?about=v1#about`.
+
+**v2 — Three-card row.** Qualifications appear in a compact row on larger screens. Preview: `/?about=v2#about`.
+
+**v3 — Bordered sequence.** A cyan guide line connects the stacked qualifications. Preview: `/?about=v3#about`.
 
 ## Skills
 
@@ -28,7 +38,7 @@ Recommended: **v1** for recruiter scanning. Base: `/`.
 
 **v3 — Icon gallery.** Each group has its own icon-card grid. It preserves the original icon-card feel and gives every skill equal visibility, at the cost of more page height. Preview: `/?skills=v3`.
 
-Recommended: **v2**. Base: `/`.
+Current default: **v2**. Base: `/?skills=base`.
 
 ## Experience
 
@@ -38,7 +48,7 @@ Recommended: **v2**. Base: `/`.
 
 **v3 — Compact chronology.** Dates form a left index beside role details; problem solving comes next and certificates follow. This is dense and easy to skim, with less visual separation between jobs. Preview: `/?experience=v3`.
 
-Recommended: **v3**. Base: `/`.
+Current default: **v3**. Base: `/?experience=base`.
 
 ## Projects
 
@@ -48,7 +58,7 @@ Recommended: **v3**. Base: `/`.
 
 **v3 — Editorial list.** Every project is a horizontal preview-and-copy row. It accommodates detailed contributions and links, but makes the page longer. Preview: `/?projects=v3`.
 
-Recommended: **v2**. Base: `/`. Tall screenshots placed in `public/project-previews/<id>.png` are picked up by the manifest generator; missing screenshots use the card image or a grid. Hover and keyboard focus scroll tall previews; touch and reduced-motion settings keep them static.
+Current default: **v2**. Base: `/?projects=base`. Tall screenshots placed in `public/project-previews/<id>.png` are picked up by the manifest generator; missing screenshots use the card image or a project-labelled graphic. Hover and keyboard focus scroll tall previews; touch and reduced-motion settings keep them static.
 
 ## Contact
 
@@ -58,7 +68,7 @@ Recommended: **v2**. Base: `/`. Tall screenshots placed in `public/project-previ
 
 **v3 — Form first.** The form leads and link tiles sit in a separate right column. It suits visitors ready to write a message, while direct links have less initial weight. Preview: `/?contact=v3`.
 
-Recommended: **v1**. Base: `/`.
+Current default: **v1**. Base: `/?contact=base`.
 
 ## Learn more about me
 
@@ -68,4 +78,4 @@ Recommended: **v1**. Base: `/`.
 
 **v3 — Compact index.** A left portrait opens the page and the chapters form a three-column card grid. It helps quick scanning, but paragraph widths are narrower. Preview: `/me?me=v3`.
 
-Recommended: **v1**. Base: `/me`.
+Current default: **v1**. Base: `/me?me=base`.

@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BriefcaseBusiness, Code2, Grid2X2, Mail, UserRound } from "lucide-react";
+import { BriefcaseBusiness, Code2, Grid2X2, Mail, UserRound, Sparkles, BookOpenText } from "lucide-react";
 import { content } from "@/config/content";
 import { usePathname } from "next/navigation";
 
 const sections = [
   { id: "home", number: "01", Icon: UserRound },
-  { id: "skills", number: "02", Icon: Code2 },
-  { id: "experience", number: "03", Icon: BriefcaseBusiness },
-  { id: "projects", number: "04", Icon: Grid2X2 },
-  { id: "contact", number: "05", Icon: Mail },
+  { id: "about", number: "02", Icon: Sparkles },
+  { id: "skills", number: "03", Icon: Code2 },
+  { id: "experience", number: "04", Icon: BriefcaseBusiness },
+  { id: "projects", number: "05", Icon: Grid2X2 },
+  { id: "contact", number: "06", Icon: Mail },
 ];
 
 export const SidebarNav = () => {
@@ -49,6 +50,11 @@ export const SidebarNav = () => {
           <em>{number}</em>
         </a>
       ))}
+      <a href="/me" className="profile-sidebar-nav-link" aria-current={pathname === "/me" ? "page" : undefined}>
+        <BookOpenText size={17} strokeWidth={1.8} aria-hidden="true" />
+        <span>{content.navbar.meLabel}</span>
+        <em>07</em>
+      </a>
     </nav>
   );
 };

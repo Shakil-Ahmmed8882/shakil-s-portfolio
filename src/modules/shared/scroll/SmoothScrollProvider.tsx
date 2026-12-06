@@ -2,23 +2,22 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { TCommonProps } from "@/types/global.type";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export const SmoothScrollProvider = (props: TCommonProps) => {
   const { children } = props;
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
+
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.2,
-      lerp: 0.08,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1,
+      lerp: 0.12,
+      overscroll: false,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -28,9 +27,12 @@ export const SmoothScrollProvider = (props: TCommonProps) => {
     };
     window.addEventListener("portfolio-modal-scroll", onModalScroll);
 
-    const updateLenis = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(updateLenis);
-    gsap.ticker.lagSmoothing(0);
+    let raf = 0;
+    const updateLenis = (time: number) => {
+      lenis.raf(time);
+      raf = requestAnimationFrame(updateLenis);
+    };
+    raf = requestAnimationFrame(updateLenis);
 
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -47,7 +49,7 @@ export const SmoothScrollProvider = (props: TCommonProps) => {
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
-      gsap.ticker.remove(updateLenis);
+      cancelAnimationFrame(raf);
       document.removeEventListener("click", handleAnchorClick);
       window.removeEventListener("portfolio-modal-scroll", onModalScroll);
       lenis.destroy();

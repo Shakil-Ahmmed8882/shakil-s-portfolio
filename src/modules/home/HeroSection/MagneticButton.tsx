@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useRef, type PointerEvent, type ReactNode } from "react";
 
 type Props = {
@@ -23,12 +23,14 @@ export const MagneticButton = ({
   onClick,
 }: Props) => {
   const ref = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
+  const reducedMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 220, damping: 18, mass: 0.4 });
   const sy = useSpring(y, { stiffness: 220, damping: 18, mass: 0.4 });
 
   const handleMove = (e: PointerEvent<HTMLElement>) => {
+    if (reducedMotion) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -45,7 +47,7 @@ export const MagneticButton = ({
 
   const inner = (
     <motion.span
-      style={{ x: sx, y: sy }}
+      style={reducedMotion ? undefined : { x: sx, y: sy }}
       className="relative z-10 inline-flex items-center gap-2"
     >
       {children}

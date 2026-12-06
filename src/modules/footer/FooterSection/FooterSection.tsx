@@ -6,7 +6,7 @@ export const FooterSection = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-border/30 mt-20">
+    <footer className="relative border-t border-border/30 mt-5">
       {/* top accent line */}
       <div
         className="absolute top-0 inset-x-0 h-px"

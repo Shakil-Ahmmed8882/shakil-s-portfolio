@@ -38,7 +38,7 @@ export const SpotlightCursor = () => {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden"
     >
       <motion.div
         className="absolute h-[420px] w-[420px] rounded-full"

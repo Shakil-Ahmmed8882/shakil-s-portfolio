@@ -53,33 +53,33 @@ export const ContactForm = () => {
     <form onSubmit={onSubmit} className="flex flex-col gap-5">
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="flex flex-col gap-2">
-          <label className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
+          <label htmlFor="contact-name" className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
             <User size={11} style={{ color: "hsl(var(--accent-primary))" }} />
             {t.formNameLabel}
           </label>
-          <input type="text" value={form.name} onChange={update("name")} placeholder={t.formNamePlaceholder} className={inputClass} />
+          <input id="contact-name" name="name" type="text" autoComplete="name" required value={form.name} onChange={update("name")} placeholder={t.formNamePlaceholder} className={inputClass} />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
+          <label htmlFor="contact-email" className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
             <Mail size={11} style={{ color: "hsl(var(--accent-primary))" }} />
             {t.formEmailLabel}
           </label>
-          <input type="email" value={form.email} onChange={update("email")} placeholder={t.formEmailPlaceholder} className={inputClass} />
+          <input id="contact-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={update("email")} placeholder={t.formEmailPlaceholder} className={inputClass} />
         </div>
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
+        <label htmlFor="contact-message" className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
           <MessageSquare size={11} style={{ color: "hsl(var(--accent-primary))" }} />
           {t.formMessageLabel}
         </label>
-        <textarea value={form.message} onChange={update("message")} rows={5} placeholder={t.formMessagePlaceholder} className={`${inputClass} resize-none`} />
+        <textarea id="contact-message" name="message" required value={form.message} onChange={update("message")} rows={5} placeholder={t.formMessagePlaceholder} className={`${inputClass} resize-y`} />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="self-end inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-[0_8px_30px_-6px_hsl(var(--accent-primary)/0.6)] disabled:opacity-60 disabled:pointer-events-none"
+        className="self-end inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-slate-950 transition-[filter,transform,box-shadow] duration-150 hover:brightness-110 hover:shadow-[0_8px_30px_-6px_hsl(var(--accent-primary)/0.6)] active:scale-[.96] disabled:opacity-60 disabled:pointer-events-none"
         style={{
           background: "hsl(var(--accent-primary))",
           boxShadow: "0 4px 20px -4px hsl(var(--accent-primary)/0.45)",

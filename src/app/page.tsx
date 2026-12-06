@@ -1,5 +1,6 @@
 import { NavbarLayout } from "@/modules/navbar/NavbarLayout";
 import { ProfileArea } from "@/modules/home/ProfileArea";
+import { AboutArea } from "@/modules/home/AboutSection/AboutArea";
 import { SkillsArea } from "@/modules/skill/SkillsArea";
 import { ExperienceArea } from "@/modules/experience/ExperienceArea";
 import { ProjectsArea } from "@/modules/projects/ProjectsArea";
@@ -19,6 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Var
           <NavbarLayout />
           <div className="mx-auto max-w-[1440px] px-4 md:px-6">
             <ProfileArea variant={selection.profile} />
+            <AboutArea variant={selection.about} />
             <SkillsArea variant={selection.skills} />
             <ExperienceArea variant={selection.experience} />
             <ProjectsArea variant={selection.projects} />

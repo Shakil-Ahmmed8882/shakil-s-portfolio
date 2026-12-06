@@ -12,6 +12,8 @@ export const VariantSwitcher = ({ selection }: { selection: VariantSelection }) 
   const areas = variantAreas.filter((area) => pathname === "/me" ? area === "me" : area !== "me");
   const changed = areas.filter((area) => selection[area] !== "base").length;
 
+  if (process.env.NODE_ENV === "production") return null;
+
   const update = (area: string, value: VariantName) => {
     const url = new URL(window.location.href);
     if (value === "base") url.searchParams.delete(area);

@@ -36,7 +36,17 @@ export const ProjectPreview = ({ project, active }: { project: TProject; active:
         />
       ) : project.image ? (
         <Image src={project.image} alt={project.title} fill sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" className="object-cover" />
-      ) : <div className="absolute inset-0 grid-pattern" aria-label={project.title} />}
+      ) : (
+        <div className="absolute inset-0 grid-pattern overflow-hidden" aria-hidden="true">
+          <div className="absolute -right-10 -top-14 h-44 w-44 rounded-full bg-primary/15 blur-3xl" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/[.09] via-transparent to-background/80" />
+          <div className="absolute bottom-4 left-4 right-4">
+            <span className="text-[9px] font-mono uppercase tracking-[.2em] text-primary">{project.label}</span>
+            <p className="mt-2 max-w-[14ch] font-display text-xl font-semibold leading-tight tracking-tight text-foreground/85 md:text-2xl">{project.title}</p>
+          </div>
+          <span className="absolute right-5 top-4 font-display text-4xl font-semibold tracking-[-.09em] text-primary/25">{project.title.slice(0, 2).toUpperCase()}</span>
+        </div>
+      )}
     </div>
   );
 };

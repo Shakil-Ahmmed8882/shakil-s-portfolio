@@ -93,6 +93,7 @@
   }
   html, body {
     overflow-x: clip;
+    overscroll-behavior-y: none;
   }
 
   ::selection {
@@ -285,6 +286,7 @@ html.lenis, html.lenis body { height: auto; }
   padding: 22px 22px 14px;
   text-align: center;
   scrollbar-width: none;
+  overscroll-behavior-y: contain;
 }
 .profile-sidebar-card::-webkit-scrollbar { display: none; }
 .profile-sidebar-top { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; }
@@ -336,12 +338,13 @@ html.lenis, html.lenis body { height: auto; }
 .profile-sidebar-nav-link > svg { flex: 0 0 auto; }
 .profile-sidebar-nav-link em { margin-left: auto; color: hsl(var(--muted-foreground)); font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; font-style: normal; opacity: .65; }
 .profile-sidebar-nav-link[aria-current="location"] { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
+.profile-sidebar-nav-link[aria-current="page"] { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
 .profile-sidebar-nav-link[aria-current="location"] > svg { color: var(--sidebar-p); }
 .profile-sidebar-nav-link[aria-current="location"]::before { position: absolute; top: 8px; bottom: 8px; left: -22px; width: 3px; border-radius: 0 3px 3px 0; background: var(--sidebar-p); content: ""; }
 .profile-sidebar-actions { display: flex; flex: 0 0 auto; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 12px; }
 .profile-sidebar-button { display: flex; height: 42px; flex: 0 0 42px; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; font-size: 13px; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease; }
 .profile-sidebar-button:active { transform: scale(.96); }
-.profile-sidebar-button-primary { background: var(--sidebar-p); box-shadow: 0 8px 24px -10px var(--sidebar-p); color: hsl(0 0% 100%); }
+.profile-sidebar-button-primary { background: var(--sidebar-p); box-shadow: 0 8px 24px -10px var(--sidebar-p); color: hsl(220 14% 4%); }
 .profile-sidebar-button-secondary { border: 1px solid hsl(var(--border)); background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
 .profile-sidebar-socials { display: flex; flex: 0 0 auto; gap: 6px; margin-top: 14px; }
 .profile-sidebar-socials a { display: grid; }
@@ -409,6 +412,140 @@ html.lenis, html.lenis body { height: auto; }
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   animation-play-state: running;
+}
+
+/* Personal imagery is intentionally slow and low contrast behind the copy. */
+.gallery-portrait {
+  border-color: hsl(var(--accent-primary) / .48) !important;
+  box-shadow: 0 0 0 1px hsl(var(--accent-primary) / .12), 0 18px 50px -22px hsl(var(--accent-primary) / .4) !important;
+}
+
+.hero-portraits { width: 100%; max-width: 420px; }
+.hero-portraits-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: hsl(var(--muted-foreground));
+  font: 500 10px/1.2 var(--font-inter), sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.hero-portraits-rule { width: 24px; height: 1px; background: hsl(var(--accent-primary)); }
+.hero-portraits-count { margin-left: auto; color: hsl(var(--accent-primary)); font-variant-numeric: tabular-nums; }
+.hero-portraits-viewport { overflow: hidden; padding: 2px; }
+.hero-portraits-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  animation: portrait-drift 28s ease-in-out infinite alternate;
+}
+.hero-portrait-frame {
+  position: relative;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid hsl(var(--accent-primary) / .32);
+  border-radius: 16px;
+  background: linear-gradient(145deg, hsl(var(--accent-primary) / .16), hsl(var(--card) / .92) 48%, hsl(var(--accent-primary) / .08));
+  box-shadow: 0 10px 35px -18px hsl(var(--accent-primary) / .45), 0 0 0 1px hsl(0 0% 100% / .05);
+}
+.hero-portrait-image {
+  position: relative;
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  border-radius: 12px;
+  background: hsl(var(--card));
+  outline: 1px solid hsl(0 0% 100% / .1);
+  outline-offset: -1px;
+}
+.hero-portrait-crop {
+  position: absolute;
+  inset: 0;
+  background-image: url('/hero/portrait-source.png');
+  background-size: 504px 810px;
+  background-repeat: no-repeat;
+}
+.hero-portrait-image .hero-portrait-crop { background-size: 292px 470px; }
+.hero-portrait-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(155deg, hsl(var(--accent-primary) / .13), transparent 48%, hsl(var(--background) / .36));
+}
+.hero-portrait-index {
+  position: absolute;
+  right: 12px;
+  bottom: 11px;
+  color: white;
+  font: 600 10px/1 var(--font-space-grotesk), sans-serif;
+  text-shadow: 0 1px 8px black;
+}
+@keyframes portrait-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-8px, 0, 0); }
+}
+@keyframes scroll-hint-travel {
+  from { transform: translate3d(-50%, 0, 0); opacity: .9; }
+  to { transform: translate3d(-50%, 12px, 0); opacity: .35; }
+}
+.scroll-hint-dot { animation: scroll-hint-travel 1.8s ease-in-out infinite alternate; }
+
+/* Sidebar evidence stays useful before and after its portrait appears. */
+.profile-sidebar-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-bottom: 18px;
+  color: hsl(var(--muted-foreground));
+  font: 500 10px/1.2 var(--font-inter), sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.profile-sidebar-kicker span { width: 6px; height: 6px; border-radius: 50%; background: var(--sidebar-p); box-shadow: 0 0 10px var(--sidebar-p); }
+.profile-sidebar-identity { width: 100%; }
+.profile-sidebar-photo-shell {
+  width: 0;
+  height: 0;
+  max-height: 0;
+  flex: 0 0 0;
+  opacity: 0;
+  transform: translateY(8px) scale(.96);
+  transition: width .38s cubic-bezier(.2,0,0,1), height .38s cubic-bezier(.2,0,0,1), flex-basis .38s cubic-bezier(.2,0,0,1), max-height .38s cubic-bezier(.2,0,0,1), opacity .3s ease, transform .38s cubic-bezier(.2,0,0,1);
+}
+.sidebar-photo-visible .profile-sidebar-photo-shell { width: 112px; height: 112px; max-height: 112px; flex-basis: 112px; opacity: 1; transform: none; }
+.profile-sidebar-v1.sidebar-photo-visible .profile-sidebar-photo-shell { width: 76px; height: 76px; max-height: 76px; flex-basis: 76px; }
+.profile-sidebar-v2.sidebar-photo-visible .profile-sidebar-photo-shell { width: 118px; height: 118px; max-height: 118px; flex-basis: 118px; }
+.profile-sidebar-v3.sidebar-photo-visible .profile-sidebar-photo-shell { width: 92px; height: 112px; max-height: 112px; flex-basis: 92px; }
+.profile-sidebar-location { display: flex; align-items: center; gap: 5px; align-self: flex-start; margin-top: 9px; color: hsl(var(--muted-foreground)); font-size: 10px; }
+.profile-sidebar-location svg { color: var(--sidebar-p); }
+.profile-sidebar-nav { gap: 1px; margin-top: 16px; }
+.profile-sidebar-nav-link { min-height: 38px; }
+.profile-sidebar-proof {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid hsl(var(--border) / .7);
+  border-radius: 14px;
+  background: linear-gradient(145deg, hsl(var(--accent-primary) / .075), hsl(var(--card) / .65) 55%);
+  text-align: left;
+}
+.profile-sidebar-proof-label { color: hsl(var(--muted-foreground)); font-size: 9px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.profile-sidebar-proof strong { display: block; margin-top: 5px; font: 600 13px/1.3 var(--font-space-grotesk), sans-serif; }
+.profile-sidebar-proof > span { display: block; margin-top: 2px; color: hsl(var(--accent-primary)); font-size: 11px; }
+.profile-sidebar-proof-divider { height: 1px; margin: 10px 0; background: hsl(var(--border) / .65); }
+.profile-sidebar-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+.profile-sidebar-steps span { display: flex; flex-direction: column; gap: 3px; font-size: 10px; font-weight: 600; }
+.profile-sidebar-steps em { color: hsl(var(--accent-primary)); font: 500 9px/1 var(--font-inter), sans-serif; }
+.profile-sidebar-breadth { margin-top: 13px; padding: 0 7px; text-align: left; }
+.profile-sidebar-breadth ul { display: grid; gap: 8px; margin-top: 9px; }
+.profile-sidebar-breadth li { display: flex; align-items: center; gap: 8px; color: hsl(var(--foreground) / .72); font-size: 11px; }
+.profile-sidebar-breadth li span { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: hsl(var(--accent-primary) / .7); }
+.profile-sidebar-actions { padding-top: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portraits-track { animation: none; }
+  .scroll-hint-dot { animation: none; }
+  .profile-sidebar-photo-shell { transition: none; }
 }
 
 /* Pause on hover only when the user actually wants it (desktop, fine pointer) */

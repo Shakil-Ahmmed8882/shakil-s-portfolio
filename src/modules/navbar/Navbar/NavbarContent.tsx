@@ -56,7 +56,7 @@ export const NavbarContent = () => {
           <div className="hidden lg:flex items-center gap-2">
             <a
               href={pathname === "/me" ? `/${ctaHref}` : ctaHref}
-              className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-white transition-all hover:scale-105"
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-slate-950 transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[.96]"
               style={{
                 background: "hsl(var(--accent-primary))",
                 boxShadow: "0 4px 16px -4px hsl(var(--accent-primary)/0.5)",

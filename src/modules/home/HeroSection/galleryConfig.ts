@@ -8,9 +8,16 @@ export type TGallerySlide = {
   id: string;
   src: string;
   title: string;
+  crop?: string;
 };
 
 export const gallerySlides: TGallerySlide[] = manifest.items as TGallerySlide[];
+
+export const portraitSlides: TGallerySlide[] = [
+  { id: "portrait-outdoors", src: "/hero/portrait-source.png", title: "Shakil outdoors", crop: "-207px -22px" },
+  { id: "portrait-studio", src: "/hero/portrait-source.png", title: "Shakil in a jacket", crop: "-175px -284px" },
+  { id: "portrait-monochrome", src: "/me/me.png", title: "Shakil in black and white" },
+];
 
 export type TGalleryRow = {
   speedSec: number;
@@ -29,9 +36,9 @@ export type TGalleryRow = {
  * of vertical separation between consecutive rows.
  */
 export const galleryRows: TGalleryRow[] = [
-  { speedSec: 95, direction: "ltr", depth: -160, offsetY: -260, opacity: 0.7 },
-  { speedSec: 70, direction: "rtl", depth:    0, offsetY:    0, opacity: 1.0 },
-  { speedSec: 58, direction: "ltr", depth:  140, offsetY:  260, opacity: 0.85 },
+  { speedSec: 110, direction: "ltr", depth: -160, offsetY: -260, opacity: 0.24 },
+  { speedSec: 210, direction: "rtl", depth:    0, offsetY:    0, opacity: 0.7 },
+  { speedSec: 100, direction: "ltr", depth:  140, offsetY:  260, opacity: 0.24 },
 ];
 
 export const MIN_SLIDES_PER_ROW = 8;

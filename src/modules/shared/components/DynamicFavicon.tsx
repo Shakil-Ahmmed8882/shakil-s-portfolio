@@ -15,7 +15,7 @@ export const DynamicFavicon = () => {
   useEffect(() => {
     const apply = () => {
       const styles = getComputedStyle(document.documentElement);
-      const accent = styles.getPropertyValue("--accent-primary").trim() || "270 90% 60%";
+      const accent = styles.getPropertyValue("--accent-primary").trim() || "190 90% 52%";
       const glow = styles.getPropertyValue("--accent-glow").trim() || accent;
       const stroke = `hsl(${accent})`;
       const strokeGlow = `hsl(${glow})`;

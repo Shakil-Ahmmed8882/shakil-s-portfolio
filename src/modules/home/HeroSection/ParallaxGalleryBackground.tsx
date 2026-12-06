@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { type RefObject, useMemo } from "react";
-import { motion, useMotionTemplate } from "framer-motion";
+import { motion, useMotionTemplate, useReducedMotion } from "framer-motion";
 
 import {
   gallerySlides,
+  portraitSlides,
   galleryRows,
   MIN_SLIDES_PER_ROW,
   type TGallerySlide,
@@ -34,6 +35,7 @@ type Props = {
  *    Left-to-right scrim is heaviest on the left for contrast/readability.
  */
 export const ParallaxGalleryBackground = ({ heroRef }: Props) => {
+  const reducedMotion = useReducedMotion();
   const { rotateX, rotateY, translateY, opacity, scale } =
     useParallaxAnimation(heroRef);
 
@@ -42,6 +44,7 @@ export const ParallaxGalleryBackground = ({ heroRef }: Props) => {
   const rowSlides = useMemo<TGallerySlide[][]>(() => {
     if (gallerySlides.length === 0) return galleryRows.map(() => []);
     return galleryRows.map((_, rowIdx) => {
+      if (rowIdx === 1) return portraitSlides;
       const out: TGallerySlide[] = [];
       const start = rowIdx * 2;
       const target = Math.max(MIN_SLIDES_PER_ROW, gallerySlides.length);
@@ -59,7 +62,7 @@ export const ParallaxGalleryBackground = ({ heroRef }: Props) => {
       aria-hidden
       className="pointer-events-none absolute top-0 bottom-0 select-none"
       style={{
-        opacity,
+        opacity: reducedMotion ? 0.45 : opacity,
         // Extend to full viewport width, not constrained by hero width
         left: "50%",
         width: "100vw",
@@ -73,7 +76,7 @@ export const ParallaxGalleryBackground = ({ heroRef }: Props) => {
       <motion.div
         className="absolute inset-0 hidden md:flex md:items-center"
         style={{
-          transform,
+          transform: reducedMotion ? "none" : transform,
           transformOrigin: "center 50%",
           willChange: "transform",
           width: "100%",
@@ -90,15 +93,6 @@ export const ParallaxGalleryBackground = ({ heroRef }: Props) => {
         </div>
       </motion.div>
 
-      {/* Mobile fallback — single soft band, no perspective */}
-      <div className="absolute inset-0 md:hidden flex items-center w-full h-full">
-        <GalleryRow
-          row={{ speedSec: 80, direction: "ltr", depth: 0, offsetY: 0, opacity: 0.4 }}
-          slides={rowSlides[1] ?? rowSlides[0]}
-          rowIndex={0}
-          flat
-        />
-      </div>
 
       {/* ───────── Treatment overlays ───────── */}
 
@@ -160,10 +154,9 @@ type RowProps = {
   };
   slides: TGallerySlide[];
   rowIndex: number;
-  flat?: boolean;
 };
 
-const GalleryRow = ({ row, slides, rowIndex, flat = false }: RowProps) => {
+const GalleryRow = ({ row, slides, rowIndex }: RowProps) => {
   
   const animationName =
     row.direction === "ltr" ? "gallery-marquee-ltr" : "gallery-marquee-rtl";
@@ -173,14 +166,12 @@ const GalleryRow = ({ row, slides, rowIndex, flat = false }: RowProps) => {
       className="gallery-row absolute left-0 right-0 flex items-center"
       style={{
         top: `calc(50% + ${row.offsetY}px)`,
-        transform: flat
-          ? "translateY(-50%)"
-          : `translateY(-50%) translateZ(${row.depth}px)`,
+        transform: `translateY(-50%) translateZ(${row.depth}px)`,
         opacity: row.opacity,
       }}
     >
       <div
-        className="gallery-track gap-5 md:gap-7"
+        className="gallery-track"
         style={{
           animationName,
           animationDuration: `${row.speedSec}s`,
@@ -189,7 +180,7 @@ const GalleryRow = ({ row, slides, rowIndex, flat = false }: RowProps) => {
         {[0, 1].map((copy) => (
           <div
             key={copy}
-            className="flex gap-5 md:gap-7 shrink-0"
+            className="flex gap-5 pr-5 md:gap-7 md:pr-7 shrink-0"
             aria-hidden={copy === 1}
           >
             {slides.map((slide, i) => (
@@ -205,18 +196,19 @@ const GalleryRow = ({ row, slides, rowIndex, flat = false }: RowProps) => {
 /* ───────────────────────── Slide ───────────────────────── */
 
 const Slide = ({ slide }: { slide: TGallerySlide }) => {
+  const portrait = slide.id.startsWith("portrait-");
   return (
     <div
-      className="relative shrink-0 overflow-hidden rounded-xl border border-border/40"
+      className={`relative shrink-0 overflow-hidden rounded-xl border border-border/40 ${portrait ? "gallery-portrait" : ""}`}
       style={{
-        width: "clamp(220px, 22vw, 360px)",
-        height: "clamp(140px, 14vw, 220px)",
+        width: portrait ? "190px" : "clamp(220px, 22vw, 360px)",
+        height: portrait ? "220px" : "clamp(140px, 14vw, 220px)",
         boxShadow:
           "0 12px 36px -12px rgba(0,0,0,0.55), inset 0 0 0 1px hsl(var(--border)/0.25)",
         background: "hsl(var(--card)/0.4)",
       }}
     >
-      <Image
+      {slide.crop ? <div className="absolute inset-0 hero-portrait-crop" style={{ backgroundPosition: slide.crop }} /> : <Image
         src={slide.src}
         alt=""
         fill
@@ -227,7 +219,8 @@ const Slide = ({ slide }: { slide: TGallerySlide }) => {
         style={{ filter: "saturate(0.95)" }}
         loading="lazy"
         draggable={false}
-      />
+      />}
+      {portrait && <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-primary/20 via-transparent to-transparent" />}
     </div>
   );
 };

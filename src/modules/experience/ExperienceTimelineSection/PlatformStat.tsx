@@ -8,16 +8,12 @@ import type { TPlatformStat } from "../data/experiences";
 type Props = { stat: TPlatformStat; index: number };
 
 export const PlatformStat = (props: Props) => {
-  const { stat, index } = props;
+  const { stat } = props;
   return (
     <motion.a
       href={stat.href}
       target="_blank"
       rel="noreferrer"
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.4, delay: index * 0.07 }}
       whileHover={{ scale: 1.03, rotateY: 3 }}
       className="group glass-card rounded-xl p-4 flex flex-col gap-2 perspective"
     >

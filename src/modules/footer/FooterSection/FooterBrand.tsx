@@ -22,6 +22,7 @@ export const FooterBrand = () => {
         </span>
         {parts[1]}
       </p>
+      <a href={content.hero.secondaryCtaHref} download className="w-fit border-b border-primary/50 pb-0.5 text-xs font-semibold text-primary transition-colors hover:text-foreground">{content.hero.secondaryCtaLabel}</a>
     </div>
   );
 };

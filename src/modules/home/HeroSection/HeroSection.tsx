@@ -6,6 +6,7 @@ import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import { content } from "@/config/content";
 import { ScrollHint } from "./ScrollHint";
 import { ParallaxGalleryBackground } from "./ParallaxGalleryBackground";
+import { HeroPortraitStrip } from "./HeroPortraitStrip";
 
 export const HeroSection = () => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -76,7 +77,7 @@ export const HeroSection = () => {
     >
       <ParallaxGalleryBackground heroRef={rootRef} />
 
-      <ScrollHint heroRef={rootRef} />
+      <ScrollHint />
 
       <div className="relative z-10 px-3 md:px-6 lg:container">
         <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-12 lg:gap-16 items-end">
@@ -85,7 +86,8 @@ export const HeroSection = () => {
             
 
             <div className="flex flex-col gap-3">
-            
+              <p className="hero-eyebrow text-[11px] font-mono uppercase tracking-[0.23em] text-primary">Shakil Ahmmed / Portfolio</p>
+              <p className="hero-name font-display text-lg font-medium tracking-tight text-foreground/80">Planning, building, testing and shipping web products.</p>
               {renderTitle()}
             </div>
 
@@ -93,10 +95,12 @@ export const HeroSection = () => {
               {t.description}
             </p>
 
+            <HeroPortraitStrip />
+
             <div className="hero-cta-row flex flex-wrap gap-3 pt-1">
               <a
                 href={t.primaryCtaHref}
-                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.03]"
+                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-slate-950 transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[.96]"
                 style={{
                   background: "hsl(var(--accent-primary))",
                   boxShadow: "0 8px 30px -8px hsl(var(--accent-primary)/0.65)",

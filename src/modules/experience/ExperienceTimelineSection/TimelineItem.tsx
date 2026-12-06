@@ -1,19 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import type { TExperience } from "../data/experiences";
 
 type Props = { experience: TExperience; index: number; isLast: boolean };
 
 export const TimelineItem = (props: Props) => {
-  const { experience, index, isLast } = props;
+  const { experience, isLast } = props;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.55, delay: index * 0.09, ease: [0.22, 1, 0.36, 1] }}
+    <div
       className="relative pl-12 pb-10 last:pb-0"
     >
       {/* logo / dot */}
@@ -86,6 +81,6 @@ export const TimelineItem = (props: Props) => {
           </li>
         ))}
       </ul>
-    </motion.div>
+    </div>
   );
 };

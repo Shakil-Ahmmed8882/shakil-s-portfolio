@@ -9,7 +9,7 @@ export const SkillsVariant = ({ mode }: { mode: Mode }) => {
   const groups = skillGroups.map((name) => ({ name, items: skills.filter((skill) => skill.group === name) }));
   return (
     <ParallaxSection id="skills" ghostTitle={content.ghost.skills}>
-      <SectionHeader eyebrow={content.skills.title} title={content.skills.titleAccent} subtitle={content.skills.description} />
+      <SectionHeader eyebrow={content.skills.eyebrow} title={`${content.skills.title} ${content.skills.titleAccent}`} subtitle={content.skills.description} />
       {mode === "v1" && <div className="mt-10 grid gap-4 md:grid-cols-2">
         {groups.map((group) => <section key={group.name} className="glass-card rounded-2xl p-6"><h3 className="font-display text-xl font-semibold">{group.name}</h3><ul className="mt-5 flex flex-wrap gap-2">{group.items.map((skill) => <li key={skill.name} className="rounded-full border border-border/70 px-3 py-1.5 text-sm">{skill.name}{skill.note && <span className="ml-1 text-xs text-muted-foreground">· {skill.note}</span>}</li>)}</ul></section>)}
       </div>}

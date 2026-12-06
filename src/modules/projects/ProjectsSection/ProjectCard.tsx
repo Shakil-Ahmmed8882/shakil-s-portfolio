@@ -8,7 +8,7 @@ import { ProjectPreview } from "./ProjectPreview";
 import { content } from "@/config/content";
 
 type Props = { project: TProject; index: number; layout?: "vertical" | "horizontal" };
-export const ProjectCard = ({ project, index, layout = "vertical" }: Props) => {
+export const ProjectCard = ({ project, layout = "vertical" }: Props) => {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const mx = useMotionValue(0);
@@ -31,8 +31,6 @@ export const ProjectCard = ({ project, index, layout = "vertical" }: Props) => {
   };
   return (
     <motion.article tabIndex={0} aria-label={project.title}
-      initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay: Math.min(index, 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
       onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
       onPointerMove={onMove}
       onPointerLeave={() => { setHovered(false); mx.set(0); my.set(0); }}

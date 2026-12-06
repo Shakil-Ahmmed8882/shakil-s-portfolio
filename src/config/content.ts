@@ -1,13 +1,13 @@
 /** Shared public copy for the base layout and every variant. */
 export const content = {
   site: { name: "Shakil Ahmmed", role: "AI-Powered Full-Stack Developer", headline: "AI-Powered Full-Stack Developer | Spec-Driven Planning & Execution, Automated Testing · High-Velocity Shipping", metaTitle: "Shakil Ahmmed - AI-Powered Full-Stack Developer", metaDescription: "AI-powered full-stack developer with 3+ years of hands-on experience building web applications." },
-  navbar: { logoLabel: "", ctaLabel: "Contact", ctaHref: "#contact", meLabel: "Learn more about me", links: [
+  navbar: { logoLabel: "Shakil Ahmmed", ctaLabel: "Contact", ctaHref: "#contact", meLabel: "More about me", links: [
     { id: "home", label: "Home" }, { id: "about", label: "About" }, { id: "skills", label: "Skills" }, { id: "experience", label: "Experience" }, { id: "projects", label: "Projects" },
   ] },
-  sidebar: { role: "AI-Powered Full-Stack Developer", statsLabel: "Hands-on experience and problems solved", navLabel: "Sections", contactLabel: "Get in touch", navItems: ["Profile", "Skills", "Experience", "Projects", "Contact"] },
+  sidebar: { role: "AI-Powered Full-Stack Developer", statsLabel: "Hands-on experience and problems solved", navLabel: "Sections", contactLabel: "Get in touch", navItems: ["Profile", "About", "Skills", "Experience", "Projects", "Contact"], focusLabel: "My approach", focusSteps: ["Plan", "Build", "Test", "Ship"], currentLabel: "Current role", currentValue: "Front-End Developer", currentCompany: "SpaceCats Tech", breadthLabel: "Working across", breadth: ["Production front ends", "APIs and databases", "Testing and delivery"] },
   hero: {
     title: "AI-Powered Full-Stack Developer", titleAccent: "Full-Stack Developer",
-    description: "I have 3+ years of hands-on experience building web apps across front end and back end. At SpaceCats Tech, I build production Next.js front ends for a US hospitality client. In client and personal projects, I build APIs, databases and payments. I plan with written specs, use Claude Code and Codex, and review and test the result.",
+    description: "I have 3+ years building web apps across front end and back end. At SpaceCats Tech, I build production Next.js front ends for a US hospitality client. I also build full-stack client and personal products, from APIs to payments. I plan with specs, use Claude Code and Codex, and test what ships.",
     primaryCtaLabel: "Contact", primaryCtaHref: "#contact", secondaryCtaLabel: "Download Resume", secondaryCtaHref: "/resume.pdf",
     location: "Chittagong, Bangladesh · Remote", yearsLabel: "Years hands-on", yearsValue: "3+", projectsLabel: "Problems solved", projectsValue: "188", stackLabel: "How I work", stackValue: "Plan · Build · Test · Ship",
   },
@@ -22,7 +22,7 @@ export const content = {
     learningFinished: "Data Structures & Algorithms (Phitron, 2026) — completed.",
     profileFacts: ["3+ years hands-on experience", "Front-End Developer at SpaceCats Tech", "Complete Web Development, year-long course", "Full-Stack track, 10+ technologies", "Data Structures & Algorithms, Certificate of Recognition", "Problem solver, 188 solved"],
   },
-  skills: { title: "Tech", titleAccent: "Stack", description: "The tools I plan, build, test and ship with." },
+  skills: { eyebrow: "02 — Capabilities", title: "Tech", titleAccent: "Stack", description: "The tools I plan, build, test and ship with." },
   experience: { eyebrow: "03 — Professional Journey", title: "Experience & milestones.", subtitle: "Front-end work on production teams, full-stack work in client and personal projects.", timeline: { label: "Timeline" }, certificates: { label: "Certificates", openOriginal: "Open original", close: "Close certificate", viewThumbnail: "View thumbnail", viewPreview: "View preview" }, cp: { label: "Problem solving", solvedSuffix: "solved" } },
   projects: { eyebrow: "04 — Selected Work", title: "Selected projects.", subtitle: "Company, client, personal and course work, with each contribution labelled.", caseStudyLabel: "project", liveLabel: "Live", repoLabel: "Code", frontendLabel: "Front end code", backendLabel: "Back end code", demoLabel: "Demo", videoLabel: "Video", apiLabel: "API" },
   contact: { eyebrow: "05 — Contact", title: "Say hello", subtitle: "I can help with full-stack web apps, production front ends and AI-assisted delivery.", emailLabel: "Email", formNameLabel: "Name", formEmailLabel: "Email", formMessageLabel: "Message", formNamePlaceholder: "Your name", formEmailPlaceholder: "you@domain.com", formMessagePlaceholder: "Tell me about your project, timeline, and goals…", formSubmitLabel: "Send message", formSendingLabel: "Sending…", formSuccess: "Thanks — I'll get back to you within a day or two.", formError: "Something went wrong. Please try again or email me directly." },

@@ -21,6 +21,7 @@ export const FooterQuickLinks = () => {
             {l.label}
           </a>
         ))}
+        <a href="/me" className="w-fit text-sm text-muted-foreground transition-colors hover:text-primary">{content.navbar.meLabel}</a>
       </nav>
     </div>
   );

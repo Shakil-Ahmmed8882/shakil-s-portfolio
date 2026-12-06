@@ -22,7 +22,7 @@ type Props = {
 };
 
 export const ParallaxSection = (props: Props) => {
-  const { id, children, className, yOffset = 40, ghostTitle } = props;
+  const { id, children, className, yOffset = 16, ghostTitle } = props;
   const sectionRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
 
@@ -30,19 +30,21 @@ export const ParallaxSection = (props: Props) => {
     const section = sectionRef.current;
     const inner = innerRef.current;
     if (!section || !inner) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
         inner,
-        { y: yOffset },
+        { y: yOffset, opacity: .82 },
         {
           y: 0,
-          ease: "none",
+          opacity: 1,
+          duration: .7,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: section,
-            start: "top bottom",
-            end: "top 20%",
-            scrub: 1.2,
+            start: "top 88%",
+            once: true,
           },
         },
       );
