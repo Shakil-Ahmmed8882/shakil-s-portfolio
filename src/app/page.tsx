@@ -7,7 +7,6 @@ import { ProjectsArea } from "@/modules/projects/ProjectsArea";
 import { ContactArea } from "@/modules/contact/ContactArea";
 import { FooterLayout } from "@/modules/footer/FooterLayout";
 import { ProfileSidebar } from "@/modules/shared/components/ProfileSidebar";
-import { VariantSwitcher } from "@/modules/shared/components/VariantSwitcher";
 import { resolveVariants, type VariantQuery } from "@/config/variants";
 
 export default async function Page({ searchParams }: { searchParams: Promise<VariantQuery> }) {
@@ -29,7 +28,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<Var
           </div>
         </div>
       </div>
-      <VariantSwitcher selection={selection} />
     </main>
   );
 }
