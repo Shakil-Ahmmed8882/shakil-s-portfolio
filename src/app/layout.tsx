@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Inter, Space_Grotesk } from "next/font/google";
-import { ThemeProvider } from "@/modules/shared/theme/ThemeProvider";
 import { SmoothScrollProvider } from "@/modules/shared/scroll/SmoothScrollProvider";
 import { AmbientScene } from "@/modules/shared/background/AmbientScene";
 import { SocialBar } from "@/modules/shared/components/SocialBar";
@@ -34,20 +33,18 @@ export default function RootLayout(props: Props) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} dark`}
       suppressHydrationWarning
     >
       <body className="font-sans">
-        <ThemeProvider>
-          <DynamicFavicon />
-          <SmoothScrollProvider>
-            <AmbientScene />
-            <SocialBar />
-            <ClickRipple />
-            <div className="relative z-10">{children}</div>
-            <Toaster position="bottom-right" theme="system" />
-          </SmoothScrollProvider>
-        </ThemeProvider>
+        <DynamicFavicon />
+        <SmoothScrollProvider>
+          <AmbientScene />
+          <SocialBar />
+          <ClickRipple />
+          <div className="relative z-10">{children}</div>
+          <Toaster position="bottom-right" theme="dark" />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

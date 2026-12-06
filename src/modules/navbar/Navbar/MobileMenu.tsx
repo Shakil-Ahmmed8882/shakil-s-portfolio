@@ -3,7 +3,6 @@
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavbarSelector } from "./NavbarContext";
-import { ThemeToggle } from "@/modules/shared/components/ThemeToggle";
 import { content } from "@/config/content";
 import { usePathname } from "next/navigation";
 
@@ -15,7 +14,6 @@ export const MobileMenu = () => {
 
   return (
     <div className="lg:hidden flex items-center gap-1">
-      <ThemeToggle />
       <button
         className="inline-flex h-9 w-9 items-center justify-center rounded-full glass text-muted-foreground hover:text-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         aria-label="Toggle menu"

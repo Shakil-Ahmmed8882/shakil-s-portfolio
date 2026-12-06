@@ -8,7 +8,7 @@ import { useEffect } from "react";
  * current theme's primary color — even if you swap the hue at runtime.
  *
  * Watches:
- *   • `documentElement.classList` (light/dark switch)
+ *   • `documentElement.classList`
  *   • `documentElement.style` (inline override of --p-h)
  */
 export const DynamicFavicon = () => {

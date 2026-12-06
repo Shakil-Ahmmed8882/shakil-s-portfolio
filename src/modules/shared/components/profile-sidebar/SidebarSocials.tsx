@@ -1,6 +1,5 @@
 import { Facebook, Github, Linkedin, Mail, MessageCircle, X } from "lucide-react";
 import { sidebarSocialLinks } from "@/modules/shared/data/socials";
-import { ThemeToggle } from "../ThemeToggle";
 
 const icons = {
   github: Github,
@@ -28,6 +27,5 @@ export const SidebarSocials = () => (
         </a>
       );
     })}
-    <ThemeToggle />
   </div>
 );

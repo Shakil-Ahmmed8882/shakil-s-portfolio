@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 import { useNavbarSelector } from "./NavbarContext";
 import { NavLink } from "./NavLink";
 import { MobileMenu } from "./MobileMenu";
-import { ThemeToggle } from "@/modules/shared/components/ThemeToggle";
 import { Logo } from "@/modules/shared/components/Logo";
 import { content } from "@/config/content";
 import { usePathname } from "next/navigation";
@@ -55,7 +54,6 @@ export const NavbarContent = () => {
 
           {/* right controls */}
           <div className="hidden lg:flex items-center gap-2">
-            <ThemeToggle />
             <a
               href={pathname === "/me" ? `/${ctaHref}` : ctaHref}
               className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-white transition-all hover:scale-105"
