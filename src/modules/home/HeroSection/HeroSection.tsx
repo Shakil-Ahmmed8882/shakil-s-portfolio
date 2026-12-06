@@ -1,168 +1,117 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ArrowUpRight, Download, MapPin } from "lucide-react";
+import Image from "next/image";
 import { content } from "@/config/content";
-import { ScrollHint } from "./ScrollHint";
-import { ParallaxGalleryBackground } from "./ParallaxGalleryBackground";
-import { HeroPortraitStrip } from "./HeroPortraitStrip";
+import { MagneticButton } from "./MagneticButton";
+import { useBleedRight } from "./useBleedRight";
+
+const tools = ["Claude Code", "Codex", "Figma", "Git & GitHub"] as const;
+const chipClass = "inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(20,20,22,0.88)] px-[14px] py-2 text-[14px]";
+
+const HeroStat = ({ value, label }: { value: string; label: string }) => (
+  <div>
+    <b className="block font-display text-[38px] font-semibold leading-none tracking-[-.03em] text-[hsl(var(--accent-primary))]">
+      {value}
+    </b>
+    <span className="mt-[6px] block text-[13px] text-[rgba(244,244,245,0.62)]">
+      {label}
+    </span>
+  </div>
+);
 
 export const HeroSection = () => {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const curtainTopRef = useRef<HTMLDivElement>(null);
-  const curtainBottomRef = useRef<HTMLDivElement>(null);
-  const t = content.hero;
-
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-
-    const ctx = gsap.context(() => {
-      /* ── curtain panels start covering full viewport ── */
-      gsap.set(curtainTopRef.current, { yPercent: 0 });
-      gsap.set(curtainBottomRef.current, { yPercent: 0 });
-
-      gsap.set(".hero-eyebrow, .hero-name, .hero-meta, .hero-cta-row, .hero-stat", {
-        opacity: 0,
-        y: 18,
-      });
-      gsap.set(".hero-title-line", { yPercent: 110, skewY: 4 });
-      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-
-      /* 1. curtains part — top slides up, bottom slides down */
-      tl.to(curtainTopRef.current, { yPercent: -100, duration: 1.1, ease: "power4.inOut" })
-        .to(curtainBottomRef.current, { yPercent: 100, duration: 1.1, ease: "power4.inOut" }, "<")
-        /* 2. content entrance */
-        .to(".hero-eyebrow", { opacity: 1, y: 0, duration: 0.6 }, "-=0.3")
-        .to(".hero-name", { opacity: 1, y: 0, duration: 0.6 }, "-=0.35")
-        .to(
-          ".hero-title-line",
-          { yPercent: 0, skewY: 0, duration: 1, stagger: 0.08 },
-          "-=0.3"
-        )
-        .to(".hero-meta", { opacity: 1, y: 0, duration: 0.55 }, "-=0.55")
-        .to(".hero-cta-row", { opacity: 1, y: 0, duration: 0.55 }, "-=0.4")
-        .to(
-          ".hero-stat",
-          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08 },
-          "-=0.45"
-        );
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
-
-  /* split title once at the highlighted word so we can color it */
-  const renderTitle = () => {
-    const parts = t.title.split(t.titleAccent);
-    return (
-      <h1 className="font-display font-semibold leading-[0.95] tracking-tight text-[clamp(2.4rem,6.5vw,5.6rem)]">
-        <span className="block overflow-hidden">
-          <span className="hero-title-line block">
-            {parts[0]}
-            <span style={{ color: "hsl(var(--accent-primary))" }}>{t.titleAccent}</span>
-            {parts[1]}
-          </span>
-        </span>
-      </h1>
-    );
-  };
+  const sectionRef = useBleedRight();
+  const hero = content.hero;
+  const accentWord = hero.titleAccent.split(" ")[0];
+  const beforeAccent = hero.title.split(hero.titleAccent)[0].trim();
+  const afterAccent = hero.titleAccent.slice(accentWord.length).trim();
 
   return (
     <section
       id="home"
-      ref={rootRef}
-      className="relative flex items-center pt-24 pb-12 md:pt-32 md:pb-20 scroll-mt-24 min-h-[88vh]"
+      ref={sectionRef}
+      className="relative min-h-[calc(100vh-64px)] scroll-mt-24"
     >
-      <ParallaxGalleryBackground heroRef={rootRef} />
+      <div
+        className="absolute bottom-0 z-10 hidden h-[90%] w-[630px] xl:block"
+        style={{
+          right: "calc(-1 * var(--bleed-right, calc(max(0px, (100vw - 1440px) / 2) + 32px)))",
+        }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            maskImage: "linear-gradient(to right, transparent 0, #000 30%), linear-gradient(to bottom, transparent 0, #000 14%)",
+            maskComposite: "intersect",
+            WebkitMaskImage: "linear-gradient(to right, transparent 0, #000 30%), linear-gradient(to bottom, transparent 0, #000 14%)",
+            WebkitMaskComposite: "source-in",
+          }}
+        >
+          <Image
+            src="/me/me.jpeg"
+            alt={content.site.name}
+            fill
+            priority
+            sizes="630px"
+            className="object-cover object-[60%_18%]"
+          />
+        </div>
+        <div className={`${chipClass} absolute bottom-8 right-7 text-white`}>
+          <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-[hsl(var(--accent-primary))]" aria-hidden="true" />
+          {content.sidebar.currentValue} at {content.sidebar.currentCompany}
+        </div>
+      </div>
 
-      <ScrollHint />
+      <div className="relative z-20 pb-16 pt-[56px] xl:pl-[28px]">
+        <div className="w-full max-w-[560px]">
+          <p className="font-ui-mono text-[13px] uppercase tracking-[.2em] text-[hsl(var(--accent-primary))]">
+            {content.site.name} / Portfolio
+          </p>
 
-      <div className="relative z-10 px-3 md:px-6 lg:container">
-        <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-12 lg:gap-16 items-end">
-          {/* ── LEFT: identity + title + ctas ─────────────── */}
-          <div className="flex flex-col gap-8">
-            
+          <h1
+            aria-label={hero.title}
+            className="mt-[14px] font-display text-[clamp(26px,7vw,54px)] font-semibold leading-none tracking-[-.035em]"
+          >
+            <span className="block" aria-hidden="true">{beforeAccent.trim()}</span>
+            <span className="block whitespace-nowrap" aria-hidden="true">
+              <span className="text-[hsl(var(--accent-primary))]">{accentWord}</span> {afterAccent}
+            </span>
+          </h1>
 
-            <div className="flex flex-col gap-3">
-              <p className="hero-eyebrow text-[11px] font-mono uppercase tracking-[0.23em] text-primary">Shakil Ahmmed / Portfolio</p>
-              <p className="hero-name font-display text-lg font-medium tracking-tight text-foreground/80">Planning, building, testing and shipping web products.</p>
-              {renderTitle()}
-            </div>
+          <p className="mt-5 max-w-[520px] text-[17px] leading-[1.65] text-[rgba(244,244,245,0.68)]">
+            {hero.description}
+          </p>
 
-            <p className="hero-meta max-w-[58ch] text-base md:text-[17px] leading-relaxed text-foreground/70">
-              {t.description}
-            </p>
-
-            <HeroPortraitStrip />
-
-            <div className="hero-cta-row flex flex-wrap gap-3 pt-1">
-              <a
-                href={t.primaryCtaHref}
-                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-slate-950 transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[.96]"
-                style={{
-                  background: "hsl(var(--accent-primary))",
-                  boxShadow: "0 8px 30px -8px hsl(var(--accent-primary)/0.65)",
-                }}
-              >
-                {t.primaryCtaLabel}
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-              <a
-                href={t.secondaryCtaHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold glass text-foreground transition-all duration-300 hover:scale-[1.03] hover:border-[hsl(var(--accent-primary)/0.5)]"
-              >
-                <Download size={14} />
-                {t.secondaryCtaLabel}
-              </a>
-            </div>
+          <div className="mt-[26px] flex flex-wrap gap-3">
+            <MagneticButton
+              href={hero.secondaryCtaHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center rounded-full bg-[hsl(var(--accent-primary))] px-[26px] py-[14px] text-[15px] font-semibold text-[#04181c] shadow-[0_8px_30px_-8px_hsl(var(--accent-primary)/0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {hero.secondaryCtaLabel}
+            </MagneticButton>
+            <MagneticButton
+              href={hero.primaryCtaHref}
+              className="inline-flex items-center justify-center rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.06)] px-[26px] py-[14px] text-[15px] font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {hero.primaryCtaLabel}
+            </MagneticButton>
           </div>
 
-          {/* ── RIGHT: editorial stat block ───────────────── */}
-          <aside className="flex flex-col gap-5">
-            <div className="hero-meta flex items-center gap-2 text-xs text-muted-foreground">
-              <MapPin size={12} style={{ color: "hsl(var(--accent-primary))" }} />
-              {t.location}
-            </div>
+          <div className="mt-6 flex flex-wrap gap-[10px]">
+            {tools.map((tool) => <span key={tool} className={chipClass}>{tool}</span>)}
+          </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <StatCard label={t.yearsLabel} value={t.yearsValue} />
-              <StatCard label={t.projectsLabel} value={t.projectsValue} />
-              <div className="hero-stat col-span-2 glass-card rounded-2xl p-4">
-                <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">
-                  {t.stackLabel}
-                </p>
-                <p className="mt-1.5 font-display text-base font-semibold tracking-tight text-foreground">
-                  {t.stackValue}
-                </p>
-              </div>
-            </div>
-
-         
-          </aside>
+          <div className="mt-[30px] flex flex-wrap items-end gap-x-[44px] gap-y-5 border-t border-[rgba(255,255,255,0.1)] pt-[22px]">
+            <HeroStat value={hero.yearsValue} label={hero.yearsLabel} />
+            <HeroStat value={hero.projectsValue} label={hero.projectsLabel} />
+            <span className="border-l-2 border-[hsl(var(--accent-primary))] pl-3 font-ui-mono text-[12px] uppercase tracking-[.14em] text-[rgba(244,244,245,0.62)]">
+              {hero.stackValue}
+            </span>
+          </div>
         </div>
       </div>
     </section>
   );
 };
-
-const StatCard = (props: { label: string; value: string }) => {
-  const { label, value } = props;
-  return (
-    <div className="hero-stat glass-card rounded-2xl p-4">
-      <p className="font-display text-3xl font-semibold tracking-tight text-foreground tabular-nums">
-        {value}
-      </p>
-      <p className="mt-1 text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">
-        {label}
-      </p>
-    </div>
-  );
-};
-
