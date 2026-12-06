@@ -14,7 +14,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Var
   return (
     <main>
       <div className="mx-auto xl:flex xl:min-h-screen xl:max-w-[1440px] xl:gap-10 xl:px-6">
-        <ProfileSidebar />
+        <ProfileSidebar variant={selection.profile} />
         <div className="min-w-0 flex-1">
           <NavbarLayout />
           <div className="mx-auto max-w-[1440px] px-4 md:px-6">

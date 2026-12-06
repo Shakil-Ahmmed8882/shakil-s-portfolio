@@ -3,9 +3,10 @@ import { SidebarNav } from "./profile-sidebar/SidebarNav";
 import { SidebarSocials } from "./profile-sidebar/SidebarSocials";
 import Image from "next/image";
 import { ArrowDownToLine, Mail } from "lucide-react";
+import type { VariantName } from "@/config/variants";
 
-export const ProfileSidebar = () => (
-  <div className="profile-sidebar">
+export const ProfileSidebar = ({ variant = "base" }: { variant?: VariantName }) => (
+  <div className={`profile-sidebar profile-sidebar-${variant}`}>
     <aside aria-label="Profile sidebar" className="profile-sidebar-card">
       <div className="profile-sidebar-top">
         <div className="profile-sidebar-identity">

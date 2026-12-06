@@ -353,6 +353,16 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .profile-sidebar *, .profile-sidebar *::before, .profile-sidebar *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+.profile-sidebar-v1 .profile-sidebar-identity { flex-direction: row; gap: 12px; text-align: left; }
+.profile-sidebar-v1 .profile-sidebar-photo-shell { width: 76px; height: 76px; flex-basis: 76px; }
+.profile-sidebar-v1 .profile-sidebar-identity-copy { text-align: left; }
+.profile-sidebar-v1 .profile-sidebar-name { margin-top: 0; }
+.profile-sidebar-v2 .profile-sidebar-photo-shell { width: 118px; height: 118px; flex-basis: 118px; border-radius: 20px; }
+.profile-sidebar-v2 .profile-sidebar-stats { border-radius: 4px; }
+.profile-sidebar-v3 .profile-sidebar-identity { flex-direction: row; gap: 14px; text-align: left; }
+.profile-sidebar-v3 .profile-sidebar-photo-shell { width: 92px; height: 112px; flex-basis: 92px; border-radius: 12px; }
+.profile-sidebar-v3 .profile-sidebar-identity-copy { text-align: left; }
+.profile-sidebar-v3 .profile-sidebar-name { margin-top: 0; }
 @keyframes ambient-blink {
   0%, 100% { opacity: 0.15; transform: translate3d(0, 0, 0) scale(0.85); }
   45%      { opacity: 0.95; transform: translate3d(2px, -6px, 0) scale(1.15); }
