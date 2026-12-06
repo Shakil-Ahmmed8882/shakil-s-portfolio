@@ -1,6 +1,6 @@
 # Portfolio variants
 
-Each area reads its default from [src/config/variants.ts](src/config/variants.ts). The default is `base` in all six areas. A valid query parameter overrides one area for that request; the development switcher changes those parameters. The live base sections retain their original layout components and use the corrected shared facts. Change one value in `variants` to select a version for deployment.
+Each area reads its default from [src/config/variants.ts](src/config/variants.ts). The default is `base` in all six areas. A valid query parameter overrides one area for that request. The floating **Compare layouts** control is visible in production builds and changes the current page's sections; selecting a version updates the URL so the preview can be shared. The base sections retain their original layout components and use the corrected shared facts. Change one value in `variants` to set a permanent default.
 
 Plan: keep the original sections as base and route each area independently.
 Profile uses editorial, centered and portrait-led compositions.
