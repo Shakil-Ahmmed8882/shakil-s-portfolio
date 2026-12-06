@@ -16,6 +16,7 @@ SPEC/
   06-contact.md     Contact + footer (email-first)
   07-me.md          /me page ("More about me")
   08-sidebar.md     Profile sidebar (banner + overlapping avatar)
+  09-turnaround.md  Project turnaround (new section between Projects and Contact)
   PROMPTS.md        this file
   reference/        approved pixel targets: hero-v1, about-a, skills-1, experience-2, projects-1, contact-4, me-1, sidebar-3 (.png, 1920×1080+)
   source/           the exact HTML/CSS that rendered each reference (*-variants.cjs)
@@ -39,12 +40,12 @@ One Codex session does all tasks **in order on one local branch `redesign/all`**
 | 06 | `06-contact.md` | `src/modules/contact/variants/v4/*` (new), `ContactArea.tsx`, new files in `public/social-icons/`, `src/modules/footer/FooterSection/FooterV4.tsx` (new), `FooterLayout.tsx`, and the one footer line in `src/app/page.tsx` | all else |
 | 07 | `07-me.md` | `src/modules/me/variants/v4/*` (new), `MeArea.tsx` | all else |
 | 08 | `08-sidebar.md` | `src/modules/shared/components/profile-sidebar/ProfileSidebarV4.tsx` (new), `ProfileSidebar.tsx`, `src/app/me/page.tsx` | all else |
+| 09 | `09-turnaround.md` | `src/modules/impact/*` (new), one line in `src/app/page.tsx` | all else |
 
 `src/config/content.ts` and the navbar are read-only for everyone. Do not delete or rewrite the base, v1, v2, v3 variants.
 
-## Not designed yet (do NOT build, do NOT invent)
-- The **Before & After** block (before/after of work done at the company). The owner will describe it later.
-- Anything not in a task file.
+## Not designed yet
+- Nothing pending. Anything not in a task file is NOT to be built.
 
 ## Already in the working tree
 Task 00 already exists as uncommitted changes on branch `redesign/shell` (`variants.ts`, `VariantSwitcher.tsx`, `VARIANTS.md`, `layout.tsx`, `globals.css`, `public/tile.svg`) plus the untracked `docs/redesign/` folder. Do not redo it: verify it against the acceptance list in `00-shell.md`, fix only what is missing, then commit.
@@ -68,7 +69,7 @@ Git: you are on branch redesign/shell with uncommitted work. Create the branch r
 tree (git switch -c redesign/all), commit the existing shell work together with docs/redesign as the first commit
 ("redesign(00): shell"), then do the tasks strictly in this order, ONE LOCAL COMMIT PER TASK on redesign/all:
 00 verify shell (SPEC/00-shell.md) -> 00b (same file, part 2) -> 01 hero -> 02 about -> 03 skills -> 04 experience ->
-05 projects -> 06 contact -> 07 me -> 08 sidebar.
+05 projects -> 06 contact -> 07 me -> 08 sidebar -> 09 turnaround.
 Each task edits ONLY the files listed for it in the ownership table. Never push, never merge, never amend or force,
 never touch main or portfolio-variants.
 
@@ -77,9 +78,9 @@ at a time. After each task run `npx tsc --noEmit` and `npm run lint`; if either 
 attempts), then commit and note any remaining failure in the report. Apply the vercel-react-best-practices skill when you
 write React.
 
-Do not build the "Before & After" block or anything not described in a task file.
+Do not build anything that is not described in a task file.
 
-When all ten steps are committed, write SPEC/REPORT.md (commit it too) with, per task: files created/changed, tsc and
+When all eleven steps are committed, write SPEC/REPORT.md (commit it too) with, per task: files created/changed, tsc and
 lint results, the acceptance checklist (done / not done), what was NOT verified in a browser, and open questions. Say
 plainly that nothing was compared visually against the reference PNGs, because no browser was run. Then print a short
 summary and stop.
@@ -98,4 +99,3 @@ invent anything. No dev server or browser. Run `npx tsc --noEmit` and `npm run l
 ## After Codex finishes (owner checklist)
 1. `git log --oneline` on `redesign/all` should show 10+ commits. Run the app once on the main checkout and compare each section with `reference/*.png` at 1920×1080 (`/`, `/me`).
 2. Read `SPEC/REPORT.md` → "Open questions" (likely: Codex/BullMQ stand-in icons, AmbientScene overlays over the foam tile, `profileFacts` chips, project preview images missing for 7 projects).
-3. Then describe the **Before & After** block so it can be designed and added as task 09.

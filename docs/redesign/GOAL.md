@@ -37,6 +37,7 @@ Capture rule for every comparison: Playwright viewport **1920 × (picture height
 | 6 | Contact + footer | `reference/contact-4.png` (1920×1500) | `06-contact.md` (+ `source/contact-variants.cjs`, variant 4) | `/#contact` |
 | 7 | /me | `reference/me-1.png` (1920×1300) | `07-me.md` (+ `source/me-variants.cjs`, variant 1) | `/me` |
 | 8 | Sidebar | `reference/sidebar-3.png` (1920×1080) | `08-sidebar.md` (+ `source/sidebar-variants.cjs`, variant 3) | every page, left column |
+| 9 | Project turnaround (NEW section between Projects and Contact) | `reference/turnaround-5.png` (1920×1080) | `09-turnaround.md` (+ `source/turnaround-variants.cjs`, variant 5) | `/#impact` |
 | 0 | Global background | `assets/tile.svg` (5×5 tile) | `00-shell.md` | every page |
 
 ## 3. Order of work (strict, one local commit per step on branch `redesign/all`)
@@ -46,7 +47,7 @@ Capture rule for every comparison: Playwright viewport **1920 × (picture height
    - Delete the `<VariantSwitcher … />` render from `src/app/page.tsx` and `src/app/me/page.tsx` and delete `src/modules/shared/components/VariantSwitcher.tsx` (nothing else imports it; grep first).
    - `src/config/variants.ts`: every area defaults to `v4`, and `resolveVariants` ignores the query string and always returns the defaults (keep the types so the `*Area.tsx` routers still compile). Update `VARIANTS.md` in one sentence ("single locked design").
    - Playwright check: the text "Compare layouts" and any variant `<select>` do not exist on `/` or `/me`.
-2. Hero → 3. About → 4. Skills → 5. Experience → 6. Projects → 7. Contact + footer → 8. /me → 9. Sidebar. For each: read its spec file, reference picture and source script, implement only the owned files listed in `PROMPTS.md`, then run the verification loop (section 4), then commit `redesign(<section>): …`.
+2. Hero → 3. About → 4. Skills → 5. Experience → 6. Projects → 7. Contact + footer → 8. /me → 9. Sidebar → 10. Project turnaround (`09-turnaround.md`, a new section: eyebrow `05 — Impact`, Contact becomes `06 — Contact`). For each: read its spec file, reference picture and source script, implement only the owned files listed in `PROMPTS.md`, then run the verification loop (section 4), then commit `redesign(<section>): …`.
 10. **Final pass** (section 6) and write `docs/redesign/REPORT.md`, commit it.
 
 ## 4. Verification loop (run after EVERY section, in the browser, until green)
@@ -81,6 +82,8 @@ For the section:
 
 **8 Sidebar (check on `/` and `/me`):** `aside` width 340px; banner 74px high with the dotted tile; avatar 104px circle centred; **avatar is hidden (opacity 0) while the hero is on screen and visible (opacity 1) after scrolling past the hero, and always visible on `/me`**; text `Problems solved`, `Years hands-on`, `Current role`, `My approach` and `Digital portfolio` do NOT appear inside the sidebar; five social icons in one bar directly under the location line; exactly 7 nav rows (Profile, About, Skills, Experience, Projects, Contact, More about me), each 41px high, the active one white with an accent arrow, the others show numbers 01–07; `Working across` chips; `Download Resume` (44px) and `Get in touch` (42px) at the bottom; **no social icons at the very bottom**; everything fits 1080px height with no inner scroll; clicking a nav row scrolls to its section and moves the active state.
 
+**9 Project turnaround (`/#impact`, sits between Projects and Contact):** title `Project turnaround.` at 54px, eyebrow `05 — Impact`, Contact eyebrow now `06 — Contact`; `section#impact` exists once; case selector row with one card per case (hidden when only one case; no "Added soon" placeholders on the live site), the first case selected by default (`aria-selected="true"`, cyan border); compare card is two equal columns (±2px), Before side greyscale with diagonal stripes, After side with accent stats, a 2px accent divider with a 44px round handle in the centre; three "how" cards below with gap 14px; clicking another case (when more than one exists; verify by temporarily adding a second case object, then remove it) swaps the card without layout jump and arrow keys move the selection; the copy equals `09-turnaround.md` exactly and contains no other numbers; no horizontal scroll at 390 (Before stacks above After).
+
 ## 5. Hard rules
 
 - Only edit the files your section owns (`PROMPTS.md` table) plus the removals listed in step 1. Do not delete or rewrite other variants (`base`, `v1`–`v3`).
@@ -93,7 +96,7 @@ For the section:
 
 - [ ] `npx tsc --noEmit` and `npm run lint` pass.
 - [ ] "Compare layouts" / variant switcher gone from `/` and `/me`; `VariantSwitcher.tsx` deleted; query strings change nothing.
-- [ ] Sections 1–9 each passed their measurements and have a before/after screenshot path in the report.
+- [ ] Sections 1–9 and the project turnaround section each passed their measurements and have a before/after screenshot path in the report.
 - [ ] No console errors on `/` and `/me`; no broken images; no horizontal scroll at 1920, 1280, 390.
 - [ ] Hover scroll preview, certificate modal, contact-form validation, sidebar avatar rule and nav scrolling all tested.
 - [ ] `git log --oneline` on `redesign/all` shows one commit per step; working tree clean.

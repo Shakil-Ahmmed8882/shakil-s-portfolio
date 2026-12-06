@@ -15,6 +15,7 @@ This folder is the complete, approved spec for Codex. Start with `PROMPTS.md` (h
 | `06-contact.md` | Contact + footer: email-first card, form + links |
 | `07-me.md` | /me page: hero split + six block cards |
 | `08-sidebar.md` | Profile sidebar: banner, overlapping avatar, socials bar, contents nav |
+| `09-turnaround.md` | Project turnaround: case thumbnails + compare slider (new section) |
 | `GOAL.md` | THE MAIN PROMPT: strict end-to-end goal with Playwright checks per section |
 | `reference/` | Approved pixel targets: `hero-v1.png`, `about-a.png`, `skills-1.png` |
 | `source/` | Exact HTML/CSS that rendered the references |
