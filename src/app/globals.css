@@ -122,7 +122,7 @@
     align-items: center;
     gap: 12px;
     color: rgba(244, 244, 245, .6);
-    font: 400 12px/1.2 var(--font-space-mono), ui-monospace, monospace;
+    font: 400 12px/1.2 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     letter-spacing: .22em;
     text-transform: uppercase;
   }
@@ -135,7 +135,7 @@
   }
 
   .font-ui-mono {
-    font-family: var(--font-space-mono), ui-monospace, monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   }
 }
 

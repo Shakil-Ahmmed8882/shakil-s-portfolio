@@ -1,30 +1,27 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter, Space_Grotesk, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { SmoothScrollProvider } from "@/modules/shared/scroll/SmoothScrollProvider";
 import { SocialBar } from "@/modules/shared/components/SocialBar";
 import { ClickRipple } from "@/modules/shared/effects/ClickRipple";
-import { DynamicFavicon } from "@/modules/shared/components/DynamicFavicon";
 import { Toaster } from "sonner";
 import { content } from "@/config/content";
 
-const inter = Inter({
-  subsets: ["latin"],
+/* Fonts are self-hosted so every route renders the same fonts, online or offline. Do not change them. */
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
+  weight: "300 700",
   variable: "--font-space-grotesk",
   display: "swap",
-});
-
-const spaceMono = Space_Mono({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-space-mono",
-  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -39,11 +36,10 @@ export default function RootLayout(props: Props) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${spaceMono.variable} dark`}
+      className={`${inter.variable} ${spaceGrotesk.variable} dark`}
       suppressHydrationWarning
     >
       <body className="font-sans">
-        <DynamicFavicon />
         <SmoothScrollProvider>
           <SocialBar />
           <ClickRipple />
