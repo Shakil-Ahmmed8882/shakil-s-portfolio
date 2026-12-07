@@ -145,7 +145,7 @@ const CertificateRow = ({
   <button
     type="button"
     onClick={() => onSelect(certificate)}
-    className="flex w-full items-center gap-3 rounded-[12px] border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.04)] p-[8px_10px] text-left"
+    className="flex w-full items-start gap-3 rounded-[12px] border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.04)] p-[10px_12px] text-left"
   >
     <Image
       src={certificate.logo}
@@ -161,6 +161,9 @@ const CertificateRow = ({
       </span>
       <span className="mt-[2px] block text-[11.5px] leading-[normal] text-[rgba(244,244,245,0.55)]">
         {certificate.issuer} · {certificate.year}
+      </span>
+      <span className="mt-[6px] block text-[12.5px] leading-[1.5] text-[rgba(244,244,245,0.68)]">
+        {certificate.detail}
       </span>
     </span>
   </button>
@@ -189,12 +192,11 @@ export const ExperienceV4 = () => {
   return (
     <ParallaxSection
       id="experience"
-      ghostTitle={content.ghost.experience}
       className="py-[40px] md:py-[40px]"
     >
       <div>
         <p className="foam-eyebrow">{content.experience.eyebrow}</p>
-        <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-none tracking-[-.035em]">
+        <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
           {title.slice(0, titleSpace)}{" "}
           <span className="text-[hsl(var(--accent-primary))]">
             {title.slice(titleSpace + 1)}
@@ -212,15 +214,15 @@ export const ExperienceV4 = () => {
           </div>
 
           <div className="flex flex-col gap-[14px]">
-            <section className="foam-card p-[20px_22px]">
+            <section className="foam-card p-[14px_18px]">
               <p className="font-ui-mono text-[11px] leading-[normal] tracking-[.14em] text-[rgba(244,244,245,0.5)] uppercase">
                 {content.experience.cp.label}
               </p>
-              <div className="mt-[8px] mb-[14px] flex items-baseline gap-[10px]">
-                <span className="font-display text-[54px] font-semibold leading-none tracking-[-.03em]">
+              <div className="mt-[6px] mb-[10px] flex items-baseline gap-[8px]">
+                <span className="font-display text-[30px] font-semibold leading-none tracking-[-.03em]">
                   {totalProblemsSolved}
                 </span>
-                <span className="text-[15.5px] leading-[1.6] text-[rgba(244,244,245,0.68)]">
+                <span className="text-[13px] leading-[1.6] text-[rgba(244,244,245,0.68)]">
                   {content.experience.cp.solvedSuffix}
                 </span>
               </div>
