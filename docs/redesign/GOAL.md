@@ -38,6 +38,7 @@ Capture rule for every comparison: Playwright viewport **1920 × (picture height
 | 7 | /me | `reference/me-1.png` (1920×1300) | `07-me.md` (+ `source/me-variants.cjs`, variant 1) | `/me` |
 | 8 | Sidebar | `reference/sidebar-3.png` (1920×1080) | `08-sidebar.md` (+ `source/sidebar-variants.cjs`, variant 3) | every page, left column |
 | 9 | Project turnaround (NEW section between Projects and Contact) | `reference/turnaround-5.png` (1920×1080) | `09-turnaround.md` (+ `source/turnaround-variants.cjs`, variant 5) | `/#impact` |
+| 10 | Logo (icon only, no text; navbar + favicon) | `logo/logo-sheet.png` | `10-logo.md` (+ `logo/*.svg`, `logo/*.png`, `logo/favicon.ico`) | navbar, browser tab |
 | 0 | Global background | `assets/tile.svg` (5×5 tile) | `00-shell.md` | every page |
 
 ## 3. Order of work (strict, one local commit per step on branch `redesign/all`)
@@ -47,7 +48,7 @@ Capture rule for every comparison: Playwright viewport **1920 × (picture height
    - Delete the `<VariantSwitcher … />` render from `src/app/page.tsx` and `src/app/me/page.tsx` and delete `src/modules/shared/components/VariantSwitcher.tsx` (nothing else imports it; grep first).
    - `src/config/variants.ts`: every area defaults to `v4`, and `resolveVariants` ignores the query string and always returns the defaults (keep the types so the `*Area.tsx` routers still compile). Update `VARIANTS.md` in one sentence ("single locked design").
    - Playwright check: the text "Compare layouts" and any variant `<select>` do not exist on `/` or `/me`.
-2. Hero → 3. About → 4. Skills → 5. Experience → 6. Projects → 7. Contact + footer → 8. /me → 9. Sidebar → 10. Project turnaround (`09-turnaround.md`, a new section: eyebrow `05 — Impact`, Contact becomes `06 — Contact`). For each: read its spec file, reference picture and source script, implement only the owned files listed in `PROMPTS.md`, then run the verification loop (section 4), then commit `redesign(<section>): …`.
+2. Hero → 3. About → 4. Skills → 5. Experience → 6. Projects → 7. Contact + footer → 8. /me → 9. Sidebar → 10. Project turnaround (`09-turnaround.md`, a new section: eyebrow `05 — Impact`, Contact becomes `06 — Contact`). For each: read its spec file, reference picture and source script, implement only the owned files listed in `PROMPTS.md`, then run the verification loop (section 4), then commit `redesign(<section>): …`. Last: 11. Logo (`10-logo.md`, icon only, no text next to it; replaces the old cursive S in the navbar and the favicon).
 10. **Final pass** (section 6) and write `docs/redesign/REPORT.md`, commit it.
 
 ## 4. Verification loop (run after EVERY section, in the browser, until green)
@@ -96,6 +97,7 @@ For the section:
 
 - [ ] `npx tsc --noEmit` and `npm run lint` pass.
 - [ ] "Compare layouts" / variant switcher gone from `/` and `/me`; `VariantSwitcher.tsx` deleted; query strings change nothing.
+- [ ] The new ring-S logo is in the navbar and the favicon, with no text beside it, and the old cursive S is gone (`10-logo.md` acceptance).
 - [ ] Sections 1–9 and the project turnaround section each passed their measurements and have a before/after screenshot path in the report.
 - [ ] No console errors on `/` and `/me`; no broken images; no horizontal scroll at 1920, 1280, 390.
 - [ ] Hover scroll preview, certificate modal, contact-form validation, sidebar avatar rule and nav scrolling all tested.

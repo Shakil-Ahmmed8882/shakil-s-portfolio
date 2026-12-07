@@ -17,6 +17,7 @@ SPEC/
   07-me.md          /me page ("More about me")
   08-sidebar.md     Profile sidebar (banner + overlapping avatar)
   09-turnaround.md  Project turnaround (new section between Projects and Contact)
+  10-logo.md        Logo: ring + S + orbit dot, icon only (navbar, favicon); files in logo/
   PROMPTS.md        this file
   reference/        approved pixel targets: hero-v1, about-a, skills-1, experience-2, projects-1, contact-4, me-1, sidebar-3 (.png, 1920×1080+)
   source/           the exact HTML/CSS that rendered each reference (*-variants.cjs)
@@ -41,6 +42,7 @@ One Codex session does all tasks **in order on one local branch `redesign/all`**
 | 07 | `07-me.md` | `src/modules/me/variants/v4/*` (new), `MeArea.tsx` | all else |
 | 08 | `08-sidebar.md` | `src/modules/shared/components/profile-sidebar/ProfileSidebarV4.tsx` (new), `ProfileSidebar.tsx`, `src/app/me/page.tsx` | all else |
 | 09 | `09-turnaround.md` | `src/modules/impact/*` (new), one line in `src/app/page.tsx` | all else |
+| 10 | `10-logo.md` | `Logo.tsx`, `DynamicFavicon.tsx`, `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png` (see file) | all else |
 
 `src/config/content.ts` and the navbar are read-only for everyone. Do not delete or rewrite the base, v1, v2, v3 variants.
 
