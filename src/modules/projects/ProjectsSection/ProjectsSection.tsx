@@ -7,7 +7,7 @@ import { content } from "@/config/content";
 export const ProjectsSection = () => {
   const t = content.projects;
   return (
-    <ParallaxSection id="projects" variant="accent" ghostTitle={content.ghost.projects}>
+    <ParallaxSection id="projects" variant="accent">
       <SectionHeader eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
       <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
         {projects.map((p, i) => (

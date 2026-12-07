@@ -8,7 +8,7 @@ export const ContactSection = () => {
   const t = content.contact;
 
   return (
-    <ParallaxSection id="contact" variant="tinted" ghostTitle={content.ghost.contact}>
+    <ParallaxSection id="contact" variant="tinted">
       <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 items-start">
         <div className="flex flex-col gap-8">
           <SectionHeader

@@ -7,7 +7,7 @@ export const SkillSection = () => {
   const t = content.skills;
 
   return (
-    <ParallaxSection id="skills" ghostTitle={content.ghost.skills}>
+    <ParallaxSection id="skills">
       <h2 className="font-display text-4xl pb-4 md:text-6xl font-semibold leading-loose tracking-tight">
         {t.title}
         <span className="text-primary"> {t.titleAccent} </span>

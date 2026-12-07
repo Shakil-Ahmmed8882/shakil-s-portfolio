@@ -246,12 +246,11 @@ const ProjectCard = ({ project }: { project: TProject }) => {
 export const ProjectsV4 = () => (
   <ParallaxSection
     id="projects"
-    ghostTitle={content.ghost.projects}
     className="py-[40px] md:py-[40px]"
   >
     <div>
       <p className="foam-eyebrow">{content.projects.eyebrow}</p>
-      <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-none tracking-[-.035em]">
+      <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
         Featured <span className="text-[hsl(var(--accent-primary))]">projects.</span>
       </h2>
       <p className="mt-[12px] max-w-[620px] text-[17px] leading-[1.6] text-[rgba(244,244,245,0.68)]">

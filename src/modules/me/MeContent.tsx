@@ -8,7 +8,7 @@ const t = content.me;
 const Proof = () => <div className="grid grid-cols-2 gap-3"><div className="glass-card rounded-xl p-4"><b className="font-display text-2xl">{content.hero.yearsValue}</b><p className="text-xs text-muted-foreground">{content.hero.yearsLabel}</p></div><div className="glass-card rounded-xl p-4"><b className="font-display text-2xl">{content.hero.projectsValue}</b><p className="text-xs text-muted-foreground">{content.hero.projectsLabel}</p></div></div>;
 const Portrait = () => <div className="relative aspect-[4/5] w-full max-w-[330px] overflow-hidden rounded-[2rem] border border-border/60"><Image src="/me/me.jpeg" alt={content.site.name} fill sizes="(max-width: 768px) 80vw, 330px" className="object-cover" priority /></div>;
 export const MeContent = ({ mode }: { mode: Mode }) => (
-  <ParallaxSection id="me" ghostTitle={content.ghost.me}>
+  <ParallaxSection id="me">
     <div className={mode === "v1" || mode === "v3" ? "grid items-center gap-10 md:grid-cols-[0.7fr_1.3fr]" : "grid items-center gap-10 md:grid-cols-[1.3fr_0.7fr]"}>
       {(mode === "v1" || mode === "v3") && <div className="order-2 md:order-1"><Portrait /></div>}
       <div className="order-1 space-y-6 md:order-2"><p className="text-xs uppercase tracking-widest text-primary">{t.eyebrow}</p><h1 className="font-display text-[clamp(2.6rem,5vw,4.8rem)] font-semibold leading-tight">{t.title}</h1><p className="max-w-[65ch] text-lg leading-relaxed text-muted-foreground">{t.intro}</p><Proof /></div>

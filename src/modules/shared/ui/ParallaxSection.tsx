@@ -17,12 +17,10 @@ type Props = {
   yOffset?: number;
   /* "plain" = transparent (hero-like), "tinted" = subtle surface bg, "accent" = accent-glow gradient */
   variant?: "plain" | "tinted" | "accent";
-  /* large background watermark word — cinematic, ultra-low opacity */
-  ghostTitle?: string;
 };
 
 export const ParallaxSection = (props: Props) => {
-  const { id, children, className, yOffset = 16, ghostTitle } = props;
+  const { id, children, className, yOffset = 16 } = props;
   const sectionRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
 
@@ -59,18 +57,6 @@ export const ParallaxSection = (props: Props) => {
       id={id}
       className={cn("relative w-full py-12 md:py-24 z-[10] scroll-mt-24 overflow-hidden", className)}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none select-none absolute left-0 top-4 z-[20]
-    font-display font-black uppercase whitespace-nowrap leading-none
-    text-foreground/[0.04] hidden md:block dark:text-foreground/[0.05] text-left overflow-visible"
-        style={{
-          fontSize: "clamp(8rem, 15vw, 15rem)",
-          filter: "blur(2px)",
-        }}
-      >
-        {ghostTitle}
-      </span>
       <div ref={innerRef} className="relative px-3 md:px-0">
         {children}
       </div>

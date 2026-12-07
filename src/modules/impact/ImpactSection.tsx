@@ -26,11 +26,11 @@ export const ImpactSection = () => {
   if (!selectedCase) return null;
 
   return (
-    <ParallaxSection id="impact" ghostTitle="Impact" className="!py-[40px] md:!py-[40px]">
+    <ParallaxSection id="impact" className="!py-[40px] md:!py-[40px]">
       <div className="w-full">
         <header>
           <p className="foam-eyebrow">05 — Impact</p>
-          <h2 id="impact-heading" className="mt-[16px] font-display text-[54px] font-semibold leading-[1.02] tracking-[-.035em]">
+          <h2 id="impact-heading" className="mt-[16px] font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
             Project <span className="text-[hsl(var(--accent-primary))]">turnaround.</span>
           </h2>
           <p className="mt-[12px] max-w-[640px] text-[17px] leading-[1.6] text-[rgba(244,244,245,0.68)]">

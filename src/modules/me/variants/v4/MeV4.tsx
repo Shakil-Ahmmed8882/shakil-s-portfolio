@@ -22,13 +22,12 @@ const ProofTile = ({ value, label }: { value: string; label: string }) => (
 export const MeV4 = () => (
   <ParallaxSection
     id="me"
-    ghostTitle={content.ghost.me}
     className="mt-[4.5px] py-[40px] md:py-[40px]"
   >
     <div className="grid grid-cols-1 items-center gap-[40px] xl:grid-cols-[1.25fr_1fr]">
       <div className="order-2 xl:order-1">
         <div className="foam-eyebrow">{t.eyebrow}</div>
-        <h1 className="mt-[16px] max-w-[760px] font-display text-[54px] font-semibold leading-[1.02] tracking-[-.035em]">
+        <h1 className="mt-[16px] max-w-[760px] font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
           {titleLead} <span className="text-primary">{titleAccent}</span>
         </h1>
         <p className="mt-[16px] max-w-[600px] text-[17px] leading-[1.6] text-foreground/70">

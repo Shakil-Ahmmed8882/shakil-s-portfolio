@@ -63,12 +63,11 @@ const CompactTile = ({ skill }: { skill: TSkill }) => (
 export const SkillsV4 = () => (
   <ParallaxSection
     id="skills"
-    ghostTitle={content.ghost.skills}
     className="py-[40px] md:py-[40px]"
   >
     <div>
       <p className="foam-eyebrow">{content.skills.eyebrow}</p>
-      <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-none tracking-[-.035em]">
+      <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
         {content.skills.title} {" "}
         <span className="text-[hsl(var(--accent-primary))]">
           {content.skills.titleAccent}
@@ -104,15 +103,9 @@ export const SkillsV4 = () => (
 
               <div className="relative z-[1]">
                 <header className="mb-[12px] flex items-center gap-[8px]">
-                  <span className="font-ui-mono text-[11px] leading-[normal] text-[hsl(var(--accent-primary))]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <h3 className="font-display text-[16px] font-semibold leading-[normal] tracking-[-.01em]">
                     {name}
                   </h3>
-                  <span className="ml-auto font-ui-mono text-[11px] leading-[normal] text-[rgba(244,244,245,0.4)]">
-                    {groupSkills.length}
-                  </span>
                 </header>
 
                 {medium ? (

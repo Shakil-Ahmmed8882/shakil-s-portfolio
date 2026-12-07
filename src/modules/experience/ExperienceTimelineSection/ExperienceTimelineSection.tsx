@@ -16,7 +16,7 @@ export const ExperienceTimelineSection = () => {
   const t = content.experience;
 
   return (
-    <ParallaxSection id="experience" variant="tinted" ghostTitle={content.ghost.experience}>
+    <ParallaxSection id="experience" variant="tinted">
       <SectionHeader eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
       <div className="mt-14 grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-20">
