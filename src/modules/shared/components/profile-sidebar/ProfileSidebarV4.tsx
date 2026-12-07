@@ -42,32 +42,7 @@ const socialIcons: Record<string, LucideIcon> = {
 
 export const ProfileSidebarV4 = ({ isMe }: { isMe: boolean }) => {
   const pathname = usePathname();
-  const [showPhoto, setShowPhoto] = useState(isMe);
   const [active, setActive] = useState(pathname === "/me" ? "" : "home");
-
-  useEffect(() => {
-    if (isMe) return;
-    const hero = document.getElementById("home");
-    if (!hero) return;
-
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setShowPhoto(hero.getBoundingClientRect().bottom <= 80));
-    };
-
-    update();
-    const observer = new IntersectionObserver(update, { threshold: 0 });
-    observer.observe(hero);
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [isMe]);
 
   useEffect(() => {
     const targets = sections
@@ -96,7 +71,7 @@ export const ProfileSidebarV4 = ({ isMe }: { isMe: boolean }) => {
   const contactHref = isMe ? "/#contact" : content.navbar.ctaHref;
 
   return (
-    <div className={`profile-sidebar profile-sidebar-v4${showPhoto ? " sidebar-photo-visible" : ""}`}>
+    <div className="profile-sidebar profile-sidebar-v4 sidebar-photo-visible">
       <aside
         aria-label="Profile sidebar"
         style={{
@@ -137,9 +112,6 @@ export const ProfileSidebarV4 = ({ isMe }: { isMe: boolean }) => {
               borderRadius: "50%",
               background: "conic-gradient(from 200deg, #17c9f0, rgba(23,201,240,.15), #17c9f0)",
               padding: 3,
-              opacity: showPhoto ? 1 : 0,
-              transform: showPhoto ? "none" : "translateY(6px) scale(.96)",
-              transition: "opacity 200ms ease, transform 200ms ease",
             }}
           >
             <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", border: "3px solid #0d0e11", borderRadius: "50%", background: "#0d0e11" }}>
