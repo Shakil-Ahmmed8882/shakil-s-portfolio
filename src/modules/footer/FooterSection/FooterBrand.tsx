@@ -9,7 +9,7 @@ export const FooterBrand = () => {
     <div className="flex flex-col gap-4 max-w-xs">
       <div className="flex items-center gap-2.5">
         <div className="flex h-9 w-9 items-center justify-center">
-          <Logo size={32} glow />
+          <Logo size={32} />
         </div>
         <span className="font-display text-base font-bold tracking-tight">
           {content.site.name}

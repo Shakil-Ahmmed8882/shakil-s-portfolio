@@ -1,110 +1,66 @@
-"use client";
-
-import { useId } from "react";
-
 type LogoProps = {
   size?: number;
-  /** Show the soft accent halo behind the glyph. Off in tight UI (favicon, footer). */
-  glow?: boolean;
   className?: string;
 };
 
+const ACCENT = "hsl(var(--accent-primary))";
+const INK = "#f4f4f5";
+const S_PATH = "M68 34C68 16 32 16 32 34C32 52 68 48 68 66C68 84 32 84 32 66";
+const RING_RADIUS = 40;
+const DOT_ANGLE = -48;
+
+type Geometry = {
+  ringOpacity: number;
+  ringWidth: number;
+  sWidth: number;
+  dotRadius: number;
+  tail: { span: number; segments: number; widthFrom: number; widthTo: number; opacityFrom: number; opacityTo: number };
+};
+
+// Large: thin ring, long soft tail. Small (navbar, sidebar banner): heavier strokes, shorter tail.
+const FULL: Geometry = { ringOpacity: 0.22, ringWidth: 2.5, sWidth: 8, dotRadius: 7.5, tail: { span: 95, segments: 32, widthFrom: 1, widthTo: 5, opacityFrom: 0.1, opacityTo: 0.85 } };
+const SMALL: Geometry = { ringOpacity: 0.38, ringWidth: 5, sWidth: 11, dotRadius: 10, tail: { span: 80, segments: 12, widthFrom: 3, widthTo: 8, opacityFrom: 0.35, opacityTo: 0.95 } };
+
+const point = (angle: number) => {
+  const rad = (angle * Math.PI) / 180;
+  return { x: +(50 + RING_RADIUS * Math.cos(rad)).toFixed(2), y: +(50 + RING_RADIUS * Math.sin(rad)).toFixed(2) };
+};
+
+const arc = (from: number, to: number) => {
+  const a = point(from);
+  const b = point(to);
+  return `M${a.x} ${a.y}A${RING_RADIUS} ${RING_RADIUS} 0 0 1 ${b.x} ${b.y}`;
+};
+
+const buildTail = ({ span, segments, widthFrom, widthTo, opacityFrom, opacityTo }: Geometry["tail"]) =>
+  Array.from({ length: segments }, (_, i) => {
+    const t = i / (segments - 1);
+    const from = DOT_ANGLE - span + (span * i) / segments;
+    const to = DOT_ANGLE - span + (span * (i + 1)) / segments + 0.25;
+    return { d: arc(from, to), width: widthFrom + (widthTo - widthFrom) * t, opacity: opacityFrom + (opacityTo - opacityFrom) * t };
+  });
+
+const TAILS = { full: buildTail(FULL.tail), small: buildTail(SMALL.tail) };
+const DOT = point(DOT_ANGLE);
+
 /**
- * Premium cursive "S" — fully theme-driven.
- * Stroke uses --accent-primary → --accent-glow gradient.
- * Halo uses --accent-primary at low opacity.
- * No hardcoded colors — flip --p-h and the logo follows.
+ * Ring + monoline S + accent dot with a comet tail. Icon only: never put a name next to it.
+ * Dark theme only, no background. The dot and tail follow --accent-primary.
+ * Mirrors docs/redesign/logo/logo-mark.svg (>= 40px) and logo-mark-small.svg (< 40px).
  */
-export const Logo = ({ size = 24, glow = true, className }: LogoProps) => {
-  // useId guarantees unique gradient ids when the logo renders multiple times on one page.
-  const uid = useId().replace(/:/g, "");
-  const gradId = `logo-grad-${uid}`;
-  const haloId = `logo-halo-${uid}`;
-  const glowId = `logo-glow-${uid}`;
+export const Logo = ({ size = 24, className }: LogoProps) => {
+  const isSmall = size < 40;
+  const g = isSmall ? SMALL : FULL;
+  const tail = isSmall ? TAILS.small : TAILS.full;
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 64 64"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      style={{ color: "hsl(var(--accent-primary))", display: "block" }}
-      aria-hidden
-    >
-      <defs>
-        <linearGradient id={gradId} x1="10%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stopColor="hsl(var(--accent-glow))" />
-          <stop offset="55%" stopColor="hsl(var(--accent-primary))" />
-          <stop offset="100%" stopColor="hsl(var(--accent-primary))" stopOpacity="0.85" />
-        </linearGradient>
-
-        <radialGradient id={haloId} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="hsl(var(--accent-primary))" stopOpacity="0.35" />
-          <stop offset="60%" stopColor="hsl(var(--accent-primary))" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="hsl(var(--accent-primary))" stopOpacity="0" />
-        </radialGradient>
-
-        <filter id={glowId} x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="0.7" />
-        </filter>
-      </defs>
-
-      {glow && <circle cx="32" cy="32" r="28" fill={`url(#${haloId})`} />}
-
-      {/* Soft under-stroke = depth halo */}
-      <path
-        d="M 46 18
-           C 46 12, 38 9, 30 9
-           C 21 9, 16 14, 16 20
-           C 16 26, 22 28, 30 30
-           C 39 32, 46 34, 46 42
-           C 46 50, 39 55, 30 55
-           C 22 55, 16 51, 14 45"
-        fill="none"
-        stroke="hsl(var(--accent-primary))"
-        strokeOpacity="0.25"
-        strokeWidth="6"
-        strokeLinecap="round"
-        filter={`url(#${glowId})`}
-      />
-
-      {/* Main cursive stroke */}
-      <path
-        d="M 46 18
-           C 46 12, 38 9, 30 9
-           C 21 9, 16 14, 16 20
-           C 16 26, 22 28, 30 30
-           C 39 32, 46 34, 46 42
-           C 46 50, 39 55, 30 55
-           C 22 55, 16 51, 14 45"
-        fill="none"
-        stroke={`url(#${gradId})`}
-        strokeWidth="3.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {/* Top swash flourish */}
-      <path
-        d="M 46 18 C 49 16, 52 16, 54 18"
-        fill="none"
-        stroke={`url(#${gradId})`}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-
-      {/* Bottom swash flourish */}
-      <path
-        d="M 14 45 C 11 47, 10 50, 12 53"
-        fill="none"
-        stroke={`url(#${gradId})`}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-
-      {/* Terminal dot — premium serif touch */}
-      <circle cx="54.4" cy="17.6" r="1.4" fill="hsl(var(--accent-primary))" />
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={{ display: "block" }} aria-hidden>
+      <circle cx="50" cy="50" r={RING_RADIUS} stroke={INK} strokeOpacity={g.ringOpacity} strokeWidth={g.ringWidth} />
+      {tail.map((segment) => (
+        <path key={segment.d} d={segment.d} stroke={ACCENT} strokeOpacity={segment.opacity} strokeWidth={segment.width} />
+      ))}
+      <path d={S_PATH} stroke={INK} strokeWidth={g.sWidth} strokeLinecap="round" />
+      <circle cx={DOT.x} cy={DOT.y} r={g.dotRadius} fill={ACCENT} />
     </svg>
   );
 };

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { content } from "@/config/content";
 import { socialLinks, type TSocial } from "@/modules/shared/data/socials";
+import { Logo } from "@/modules/shared/components/Logo";
 
 const socialIconSources: Partial<Record<TSocial["id"], string>> = {
   whatsapp: "/social-icons/whatsapp.svg",
@@ -63,9 +64,7 @@ export const FooterV4 = () => (
     <div className="foam-card min-h-[135px] px-[26px] py-[20px]">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-none items-center gap-[10px] font-display font-semibold">
-          <span className="text-[28px] leading-none text-primary" aria-hidden="true">
-            {content.site.name.charAt(0)}
-          </span>
+          <Logo size={32} />
           <span className="text-[20px] tracking-[-.02em]">{content.site.name}</span>
         </div>
 
@@ -104,7 +103,6 @@ export const FooterV4 = () => (
         <span>
           © {new Date().getFullYear()} {content.site.name}. {content.footer.rightsSuffix}
         </span>
-        <span>Built with intent · Next.js</span>
       </div>
     </div>
   </footer>
