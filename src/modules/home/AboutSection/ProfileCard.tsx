@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Github, Linkedin, Facebook, Mail, MessageCircle, X } from "lucide-react";
+import { Github, Linkedin, Facebook, Mail, X } from "lucide-react";
 import { socialLinks } from "@/modules/shared/data/socials";
 import { content } from "@/config/content";
 
@@ -18,7 +18,6 @@ const iconMap = {
   linkedin: Linkedin,
   facebook: Facebook,
   email: Mail,
-  whatsapp: MessageCircle,
   x: X,
 };
 

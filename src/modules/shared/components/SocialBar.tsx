@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Facebook, Mail, MessageCircle, X } from "lucide-react";
+import { Github, Linkedin, Facebook, Mail, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { socialLinks } from "@/modules/shared/data/socials";
 
@@ -9,7 +9,6 @@ const iconMap = {
   linkedin: Linkedin,
   facebook: Facebook,
   email: Mail,
-  whatsapp: MessageCircle,
   x: X,
 };
 

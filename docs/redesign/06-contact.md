@@ -9,9 +9,9 @@ Starts after Task 00 is merged. Read `RULES.md`. Target picture: `reference/cont
 ## Layout
 - Header: eyebrow `05 — Contact`, 54px title `Say <accent>hello</accent>`, description `I can help with full-stack web apps, production front ends and AI-assisted delivery.`
 - Email card (full width, glow top-right): mono label `Email me`, the address at 32px Space Grotesk/600, primary pill `Write an email ↗` (mailto).
-- Below, grid `1.4fr 1fr`, gap 14px: form card (Name + Email in two columns, Message textarea 120px, `Send message ↗` primary pill bottom-right; placeholders `Your name`, `you@domain.com`, `Tell me about your project, timeline, and goals…`) and an `Elsewhere` card with link rows (icon box 42px, label, `↗`): WhatsApp, LinkedIn, Facebook, GitHub.
-- Icons: `icons/social/{whatsapp,facebook,github}.svg` (white), LinkedIn uses existing `public/social-icons/linkedIn.png` (simple-icons dropped LinkedIn), email is a 1.8px-stroke envelope. Copy to `public/social-icons/` (never overwrite).
-- Footer (one-row card): brand `S Shakil Ahmmed`, quick links About · Skills · Experience · Projects · Contact · More about me, five icon buttons (36px) for WhatsApp, LinkedIn, Email, Facebook, GitHub; divider; bottom line `© 2026 Shakil Ahmmed. All rights reserved.` left and `Built with intent · Next.js` right (mono, uppercase). Keep the existing resume download reachable (sidebar button stays).
+- Below, grid `1.4fr 1fr`, gap 14px: form card (Name + Email in two columns, Message textarea 120px, `Send message ↗` primary pill bottom-right; placeholders `Your name`, `you@domain.com`, `Tell me about your project, timeline, and goals…`) and an `Elsewhere` card with link rows (icon box 42px, label, `↗`): LinkedIn, Facebook, GitHub. No WhatsApp (personal number, never public).
+- Icons: `icons/social/{facebook,github}.svg` (white), LinkedIn uses existing `public/social-icons/linkedIn.png` (simple-icons dropped LinkedIn), email is a 1.8px-stroke envelope. Copy to `public/social-icons/` (never overwrite).
+- Footer (one-row card): brand (logo + `Shakil Ahmmed`), quick links About · Skills · Experience · Projects · Contact · More about me, four icon buttons (36px) for LinkedIn, Email, Facebook, GitHub; divider; bottom line `© 2026 Shakil Ahmmed. All rights reserved.` (no WhatsApp anywhere). Keep the existing resume download reachable (sidebar button stays).
 
 ## Mobile
 Single column; footer links wrap.

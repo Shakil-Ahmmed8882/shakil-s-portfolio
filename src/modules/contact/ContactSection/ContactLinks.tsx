@@ -1,7 +1,7 @@
-import { Facebook, Github, Linkedin, Mail, MessageCircle, X } from "lucide-react";
+import { Facebook, Github, Linkedin, Mail, X } from "lucide-react";
 import { CONTACT_EMAIL, socialLinks } from "@/modules/shared/data/socials";
 
-const icons = { whatsapp: MessageCircle, linkedin: Linkedin, email: Mail, facebook: Facebook, github: Github, x: X };
+const icons = { linkedin: Linkedin, email: Mail, facebook: Facebook, github: Github, x: X };
 export const ContactLinks = ({ layout = "tiles" }: { layout?: "tiles" | "inline" | "list" }) => (
   <div className={layout === "inline" ? "flex flex-wrap gap-2" : layout === "list" ? "divide-y divide-border/60 border-y border-border/60" : "grid gap-2 sm:grid-cols-2"}>
     {socialLinks.filter((item) => item.href).map((item) => {

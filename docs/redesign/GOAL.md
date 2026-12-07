@@ -77,7 +77,7 @@ For the section:
 
 **5 Projects:** exactly 10 cards in 2 equal columns (±2px), gap 16px, card padding 14px, radius 20px, preview height 190px; each card has a label pill; no anchor with `href="#"` or empty `href`; the 3 real images (ACC, RestOS, HelpTech) render; the other 7 show the placeholder. **Hover test:** hover a card that has a preview image, wait 2 s: the inner image's computed `transform` translateY is no longer 0 and keeps changing (smooth auto-scroll); move the mouse away: it returns to 0. With `prefers-reduced-motion: reduce` emulated, it stays static.
 
-**6 Contact + footer:** title 54px; email card shows the address at 32px; below it a grid `1.4fr 1fr` gap 14px with the form (Name, Email, Message, `Send message`) and the `Elsewhere` card (WhatsApp, LinkedIn, Facebook, GitHub rows); the form still validates required fields (do not actually send); footer is a one-row card with brand, 6 quick links, 5 icon buttons and the two bottom text lines.
+**6 Contact + footer:** title 54px; email card shows the address at 32px; below it a grid `1.4fr 1fr` gap 14px with the form (Name, Email, Message, `Send message`) and the `Elsewhere` card (LinkedIn, Facebook, GitHub rows; no WhatsApp); the form still validates required fields (do not actually send); footer is a one-row card with brand (logo + name), 6 quick links, 4 icon buttons and the bottom copyright line.
 
 **7 /me:** `h1` 54px; hero split grid `1.25fr 1fr` gap 40px; portrait about 380×470, radius 24px, right-aligned; 6 block cards in 3 columns gap 14px (numbers 01–06); closing row with `Say hello`; the sidebar on this page shows the avatar.
 

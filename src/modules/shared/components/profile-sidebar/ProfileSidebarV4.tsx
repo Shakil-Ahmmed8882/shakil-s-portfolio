@@ -15,7 +15,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  MessageCircle,
+  
   Sparkles,
   UserRound,
   type LucideIcon,
@@ -33,7 +33,6 @@ const sections = [
 ];
 
 const socialIcons: Record<string, LucideIcon> = {
-  whatsapp: MessageCircle,
   linkedin: Linkedin,
   email: Mail,
   facebook: Facebook,

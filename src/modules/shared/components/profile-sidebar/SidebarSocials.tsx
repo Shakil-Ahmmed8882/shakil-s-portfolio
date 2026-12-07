@@ -1,11 +1,10 @@
-import { Facebook, Github, Linkedin, Mail, MessageCircle, X } from "lucide-react";
+import { Facebook, Github, Linkedin, Mail, X } from "lucide-react";
 import { sidebarSocialLinks } from "@/modules/shared/data/socials";
 
 const icons = {
   github: Github,
   linkedin: Linkedin,
   email: Mail,
-  whatsapp: MessageCircle,
   x: X,
   facebook: Facebook,
 };

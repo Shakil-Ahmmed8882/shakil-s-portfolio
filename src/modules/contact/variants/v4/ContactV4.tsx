@@ -5,7 +5,6 @@ import { ParallaxSection } from "@/modules/shared/ui/ParallaxSection";
 import { ContactForm } from "../../ContactSection/ContactForm";
 
 const socialIconSources: Partial<Record<TSocial["id"], string>> = {
-  whatsapp: "/social-icons/whatsapp.svg",
   linkedin: "/social-icons/linkedIn.png",
   facebook: "/social-icons/facebook.svg",
   github: "/social-icons/github.svg",

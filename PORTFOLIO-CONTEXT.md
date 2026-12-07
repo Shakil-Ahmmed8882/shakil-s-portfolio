@@ -16,7 +16,7 @@ Written 2026-12-06 from a long interview with Shakil. Follow the tasks in sectio
 
 - Goal: a portfolio that positions Shakil as an **AI-powered full-stack developer** so a recruiter gets a clear picture in seconds and wants to contact him.
 - Audience: mostly **recruiters**; also founders, CTOs and freelance clients (US-heavy).
-- What a visitor should do next, in priority order: download the résumé, message on WhatsApp / LinkedIn / email.
+- What a visitor should do next, in priority order: download the résumé, message on LinkedIn / email.
 - Context: AI-driven layoffs are happening. The portfolio must show a developer who owns the whole software lifecycle (planning, building, testing, shipping) and uses AI tools deliberately, with honest proof.
 
 ## 2. Positioning (use exactly)
@@ -36,12 +36,12 @@ Written 2026-12-06 from a long interview with Shakil. Follow the tasks in sectio
 - Name: **Shakil Ahmmed** (never "Md").
 - Location: Chittagong, Bangladesh. Remote.
 - Email: shakilahmmed8882@gmail.com
-- WhatsApp: **+880 1306-264331**, link `https://wa.me/8801306264331`
+- WhatsApp: **+880 1306-264331** — a personal number, never shown or linked publicly on the site.
 - LinkedIn: https://www.linkedin.com/in/shakil--ahmmed/
 - GitHub: https://github.com/Shakil-Ahmmed8882
 - Facebook: https://web.facebook.com/shakil.ahmmed.206406
 - X (Twitter): `[PLACEHOLDER]` no URL yet. Keep the icon in the data with an empty `href`; the UI already hides items without an `href`. Shakil will add it later.
-- **Contact links to show: WhatsApp, LinkedIn, Facebook, GitHub, Email (X when it exists).** Do **not** put Codeforces or LeetCode in contact links. Order is Codex's choice (suggest WhatsApp, LinkedIn, Email first).
+- **Contact links to show: LinkedIn, Facebook, GitHub, Email (X when it exists).** No WhatsApp link anywhere on the public site (personal number, misuse risk). Do **not** put Codeforces or LeetCode in contact links. Order is Codex's choice (suggest LinkedIn, Email first).
 - The existing contact form (`/api/contact`, Nodemailer) stays as is.
 - Résumé download: serve `D:/personal/get-job/job-applications/resumes/core/Fullstack-Developer.pdf` **unchanged** (copy it over `public/resume.pdf`).
 - Never mention working hours, availability or time zones.
@@ -165,8 +165,8 @@ Project rules:
 
 ### 5.7 Contact
 
-- Show WhatsApp, LinkedIn, Facebook, GitHub, Email; X appears only once its URL exists.
-- Keep the contact form and its copy. Update the sidebar socials in `src/modules/shared/data/socials.ts`: set WhatsApp `href` to `https://wa.me/8801306264331`, keep X with an empty `href`.
+- Show LinkedIn, Facebook, GitHub, Email; X appears only once its URL exists. No WhatsApp (personal number, never public).
+- Keep the contact form and its copy. Update the sidebar socials in `src/modules/shared/data/socials.ts`: no WhatsApp entry (personal number, never public), keep X with an empty `href`.
 - Contact copy (draft): short, friendly, one sentence about what he can help with (full-stack web apps, production front ends, AI-assisted delivery).
 
 ### 5.8 Learning now (About section and "Learn more about me")
@@ -233,7 +233,7 @@ For **each** of these 6 areas build **3 different layout versions**: Profile (He
 
 ## 10. Tasks (do them one by one, report after each)
 
-1. **Facts pass (shared data).** Update `content.ts`, `socials.ts`, `experiences.ts`, `projects.ts`, `skills.ts`, `ProfileCard`, `ProfileSidebar` stats and footer to match sections 2-5. Remove every "4+", "20+", "SCIC", "Machine Learning (Phitron)", "Anthropic" and Plan Pixel reference. Copy the résumé. Add the WhatsApp link. Run typecheck and lint.
+1. **Facts pass (shared data).** Update `content.ts`, `socials.ts`, `experiences.ts`, `projects.ts`, `skills.ts`, `ProfileCard`, `ProfileSidebar` stats and footer to match sections 2-5. Remove every "4+", "20+", "SCIC", "Machine Learning (Phitron)", "Anthropic" and Plan Pixel reference. Copy the résumé. Do not add a WhatsApp link. Run typecheck and lint.
 2. **Variant infrastructure.** `src/config/variants.ts`, the preview override, and a wrapper per area that renders `base` or `v1/v2/v3`.
 3. **Profile** variants (3).
 4. **Skills** variants (3), grouped as in 5.2.

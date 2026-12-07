@@ -4,7 +4,6 @@ import { socialLinks, type TSocial } from "@/modules/shared/data/socials";
 import { Logo } from "@/modules/shared/components/Logo";
 
 const socialIconSources: Partial<Record<TSocial["id"], string>> = {
-  whatsapp: "/social-icons/whatsapp.svg",
   linkedin: "/social-icons/linkedIn.png",
   facebook: "/social-icons/facebook.svg",
   github: "/social-icons/github.svg",
