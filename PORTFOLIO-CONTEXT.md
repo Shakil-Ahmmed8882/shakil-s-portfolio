@@ -49,7 +49,7 @@ Written 2026-12-06 from a long interview with Shakil. Follow the tasks in sectio
 ## 4. Existing design that must stay
 
 - Colour: cyan accent via CSS variables in `src/app/globals.css` (`--p-h: 190`). **Do not change any colour or theme variable.** Dark and light mode both keep working.
-- Keep exactly as they are: ghost watermark titles per section (`content.ghost`), `ParallaxSection`, parallax gallery hero background, `AmbientScene`, smooth scroll (Lenis), `ClickRipple`, spotlight cursor, magnetic buttons, scroll-reveal animations, the profile sidebar shell, the existing glass-card look.
+- Keep exactly as they are: `ParallaxSection`, parallax gallery hero background, `AmbientScene`, smooth scroll (Lenis), `ClickRipple`, spotlight cursor, magnetic buttons, scroll-reveal animations, the profile sidebar shell, the existing glass-card look.
 - Typography, layout, spacing, positioning and cleanliness are what the variants may change.
 - Fonts already loaded: Inter (sans) and Space Grotesk (display).
 - Optional icon source: `D:/personal/video-creation/video-editing-new/assets/icons/glass/` has 64 cyan/teal glass SVGs (ai-agent, api, brain, bug, chart, code, container, database, laptop, lightbulb, lightning, rocket, team, terminal, user and more). Copy **only the ones you use** into `public/icons/glass/`. Do not hotlink.
@@ -69,7 +69,7 @@ Site sections (sidebar order): **Profile** (Hero + About), **Skills**, **Experie
 - Site metadata: title `Shakil Ahmmed - AI-Powered Full-Stack Developer`; description: `AI-powered full-stack developer with 3+ years of hands-on experience building web applications.`
 - Footer tagline and `yearsHighlight`: use "3+ years". Delete every "4+ years" string.
 - About section "3 qualifications" (keep the structure, fix the content):
-  1. Communication & Collaboration `[STATED]`: works daily with designers, a tech lead, PM and QA in a remote Scrum team; guides new front-end teammates and interns; has talked with 1,000+ people on global platforms (Clubhouse, HelloTalk, Duolingo) `[REVIEW]`. **Remove** "3 companies, SCIC team".
+  1. Communication & Collaboration `[STATED]`: works daily with designers, a tech lead, PM and QA in a remote Scrum team; guides new front-end teammates and interns; has talked with 1,000+ people on global platforms (Clubhouse, HelloTalk, Duolingo) `[REVIEW]`. Keep "worked across 3 companies, SCIC team, project clients and active developer networks" (owner decision 2026-12-07).
   2. Problem Breakdown: thinks on paper, splits large features into small pieces, believes clarity is the key.
   3. Continuous Learning: see section 5.8.
 - Never write "Team Lead" as a title.
@@ -176,7 +176,8 @@ Project rules:
 - Scalable Databases with PostgreSQL (Stack Learner): in progress.
 - Deep-focus study sessions by Fahim Abdullah: keep this line `[REVIEW]`.
 - Finished: Data Structures & Algorithms (Phitron, 2026).
-- Remove: Phitron Machine Learning, Anthropic courses (he is not taking them now).
+- Learning list (owner decision 2026-12-07, replaces the old removal): Phitron Machine Learning (3rd semester), Next-Level AI-driven Software Engineering Bootcamp, Anthropic academic courses, deep-focus sessions by Fahim Abdullah. Show no status flags ("almost done", "in progress", "completed"). Course links will be supplied by the owner; `content.about.learning[].href` is empty until then.
+- Ghost watermark titles are removed from every section (owner decision 2026-12-07); parallax stays.
 
 ## 6. New route: "Learn more about me"
 
