@@ -61,10 +61,9 @@ export const Manifesto = () => {
           <div className="flex flex-col gap-4">
             <Label>{t.qualificationThreeLabel}</Label>
             <p>{t.qualificationThree}</p>
-            <p>{t.learningBootcamp}</p>
-            <p>{t.learningDatabase}</p>
-            <p>{t.learningFocus}</p>
-            <p>{t.learningFinished}</p>
+            {t.learning.map((item) => (
+              <p key={item.title}>{item.title} ({item.note})</p>
+            ))}
           </div>
         </Item>
       </div>

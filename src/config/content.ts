@@ -13,13 +13,15 @@ export const content = {
   },
   about: {
     eyebrow: "01 — Who I Am", title: "My top", titleAccent: "3 qualifications", titleSuffix: "include:",
-    qualificationOneLabel: "Communication & Collaboration", qualificationOne: "I work daily with designers, a tech lead, PM and QA in a remote Scrum team, and guide new front-end teammates and interns. I have spoken with 1,000+ people on Clubhouse, HelloTalk and Duolingo.",
-    qualificationTwoLabel: "Problem Breakdown", qualificationTwo: "I think on paper and split large features into small pieces. Clarity helps me build and test each part.",
-    qualificationThreeLabel: "Continuous Learning", qualificationThree: "I am exploring LLMs and RAG at a basic level, heading toward AI engineering.",
-    learningBootcamp: "Next Level AI-Driven Software Engineering Bootcamp (Programming Hero) — almost done.",
-    learningDatabase: "Scalable Databases with PostgreSQL (Stack Learner) — in progress.",
-    learningFocus: "Deep-focus study sessions by Fahim Abdullah.",
-    learningFinished: "Data Structures & Algorithms (Phitron, 2026) — completed.",
+    qualificationOneLabel: "Communication & Collaboration", qualificationOne: "I work daily with designers, a tech lead, PM and QA in a remote Scrum team, and guide new front-end teammates and interns.\nI have communicated with 1,000+ individuals across global platforms (Clubhouse, HelloTalk, Duolingo), and worked across 3 companies, the SCIC team, project clients and active developer networks.",
+    qualificationTwoLabel: "Problem Breakdown", qualificationTwo: "I think on paper. I decompose large features into smaller pieces. I strongly believe clarity is the key.\nI am capable of breaking work down into execution slices that can be followed, tracked, and iterated on with feedback.",
+    qualificationThreeLabel: "Continuous Learning", qualificationThree: "My highest priority is investing in myself to produce high-quality output. Here's what's on my list now:",
+    learning: [
+      { title: "Phitron Machine Learning", note: "3rd semester, after completing Data Structures, Algorithms & Problem Solving Club", href: "" },
+      { title: "Next-Level AI-driven Software Engineering Bootcamp", note: "Programming Hero", href: "" },
+      { title: "Anthropic academic courses", note: "for deeper LLM understanding", href: "" },
+      { title: "Deep focus study sessions", note: "by Fahim Abdullah, to learn complex things faster", href: "" },
+    ],
     profileFacts: ["3+ years hands-on experience", "Front-End Developer at SpaceCats Tech", "Complete Web Development, year-long course", "Full-Stack track, 10+ technologies", "Data Structures & Algorithms, Certificate of Recognition", "Problem solver, 188 solved"],
   },
   skills: { eyebrow: "02 — Capabilities", title: "Tech", titleAccent: "Stack", description: "The tools I plan, build, test and ship with." },
@@ -38,7 +40,6 @@ export const content = {
     ], closing: "Say hello",
   },
   footer: { tagline: "AI-powered full-stack developer with 3+ years of hands-on experience building web applications.", yearsHighlight: "3+ years", quickLinksLabel: "Quick Links", connectLabel: "Connect with me", rightsSuffix: "All rights reserved." },
-  ghost: { about: "Self", skills: "Skills", experience: "EX:", projects: "WORKs", contact: "Contact", me: "ME" },
 } as const;
 
 export type TContent = typeof content;
