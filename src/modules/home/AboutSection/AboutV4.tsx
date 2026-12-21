@@ -4,6 +4,19 @@ import { ParallaxSection } from "@/modules/shared/ui/ParallaxSection";
 
 type LearningItem = (typeof content.about.learning)[number];
 
+const emphasizedText = (text: string, phrases: readonly string[]) => {
+  const phrase = phrases.find((item) => text.includes(item));
+  if (!phrase) return text;
+  const start = text.indexOf(phrase);
+  return (
+    <>
+      {text.slice(0, start)}
+      <strong className="font-semibold text-[rgba(244,244,245,0.95)]">{phrase}</strong>
+      {text.slice(start + phrase.length)}
+    </>
+  );
+};
+
 const LearningList = ({ items }: { items: readonly LearningItem[] }) => (
   <ul className="mt-[18px] flex flex-col gap-[14px]">
     {items.map((item) => (
@@ -34,11 +47,13 @@ const QualificationCard = ({
   number,
   label,
   body,
+  emphasis,
   children,
 }: {
   number: string;
   label: string;
   body: string;
+  emphasis: readonly string[];
   children?: ReactNode;
 }) => (
   <article className="foam-card p-[26px_24px]">
@@ -48,9 +63,9 @@ const QualificationCard = ({
     <h3 className="mb-[14px] font-display text-[20px] font-semibold leading-[1.35] tracking-[-.01em] text-[hsl(var(--accent-primary))]">
       {label}
     </h3>
-    <div className="flex flex-col gap-[18px] text-[15.5px] leading-[2] text-[rgba(244,244,245,0.68)]">
+    <div className="flex flex-col gap-[12px] text-[15.5px] leading-[1.75] text-[rgba(244,244,245,0.68)]">
       {body.split("\n").map((line) => (
-        <p key={line}>{line}</p>
+        <p key={line}>{emphasizedText(line, emphasis)}</p>
       ))}
     </div>
     {children}
@@ -60,9 +75,9 @@ const QualificationCard = ({
 export const AboutV4 = () => {
   const about = content.about;
   const qualifications = [
-    { label: about.qualificationOneLabel, body: about.qualificationOne },
-    { label: about.qualificationTwoLabel, body: about.qualificationTwo },
-    { label: about.qualificationThreeLabel, body: about.qualificationThree, learning: about.learning },
+    { label: about.qualificationOneLabel, body: about.qualificationOne, emphasis: about.qualificationOneEmphasis },
+    { label: about.qualificationTwoLabel, body: about.qualificationTwo, emphasis: about.qualificationTwoEmphasis },
+    { label: about.qualificationThreeLabel, body: about.qualificationThree, emphasis: about.qualificationThreeEmphasis, learning: about.learning },
   ];
 
   return (
@@ -84,6 +99,7 @@ export const AboutV4 = () => {
               number={`${index + 1}`}
               label={item.label}
               body={item.body}
+              emphasis={item.emphasis}
             >
               {item.learning && <LearningList items={item.learning} />}
             </QualificationCard>

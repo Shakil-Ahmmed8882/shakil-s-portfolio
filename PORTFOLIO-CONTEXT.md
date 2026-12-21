@@ -1,5 +1,12 @@
 # PORTFOLIO-CONTEXT.md
 
+## Current approved copy update (2026-12-22)
+
+The owner approved the Phase 6 hero, new Selected Work section, and the three About qualifications. These scoped approvals supersede earlier hero positioning, CTA, About copy and four featured-project entries in this document. Read `src/config/content.ts` and `src/modules/projects/data/projects.ts` for their exact approved copy. Do not revert the new headline or three-year hands-on framing to an older AI-powered title or 3+ wording. Current title is Full-Stack Developer; AI is an active workflow and value proposition. Keep the mobile avatar above the intro, the desktop visual identity and existing designer assets, and no new theme or dependencies. Use the approved Full-Stack PDF served at `/resume.pdf`. The new Selected Work section comes after the hero, uses the four approved projects, and links to the existing full project grid; a complete project-detail experience is pending later approval.
+
+The new About copy is intentionally concise, keeps Shakil's phrasing, uses bold emphasis for the agreed evidence and qualifications, and excludes solved problem counts/ratings from the learning list (those belong in credentials). Keep the four approved Selected Work descriptions and explicit InHouse confidentiality and Thakiba in-development status. No employer repository, live or demo link. Do not use older ownership or unsupported endpoint/test/adoption figures in new copy. Do not extend these approvals to the remaining sections, case-study detail drawer, or production deployment.
+
+
 Single source of truth for rebuilding Shakil Ahmmed's portfolio (`shakil8882-portfolio.vercel.app`).
 Written 2026-12-06 from a long interview with Shakil. Follow the tasks in section 10 **in order**, one at a time.
 

@@ -4,6 +4,7 @@ import { AboutArea } from "@/modules/home/AboutSection/AboutArea";
 import { SkillsArea } from "@/modules/skill/SkillsArea";
 import { ExperienceArea } from "@/modules/experience/ExperienceArea";
 import { ProjectsArea } from "@/modules/projects/ProjectsArea";
+import { SelectedWorkV4 } from "@/modules/projects/variants/v4/SelectedWorkV4";
 import { ImpactSection } from "@/modules/impact/ImpactSection";
 import { ContactArea } from "@/modules/contact/ContactArea";
 import { FooterLayout } from "@/modules/footer/FooterLayout";
@@ -20,6 +21,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Var
           <NavbarLayout />
           <div className="mx-auto max-w-[1440px] px-4 md:px-6">
             <ProfileArea variant={selection.profile} />
+            <SelectedWorkV4 />
             <AboutArea variant={selection.about} />
             <SkillsArea variant={selection.skills} />
             <ExperienceArea variant={selection.experience} />

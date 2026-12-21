@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { content } from "@/config/content";
 import { ParallaxSection } from "@/modules/shared/ui/ParallaxSection";
 import { projectPreviewIds } from "@/modules/projects/data/previews";
-import { projects } from "@/modules/projects/data/projects";
+import { projects, selectedWork } from "@/modules/projects/data/projects";
 import type { TProject } from "@/modules/projects/data/projects";
 
 const projectSubtitle =
@@ -159,9 +159,11 @@ const ProjectCard = ({ project }: { project: TProject }) => {
   const [focused, setFocused] = useState(false);
   const inDevelopment = project.label === "In development";
   const links = projectLinks(project);
+  const isSelected = selectedWork.some(({ id }) => id === project.id);
 
   return (
     <article
+      id={`project-${project.id}`}
       tabIndex={0}
       aria-label={project.title}
       onPointerEnter={(event) => {
@@ -172,7 +174,7 @@ const ProjectCard = ({ project }: { project: TProject }) => {
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
-      className={`foam-card flex h-full min-w-0 flex-col gap-[14px] p-[14px] ${inDevelopment ? "foam-card--dashed" : ""}`}
+      className={`foam-card scroll-mt-28 flex h-full min-w-0 flex-col gap-[14px] p-[14px] ${inDevelopment ? "foam-card--dashed" : ""}`}
     >
       <ProjectPreview project={project} active={hovered || focused} />
       <div className="flex min-w-0 flex-1 flex-col gap-[10px] px-[6px] pb-[6px]">
@@ -189,12 +191,7 @@ const ProjectCard = ({ project }: { project: TProject }) => {
 
         <p
           className="text-[13.5px] leading-[1.6] text-[rgba(244,244,245,0.68)]"
-          style={{
-            display: "-webkit-box",
-            WebkitLineClamp: 3,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-          }}
+          style={isSelected ? undefined : { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}
         >
           {project.description}
         </p>
