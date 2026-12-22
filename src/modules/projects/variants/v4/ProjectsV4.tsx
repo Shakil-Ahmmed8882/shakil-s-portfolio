@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { content } from "@/config/content";
 import { ParallaxSection } from "@/modules/shared/ui/ParallaxSection";
 import { projectPreviewIds } from "@/modules/projects/data/previews";
-import { projects, selectedWork } from "@/modules/projects/data/projects";
+import { projects } from "@/modules/projects/data/projects";
 import type { TProject } from "@/modules/projects/data/projects";
+import { projectDetailById } from "@/modules/projects/data/projectDetails";
+import { ProjectDrawer } from "@/modules/projects/detail/ProjectDrawer";
 
 const projectSubtitle =
   "Company, client, personal and course work, each labelled honestly.";
@@ -18,7 +20,7 @@ const realProjectImage = (project: TProject) => {
   return project.image;
 };
 
-const ProjectPreview = ({ project, active }: { project: TProject; active: boolean }) => {
+const ProjectPreview = ({ project, active, className = "h-[190px]" }: { project: TProject; active: boolean; className?: string }) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const [canAnimate, setCanAnimate] = useState(false);
@@ -76,6 +78,7 @@ const ProjectPreview = ({ project, active }: { project: TProject; active: boolea
   const isScrolling = active && canAnimate && imageLayout.travel > 0;
   const initialLetters = project.title
     .split(" ")
+    .filter((word) => /^[A-Za-z0-9]/.test(word))
     .map((word) => word[0])
     .join("")
     .slice(0, 2);
@@ -90,7 +93,7 @@ const ProjectPreview = ({ project, active }: { project: TProject; active: boolea
   return (
     <div
       ref={frameRef}
-      className="relative h-[190px] overflow-hidden rounded-[14px] border border-[rgba(255,255,255,0.08)] bg-[#111]"
+      className={`relative shrink-0 overflow-hidden rounded-[14px] border border-[rgba(255,255,255,0.08)] bg-[#111] ${className}`}
     >
       {imageSource ? (
         <Image
@@ -107,6 +110,7 @@ const ProjectPreview = ({ project, active }: { project: TProject; active: boolea
           onError={handleImageError}
           className="absolute top-0"
           style={{
+            maxWidth: "none",
             left: imageLayout.width ? "50%" : "0",
             width: imageLayout.width ? `${imageLayout.width}px` : "100%",
             height: imageLayout.height ? `${imageLayout.height}px` : "100%",
@@ -134,9 +138,7 @@ const ProjectPreview = ({ project, active }: { project: TProject; active: boolea
             {initialLetters}
           </span>
           <span className="font-ui-mono text-[10px] leading-[normal] tracking-[.14em] text-[rgba(244,244,245,0.4)] uppercase">
-            {project.label === "In development"
-              ? "In development"
-              : "Preview coming soon"}
+            {project.inDevelopment ? "In development" : "Preview coming soon"}
           </span>
         </div>
       )}
@@ -154,12 +156,24 @@ const projectLinks = (project: TProject) =>
     { label: content.projects.apiLabel, href: project.api },
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
-const ProjectCard = ({ project }: { project: TProject }) => {
+type TCardSize = "large" | "side" | "grid";
+
+const cardClass =
+  "scroll-mt-28 flex min-w-0 flex-col rounded-[22px] border border-[rgba(255,255,255,0.09)] bg-[rgba(18,19,21,0.9)] p-[14px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]";
+
+const previewClass: Record<TCardSize, string> = {
+  large: "h-[220px] md:h-[300px]",
+  side: "h-[200px] md:h-[250px]",
+  grid: "h-[140px]",
+};
+
+const ProjectCard = ({ project, size, onOpen }: { project: TProject; size: TCardSize; onOpen: (id: string) => void }) => {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const inDevelopment = project.label === "In development";
   const links = projectLinks(project);
-  const isSelected = selectedWork.some(({ id }) => id === project.id);
+  const canOpen = projectDetailById(project.id)?.published === true;
+  const pillText = project.sub ? `${project.label} · ${project.sub}` : project.label;
+  const titleClass = size === "large" ? "text-[24px]" : size === "side" ? "text-[20px]" : "text-[17px]";
 
   return (
     <article
@@ -174,65 +188,53 @@ const ProjectCard = ({ project }: { project: TProject }) => {
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
-      className={`foam-card scroll-mt-28 flex h-full min-w-0 flex-col gap-[14px] p-[14px] ${inDevelopment ? "foam-card--dashed" : ""}`}
+      onClick={(event) => {
+        if (canOpen && !(event.target as HTMLElement).closest("a, button")) onOpen(project.id);
+      }}
+      onKeyDown={(event) => {
+        if (canOpen && event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          onOpen(project.id);
+        }
+      }}
+      className={`${cardClass} ${canOpen ? "cursor-pointer transition-colors hover:border-[rgba(23,201,240,0.28)]" : ""} h-full gap-[12px]`}
     >
-      <ProjectPreview project={project} active={hovered || focused} />
-      <div className="flex min-w-0 flex-1 flex-col gap-[10px] px-[6px] pb-[6px]">
-        <div className="flex items-center justify-between gap-[8px]">
-          <h3 className="min-w-0 font-display text-[19px] font-semibold leading-[normal] tracking-[-.01em]">
-            {project.title}
-          </h3>
-          <span
-            className={`shrink-0 whitespace-nowrap rounded-full border px-[9px] py-[3px] font-ui-mono text-[9.5px] leading-[normal] tracking-[.1em] uppercase ${inDevelopment ? "border-[rgba(255,200,87,0.3)] bg-[rgba(255,200,87,0.1)] text-[#ffc857]" : "border-[rgba(23,201,240,0.3)] bg-[rgba(23,201,240,0.12)] text-[hsl(var(--accent-primary))]"}`}
-          >
-            {project.label}
-          </span>
-        </div>
-
-        <p
-          className="text-[13.5px] leading-[1.6] text-[rgba(244,244,245,0.68)]"
-          style={isSelected ? undefined : { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}
+      <ProjectPreview project={project} active={hovered || focused} className={previewClass[size]} />
+      <div className={`flex min-w-0 flex-1 flex-col gap-[9px] px-[6px] pb-[4px]`}>
+        <h3 className={`font-display font-semibold leading-[1.25] tracking-[-.01em] ${titleClass}`}>{project.title}</h3>
+        <span
+          className={`self-start whitespace-nowrap rounded-full border px-[9px] py-[3px] font-ui-mono text-[9.5px] leading-[normal] tracking-[.07em] uppercase ${project.inDevelopment ? "border-[rgba(255,200,87,0.3)] bg-[rgba(255,200,87,0.08)] text-[#ffc857]" : "border-[rgba(23,201,240,0.4)] text-[hsl(var(--accent-primary))]"}`}
         >
+          {pillText}
+        </span>
+        <p className="text-[13px] leading-[1.6] text-[rgba(244,244,245,0.68)]">
           {project.description}
         </p>
-
-        {project.contribution && (
-          <p className="text-[12.5px] leading-[1.45] text-[hsl(var(--accent-primary))]">
-            {project.contribution}
-          </p>
+        {links.length === 0 && project.note && (
+          <p className="mt-auto pt-[4px] text-[12px] text-[rgba(244,244,245,0.55)]">{project.note}</p>
         )}
-
-        {project.tech.length > 0 && (
-          <ul className="flex flex-wrap gap-[6px]">
-            {project.tech.slice(0, 4).map((technology) => (
-              <li
-                key={technology}
-                className="whitespace-nowrap rounded-full border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.05)] px-[10px] py-[4px] text-[11px] leading-[normal] text-[rgba(244,244,245,0.75)]"
-              >
-                {technology}
-              </li>
-            ))}
-            {project.tech.length > 4 && (
-              <li className="whitespace-nowrap rounded-full border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.05)] px-[10px] py-[4px] text-[11px] leading-[normal] text-[rgba(244,244,245,0.75)]">
-                +{project.tech.length - 4}
-              </li>
-            )}
-          </ul>
-        )}
-
-        {links.length > 0 && (
-          <div className="mt-auto flex flex-wrap gap-[8px]">
+        {(links.length > 0 || canOpen) && (
+          <div className={`${links.length === 0 && project.note ? "" : "mt-auto"} flex flex-wrap gap-[8px] pt-[4px]`}>
             {links.map((link, index) => (
               <a
                 key={`${link.label}-${link.href}`}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-[4px] rounded-full border px-[12px] py-[6px] text-[12px] font-semibold leading-[normal] whitespace-nowrap ${index === 0 ? "border-[hsl(var(--accent-primary))] bg-[hsl(var(--accent-primary))] text-[#04181c]" : "border-[rgba(255,255,255,0.14)] text-[rgba(244,244,245,0.85)]"}`}
+                className={`inline-flex items-center gap-[4px] whitespace-nowrap rounded-full border px-[12px] py-[6px] text-[12px] font-semibold leading-[normal] ${index === 0 ? "border-[hsl(var(--accent-primary))] bg-[hsl(var(--accent-primary))] text-[#04252d]" : "border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.04)] text-[rgba(244,244,245,0.9)]"}`}
               >
                 {link.label} <span aria-hidden="true">↗</span>
               </a>
             ))}
+            {canOpen && (
+              <button
+                type="button"
+                onClick={() => onOpen(project.id)}
+                className="inline-flex items-center gap-[4px] whitespace-nowrap rounded-full border border-[rgba(23,201,240,0.4)] px-[12px] py-[6px] text-[12px] font-semibold leading-[normal] text-[hsl(var(--accent-primary))] transition-colors hover:bg-[rgba(23,201,240,0.1)]"
+              >
+                Details <span aria-hidden="true">↑</span>
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -240,25 +242,101 @@ const ProjectCard = ({ project }: { project: TProject }) => {
   );
 };
 
-export const ProjectsV4 = () => (
-  <ParallaxSection
-    id="projects"
-    className="py-[40px] md:py-[40px]"
-  >
-    <div>
-      <p className="foam-eyebrow">{content.projects.eyebrow}</p>
-      <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
-        Featured <span className="text-[hsl(var(--accent-primary))]">projects.</span>
-      </h2>
-      <p className="mt-[12px] max-w-[620px] text-[17px] leading-[1.6] text-[rgba(244,244,245,0.68)]">
-        {projectSubtitle}
-      </p>
+const PROJECT_PARAM = "project";
 
-      <div className="mt-[34px] grid grid-cols-1 gap-[16px] md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
+export const ProjectsV4 = () => {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [exiting, setExiting] = useState(false);
+  const pushedEntry = useRef(false);
+
+  const openProject = useCallback((id: string) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set(PROJECT_PARAM, id);
+    window.history.pushState(null, "", url);
+    pushedEntry.current = true;
+    setExiting(false);
+    setOpenId(id);
+  }, []);
+
+  const requestClose = useCallback(() => {
+    if (pushedEntry.current) {
+      pushedEntry.current = false;
+      window.history.back();
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.delete(PROJECT_PARAM);
+    window.history.replaceState(null, "", url);
+    setExiting(true);
+  }, []);
+
+  const finishClose = useCallback(() => {
+    setOpenId(null);
+    setExiting(false);
+  }, []);
+
+  // A shared link (?project=slug) opens the drawer on load. Back and forward open and close it with the same animation.
+  useEffect(() => {
+    const sync = () => {
+      const id = new URLSearchParams(window.location.search).get(PROJECT_PARAM);
+      if (id && projectDetailById(id)?.published) {
+        setExiting(false);
+        setOpenId(id);
+      } else {
+        pushedEntry.current = false;
+        setExiting(true);
+      }
+    };
+    const initial = new URLSearchParams(window.location.search).get(PROJECT_PARAM);
+    if (initial && projectDetailById(initial)?.published) setOpenId(initial);
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  const openProjectData = openId ? projects.find((item) => item.id === openId) : undefined;
+  const openDetail = openId ? projectDetailById(openId) : undefined;
+  const [featured, ...others] = projects;
+  const sideProjects = others.slice(0, 2);
+  const moreProjects = others.slice(2);
+
+  return (
+    <ParallaxSection id="projects" className="py-[40px] md:py-[40px]">
+      <div>
+        <h2 className="font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
+          Featured <span className="text-[hsl(var(--accent-primary))]">projects.</span>
+        </h2>
+        <p className="mt-[12px] max-w-[620px] text-[17px] leading-[1.6] text-[rgba(244,244,245,0.68)]">
+          {projectSubtitle}
+        </p>
+
+        <div className="mt-[26px] flex flex-col gap-[14px]">
+          <ProjectCard project={featured} size="large" onOpen={openProject} />
+          <div className="grid grid-cols-1 gap-[14px] md:grid-cols-2">
+            {sideProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} size="side" onOpen={openProject} />
+            ))}
+          </div>
+        </div>
+
+        <p className="mb-[10px] mt-[22px] font-ui-mono text-[11px] leading-[normal] tracking-[.16em] text-[rgba(244,244,245,0.5)] uppercase">
+          More projects
+        </p>
+        <div className="grid grid-cols-1 gap-[14px] md:grid-cols-2 lg:grid-cols-3">
+          {moreProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} size="grid" onOpen={openProject} />
+          ))}
+        </div>
       </div>
-    </div>
-  </ParallaxSection>
-);
+      {openProjectData && openDetail && (
+        <ProjectDrawer
+          key={openProjectData.id}
+          project={openProjectData}
+          detail={openDetail}
+          exiting={exiting}
+          onRequestClose={requestClose}
+          onExited={finishClose}
+        />
+      )}
+    </ParallaxSection>
+  );
+};
