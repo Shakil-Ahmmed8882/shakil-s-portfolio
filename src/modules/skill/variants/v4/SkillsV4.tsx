@@ -1,18 +1,13 @@
 import Image from "next/image";
 import { content } from "@/config/content";
-import { skillGroups, skills } from "@/modules/skill/data/skills";
-import type { TSkill } from "@/modules/skill/data/skills";
+import { skillGroupCaptions, skills } from "@/modules/skill/data/skills";
+import type { skillGroups, TSkill } from "@/modules/skill/data/skills";
 import { ParallaxSection } from "@/modules/shared/ui/ParallaxSection";
 
-const spanClasses = [
-  "lg:col-span-5",
-  "lg:col-span-7",
-  "lg:col-span-7",
-  "lg:col-span-5",
-  "lg:col-span-4",
-  "lg:col-span-4",
-  "lg:col-span-4",
-];
+type TGroupName = (typeof skillGroups)[number];
+
+const cardClass =
+  "rounded-[20px] border border-[rgba(255,255,255,0.09)] bg-[rgba(18,19,21,0.9)] p-[18px_20px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]";
 
 const SkillIcon = ({ skill, size }: { skill: TSkill; size: number }) => {
   const iconSrc = skill.darkIcon ?? skill.icon;
@@ -32,32 +27,70 @@ const SkillIcon = ({ skill, size }: { skill: TSkill; size: number }) => {
   );
 };
 
-const MediumTile = ({ skill }: { skill: TSkill }) => (
-  <div className="flex flex-col items-start gap-[9px] rounded-[14px] border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.04)] p-[11px]">
-    <SkillIcon skill={skill} size={26} />
-    <b className="text-[12.5px] font-semibold leading-[1.25]">{skill.name}</b>
-    {skill.note && (
-      <em className="-mt-1 not-italic text-[10.5px] leading-[normal] text-[rgba(244,244,245,0.5)]">
-        {skill.note}
-      </em>
+const groupSkills = (group: TGroupName) => skills.filter((skill) => skill.group === group);
+
+const GroupHeader = ({ name }: { name: TGroupName }) => (
+  <header className="mb-[12px]">
+    <h3 className="font-display text-[16px] font-semibold leading-[1.2] tracking-[-.01em]">{name}</h3>
+    {skillGroupCaptions[name] && (
+      <p className="mt-[4px] text-[11.5px] text-[rgba(244,244,245,0.5)]">{skillGroupCaptions[name]}</p>
     )}
+  </header>
+);
+
+const LogoTile = ({ skill }: { skill: TSkill }) => (
+  <div className="flex min-h-[92px] flex-col items-center justify-center gap-[8px] rounded-[14px] bg-[rgba(255,255,255,0.04)] px-[6px] py-[10px] text-center">
+    <SkillIcon skill={skill} size={40} />
+    <b className="text-[12px] font-semibold leading-[1.2]">{skill.name}</b>
+    {skill.note && <em className="-mt-[4px] not-italic text-[10.5px] text-[rgba(244,244,245,0.5)]">{skill.note}</em>}
   </div>
 );
 
-const CompactTile = ({ skill }: { skill: TSkill }) => (
-  <div className="flex items-center gap-[9px] rounded-[12px] border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.04)] py-[7px] pr-[12px] pl-[9px]">
-    <SkillIcon skill={skill} size={20} />
-    <span className="flex min-w-0 flex-col">
-      <b className="whitespace-nowrap text-[12.5px] font-medium leading-[normal]">
-        {skill.name}
-      </b>
-      {skill.note && (
-        <em className="mt-[2px] whitespace-nowrap text-[10.5px] not-italic leading-[normal] text-[rgba(244,244,245,0.5)]">
-          {skill.note}
-        </em>
-      )}
-    </span>
+const LogoCard = ({ name, columns }: { name: TGroupName; columns: string }) => (
+  <section className={cardClass}>
+    <GroupHeader name={name} />
+    <div className={`grid gap-[10px] ${columns}`}>
+      {groupSkills(name).map((skill) => (
+        <LogoTile key={skill.name} skill={skill} />
+      ))}
+    </div>
+  </section>
+);
+
+const MiniTile = ({ skill }: { skill: TSkill }) => (
+  <div className="flex flex-col items-center gap-[7px] rounded-[12px] bg-[rgba(255,255,255,0.04)] px-[6px] py-[12px] text-center">
+    <SkillIcon skill={skill} size={26} />
+    <b className="text-[11.5px] font-semibold leading-[1.2]">{skill.name}</b>
+    {skill.note && <em className="-mt-[3px] not-italic text-[10px] text-[rgba(244,244,245,0.5)]">{skill.note}</em>}
   </div>
+);
+
+const MiniCard = ({ name }: { name: TGroupName }) => (
+  <section className={`${cardClass} !p-[16px_18px]`}>
+    <GroupHeader name={name} />
+    <div className="grid grid-cols-2 gap-[8px]">
+      {groupSkills(name).map((skill) => (
+        <MiniTile key={skill.name} skill={skill} />
+      ))}
+    </div>
+  </section>
+);
+
+const ChipCard = ({ name }: { name: TGroupName }) => (
+  <section className={`${cardClass} !p-[16px_18px]`}>
+    <GroupHeader name={name} />
+    <div className="flex flex-wrap gap-[7px]">
+      {groupSkills(name).map((skill) => (
+        <div
+          key={skill.name}
+          className="inline-flex items-center gap-[7px] rounded-full border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.04)] py-[6px] pr-[11px] pl-[8px]"
+        >
+          <SkillIcon skill={skill} size={18} />
+          <b className="text-[12px] font-medium leading-[1.25]">{skill.name}</b>
+        </div>
+      ))}
+    </div>
+  </section>
 );
 
 export const SkillsV4 = () => (
@@ -66,8 +99,7 @@ export const SkillsV4 = () => (
     className="py-[40px] md:py-[40px]"
   >
     <div>
-      <p className="foam-eyebrow">{content.skills.eyebrow}</p>
-      <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
+      <h2 className="font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
         {content.skills.title} {" "}
         <span className="text-[hsl(var(--accent-primary))]">
           {content.skills.titleAccent}
@@ -77,54 +109,18 @@ export const SkillsV4 = () => (
         {content.skills.description}
       </p>
 
-      <div className="mt-[26px] grid grid-cols-1 gap-[14px] md:grid-cols-2 lg:grid-cols-12">
-        {skillGroups.map((name, index) => {
-          const groupSkills = skills.filter((skill) => skill.group === name);
-          const medium = index < 4;
-          const tileColumns = ["grid-cols-2", "grid-cols-4", "grid-cols-4", "grid-cols-3"];
-          const cardPadding = medium ? "p-[20px_22px]" : "p-[18px_20px]";
-          const cardStyle = index === 6 ? "foam-card foam-card--dashed" : "foam-card";
-
-          return (
-            <section
-              key={name}
-              className={`relative ${spanClasses[index]} ${cardStyle} ${cardPadding} ${index === 0 ? "overflow-hidden" : ""}`}
-            >
-              {index === 0 && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-[60px] -top-[60px] h-[240px] w-[240px]"
-                  style={{
-                    background:
-                      "radial-gradient(circle, hsl(var(--accent-primary)/.16), transparent 70%)",
-                  }}
-                />
-              )}
-
-              <div className="relative z-[1]">
-                <header className="mb-[12px] flex items-center gap-[8px]">
-                  <h3 className="font-display text-[16px] font-semibold leading-[normal] tracking-[-.01em]">
-                    {name}
-                  </h3>
-                </header>
-
-                {medium ? (
-                  <div className={`grid gap-[8px] ${tileColumns[index]}`}>
-                    {groupSkills.map((skill) => (
-                      <MediumTile key={skill.name} skill={skill} />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap gap-[8px]">
-                    {groupSkills.map((skill) => (
-                      <CompactTile key={skill.name} skill={skill} />
-                    ))}
-                  </div>
-                )}
-              </div>
-            </section>
-          );
-        })}
+      <div className="mt-[24px] grid items-start gap-[14px] lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="flex min-w-0 flex-col gap-[14px]">
+          <LogoCard name="Frontend" columns="grid-cols-3 sm:grid-cols-4" />
+          <LogoCard name="Backend" columns="grid-cols-3 sm:grid-cols-4" />
+          <LogoCard name="Databases & ORM" columns="grid-cols-3" />
+        </div>
+        <aside className="flex min-w-0 flex-col gap-[14px]">
+          <MiniCard name="AI-assisted engineering" />
+          <MiniCard name="Tools & Testing" />
+          <ChipCard name="Foundations" />
+          <ChipCard name="Learning now" />
+        </aside>
       </div>
     </div>
   </ParallaxSection>
