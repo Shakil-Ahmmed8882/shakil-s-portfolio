@@ -9,7 +9,6 @@ import {
   certificates,
   experiences,
   platformStats,
-  totalProblemsSolved,
 } from "@/modules/experience/data/experiences";
 import type {
   TCertificate,
@@ -58,6 +57,19 @@ const ExperienceMeta = ({ experience }: { experience: TExperience }) => {
   );
 };
 
+/* "\n" in a highlight marks a preferred line break. It applies from tablet up (md); on mobile the text wraps naturally. */
+const HighlightText = ({ text }: { text: string }) => (
+  <>
+    {text.split("\n").map((part, index) => (
+      <span key={part}>
+        {index > 0 && <br className="hidden md:inline" />}
+        {index > 0 && <span className="md:hidden"> </span>}
+        {part}
+      </span>
+    ))}
+  </>
+);
+
 const BulletList = ({ experience }: { experience: TExperience }) => (
   <ul className="mt-[14px] flex list-none flex-col gap-[9px] text-[14px] leading-[1.55] text-[rgba(244,244,245,0.74)]">
     {experience.highlights.map((highlight) => (
@@ -66,7 +78,7 @@ const BulletList = ({ experience }: { experience: TExperience }) => (
           aria-hidden="true"
           className="absolute left-0 top-[.62em] h-[6px] w-[6px] rounded-full bg-[hsl(var(--accent-primary))] opacity-80"
         />
-        {highlight}
+        <HighlightText text={highlight} />
       </li>
     ))}
   </ul>
@@ -169,17 +181,11 @@ const CertificateRow = ({
   </button>
 );
 
-const SideCardHeader = ({ count }: { count: number }) => (
-  <header className="mb-[14px] flex items-center gap-[8px]">
-    <span className="font-ui-mono text-[11px] leading-[normal] text-[hsl(var(--accent-primary))]">
-      05
-    </span>
+const SideCardHeader = ({ label }: { label: string }) => (
+  <header className="mb-[14px]">
     <h3 className="font-display text-[16px] font-semibold leading-[normal] tracking-[-.01em]">
-      {content.experience.certificates.label}
+      {label}
     </h3>
-    <span className="ml-auto font-ui-mono text-[11px] leading-[normal] text-[rgba(244,244,245,0.45)]">
-      {count}
-    </span>
   </header>
 );
 
@@ -195,8 +201,7 @@ export const ExperienceV4 = () => {
       className="py-[40px] md:py-[40px]"
     >
       <div>
-        <p className="foam-eyebrow">{content.experience.eyebrow}</p>
-        <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
+        <h2 className="font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
           {title.slice(0, titleSpace)}{" "}
           <span className="text-[hsl(var(--accent-primary))]">
             {title.slice(titleSpace + 1)}
@@ -214,18 +219,8 @@ export const ExperienceV4 = () => {
           </div>
 
           <div className="flex flex-col gap-[14px]">
-            <section className="foam-card p-[14px_18px]">
-              <p className="font-ui-mono text-[11px] leading-[normal] tracking-[.14em] text-[rgba(244,244,245,0.5)] uppercase">
-                {content.experience.cp.label}
-              </p>
-              <div className="mt-[6px] mb-[10px] flex items-baseline gap-[8px]">
-                <span className="font-display text-[30px] font-semibold leading-none tracking-[-.03em]">
-                  {totalProblemsSolved}
-                </span>
-                <span className="text-[13px] leading-[1.6] text-[rgba(244,244,245,0.68)]">
-                  {content.experience.cp.solvedSuffix}
-                </span>
-              </div>
+            <section className="foam-card p-[20px_22px]">
+              <SideCardHeader label={content.experience.cp.label} />
               <div className="flex flex-col gap-[8px]">
                 {platformStats.map((stat) => (
                   <PlatformTile key={stat.id} stat={stat} />
@@ -234,7 +229,7 @@ export const ExperienceV4 = () => {
             </section>
 
             <section className="foam-card p-[20px_22px]">
-              <SideCardHeader count={certificates.length} />
+              <SideCardHeader label={content.experience.certificates.label} />
               <div className="flex flex-col gap-[8px]">
                 {certificates.map((certificate) => (
                   <CertificateRow

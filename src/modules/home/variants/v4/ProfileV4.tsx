@@ -26,11 +26,7 @@ export const ProfileV4 = () => {
 
       <div className="relative z-20 min-w-0 flex-1 pb-10 pt-6 xl:order-1 xl:pt-0">
         <div className="w-full max-w-[560px]">
-          <p className="font-ui-mono text-[13px] leading-[normal] uppercase tracking-[.2em] text-[hsl(var(--accent-primary))]">
-            {content.site.name}
-          </p>
-
-          <h1 className="mt-[14px] font-display text-[clamp(26px,7vw,54px)] font-semibold leading-[1.12] tracking-[-.035em]">
+          <h1 className="font-display text-[clamp(26px,7vw,54px)] font-semibold leading-[1.12] tracking-[-.035em]">
             <span className="text-[hsl(var(--accent-primary))]">{titleAccent}</span> {titleRest.join(" ")}
           </h1>
 

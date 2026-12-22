@@ -1,12 +1,12 @@
 "use client";
 
+import { openEmailCompose } from "@/modules/shared/lib/email";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   ArrowDownToLine,
   ArrowUpRight,
-  BookOpenText,
   BriefcaseBusiness,
   Code2,
   Facebook,
@@ -135,6 +135,7 @@ export const ProfileSidebarV4 = ({ isMe }: { isMe: boolean }) => {
                 <a
                   key={item.id}
                   href={item.href}
+                  onClick={isEmail ? openEmailCompose : undefined}
                   aria-label={item.label}
                   target={isEmail ? undefined : "_blank"}
                   rel={isEmail ? undefined : "noopener noreferrer"}
@@ -146,23 +147,13 @@ export const ProfileSidebarV4 = ({ isMe }: { isMe: boolean }) => {
             })}
           </div>
 
-          <nav aria-label={content.sidebar.navLabel} style={{ display: "flex", flex: "0 0 auto", flexDirection: "column", marginTop: 16, borderTop: "1px solid rgba(255,255,255,.08)" }}>
+          <nav aria-label={content.sidebar.navLabel} style={{ display: "flex", flex: "1 1 auto", flexDirection: "column", justifyContent: "flex-start", gap: 0, minHeight: 0, margin: "14px 0 14px", borderTop: "1px solid rgba(255,255,255,.08)", paddingTop: 10 }}>
             {sections.map(({ id, number, Icon }, index) => (
               <SidebarNavLink key={id} href={pathname === "/me" ? `/#${id}` : `#${id}`} label={content.sidebar.navItems[index]} number={number} Icon={Icon} active={active === id} />
             ))}
-            <SidebarNavLink href="/me" label={content.navbar.meLabel} number="07" Icon={BookOpenText} active={pathname === "/me"} />
           </nav>
 
-          <div style={{ marginTop: 18 }}>
-            <p className="font-ui-mono" style={{ marginBottom: 8, color: "rgba(244,244,245,.56)", fontSize: 10, lineHeight: 1.2, letterSpacing: ".12em", textTransform: "uppercase" }}>{content.sidebar.breadthLabel}</p>
-            <ul style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: 0, padding: 0, listStyle: "none" }}>
-              {content.sidebar.breadth.map((item) => (
-                <li key={item} style={{ border: "1px solid rgba(255,255,255,.1)", borderRadius: 999, background: "rgba(255,255,255,.04)", padding: "5px 10px", color: "rgba(244,244,245,.78)", fontSize: 11, lineHeight: 1.2 }}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div style={{ display: "flex", flex: "0 0 auto", flexDirection: "column", gap: 10, marginTop: "auto" }}>
+          <div style={{ display: "flex", flex: "0 0 auto", flexDirection: "column", gap: 10, marginTop: 0 }}>
             <a href={content.hero.secondaryCtaHref} download style={{ display: "flex", height: 44, flex: "0 0 44px", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 14, background: "#17c9f0", boxShadow: "0 6px 22px -6px rgba(23,201,240,.55)", color: "#04181c", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
               <ArrowDownToLine size={16} aria-hidden="true" />{content.hero.secondaryCtaLabel}
             </a>
@@ -180,12 +171,29 @@ function SidebarNavLink({ href, label, number, Icon, active }: { href: string; l
   return (
     <a
       href={href}
-      aria-current={active ? (href === "/me" ? "page" : "location") : undefined}
-      style={{ display: "flex", height: 41, flex: "0 0 41px", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(255,255,255,.07)", color: active ? "#fff" : "rgba(244,244,245,.7)", fontSize: 14, fontWeight: active ? 600 : 400, textDecoration: "none" }}
+      aria-current={active ? "location" : undefined}
+      style={{
+        display: "flex",
+        minHeight: 36,
+        maxHeight: 44,
+        flex: "0 1 44px",
+        alignItems: "center",
+        gap: 12,
+        padding: "0 14px",
+        borderRadius: 14,
+        border: `1px solid ${active ? "rgba(23,201,240,.35)" : "transparent"}`,
+        background: active ? "linear-gradient(90deg, rgba(23,201,240,.24), rgba(23,201,240,.06) 70%, rgba(23,201,240,.02))" : "transparent",
+        boxShadow: active ? "inset 0 1px 0 rgba(255,255,255,.06)" : "none",
+        color: active ? "#fff" : "rgba(244,244,245,.7)",
+        fontSize: 14,
+        fontWeight: active ? 600 : 400,
+        textDecoration: "none",
+        transition: "background .2s ease, color .2s ease, border-color .2s ease",
+      }}
     >
       <Icon size={17} strokeWidth={1.8} color={active ? "#17c9f0" : "currentColor"} aria-hidden="true" />
       <span>{label}</span>
-      <span className="font-ui-mono" aria-hidden="true" style={{ marginLeft: "auto", color: active ? "#17c9f0" : "rgba(244,244,245,.5)", fontSize: active ? 14 : 9.5, lineHeight: 1 }}>{active ? "→" : number}</span>
+      <span className="font-ui-mono" aria-hidden="true" style={{ marginLeft: "auto", color: active ? "#17c9f0" : "rgba(244,244,245,.5)", fontSize: 9.5, lineHeight: 1 }}>{number}</span>
     </a>
   );
 }

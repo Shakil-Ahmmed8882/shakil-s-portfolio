@@ -1,17 +1,18 @@
 export type TExperience = { id: string; role: string; company: string; period: string; isCurrent?: boolean; logo?: string; highlights: string[] };
 export const experiences: TExperience[] = [
-  { id: "spacecats", role: "Front-End Developer", company: "SpaceCats Tech", period: "Mar 2025 — Present · Oro Valley, Arizona, US (Remote)", isCurrent: true, logo: "/inspiration/gk.png", highlights: [
-    "Build production Next.js / React / TypeScript apps on REST APIs for a US hospitality client.",
-    "Largest front-end contributor (about 46%) on a multi-role hotel operations platform covering scheduling, attendance, supplies and vendor bidding.",
-    "Work with designers, tech lead, PM and QA in a remote Scrum team; guide new front-end teammates and interns.",
-    "Use spec-driven development with Claude Code daily.",
+  { id: "spacecats", role: "Frontend Developer", company: "Space Cats", period: "Mar 2025 - Present · Remote", isCurrent: true, logo: "/inspiration/gk.png", highlights: [
+    "Restructured a multi-role hospitality operations frontend around\nshared architecture and role-based permissions.",
+    "Developed workforce scheduling, regional management,\nnotifications and real-time communication workflows.",
+    "Built guest marketplace and checkout frontend functionality,\nincluding persistent user state.",
+    "Restructured promotional pricing and discount workflows,\nand contributed to technical SEO.",
+    "Guide juniors and interns, coordinate feature requirements and\ncollaborate across development, design and QA teams.",
   ] },
-  { id: "radyan", role: "Full-Stack Developer", company: "Radyan-it Inc", period: "Aug 2024 — Jan 2025 · Irving, Texas, US (Remote)", highlights: [
-    "Built a Next.js job-seeker front end and Express.js / MongoDB REST APIs for résumé upload, NID verification and job matching.",
-    "Worked on Google and email authentication and database schema design.",
+  { id: "radyan", role: "Full-Stack Developer", company: "Radyan-IT Inc.", period: "Aug 2024 - Jan 2025 · Remote", highlights: [
+    "Developed candidate verification and job discovery\nworkflows to connect job seekers with relevant opportunities.",
+    "Worked across frontend development,\nbackend APIs and candidate data modelling.",
   ] },
-  { id: "cloudgen", role: "Front-End Developer", company: "CloudGen", period: "Feb 2024 — Jul 2024 · Dhaka", highlights: [
-    "Built responsive Next.js / Tailwind / TypeScript interfaces from Figma designs and integrated REST APIs.",
+  { id: "cloudgen", role: "Frontend Developer Intern", company: "CloudGen", period: "Feb 2024 - Jul 2024", highlights: [
+    "Developed web application interfaces with Next.js and TypeScript, integrating backend services.",
   ] },
 ];
 export type TCertificate = { id: string; title: string; issuer: string; year: string; detail: string; href: string; logo: string };

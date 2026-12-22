@@ -83,9 +83,7 @@ export const AboutV4 = () => {
   return (
     <ParallaxSection id="about" className="py-10 md:py-10">
       <div>
-        <p className="foam-eyebrow">{about.eyebrow}</p>
-
-        <h2 className="mt-4 font-display text-[54px] font-semibold leading-[1.15] tracking-[-.035em]">
+        <h2 className="font-display text-[54px] font-semibold leading-[1.15] tracking-[-.035em]">
           {about.title}
           <br />
           <span className="text-[hsl(var(--accent-primary))]">{about.titleAccent}</span>{" "}
