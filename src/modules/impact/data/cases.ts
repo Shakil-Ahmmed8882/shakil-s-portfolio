@@ -2,43 +2,101 @@ export type TCase = {
   id: string;
   title: string;
   context: string;
-  summary: string;
-  before: { big: string; label: string; bullets: string[] };
-  after: { stats: { value: string; label: string }[]; bullets: string[] };
-  how: { title: string; body: string }[];
+  before: { big: string; label?: string; bullets: string[] };
+  after: { stats: { value: string; label?: string }[]; bullets: string[]; note?: string };
 };
 
-// owner to confirm wording and whether "release" means production or staging
+// Content supplied by the owner. Add a case by adding one object; the tab row shows when there is more than one.
+// owner to confirm: the T-Food "70+" restaurant figure (self-reported, not supported by the evidence audit),
+// and the "3 developers" count for ACC.
 export const cases: TCase[] = [
   {
-    id: "01",
-    title: "Hotel Operations Platform",
-    context: "Company project · SpaceCats Tech",
-    summary: "~12 mo → 2 mo",
+    id: "t-food-bd",
+    title: "T-Food BD",
+    context: "Client project",
     before: {
-      big: "~12 mo",
-      label: "without a release",
+      big: "WordPress",
+      label: "Previous food ordering platform",
       bullets: [
-        "About 1 year without a release",
-        "Many roles and changing requirements",
-        "Project structure kept shifting",
+        "Existing WordPress-based business.",
+        "Growing requirements for restaurant and menu management.",
+        "Needed a custom application.",
       ],
     },
     after: {
-      stats: [
-        { value: "5", label: "modules in month one" },
-        { value: "~80%", label: "scope in 2 months" },
-      ],
+      stats: [{ value: "70+", label: "Restaurants, previously reported" }],
       bullets: [
-        "5 modules released in the first month",
-        "About 80% of the scope released in 2 months",
-        "Built with my team, spec-driven and AI-assisted",
+        "Custom TypeScript application.",
+        "PostgreSQL and Drizzle backend.",
+        "Restaurant, menu and administration workflows.",
+      ],
+      note: "With a teammate, rebuilt the platform across frontend and backend.",
+    },
+  },
+  {
+    id: "hotel-operations",
+    title: "Hotel Operations",
+    context: "Company project",
+    before: {
+      big: "Existing frontend",
+      bullets: [
+        "Application transitioning to multiple user roles.",
+        "Existing modules required restructuring.",
+        "Different operational and permission requirements.",
       ],
     },
-    how: [
-      { title: "Specs first", body: "Each module planned on paper before code." },
-      { title: "Small slices", body: "Big features split into shippable pieces." },
-      { title: "AI-assisted, human-checked", body: "AI tools for speed; we reviewed and tested what shipped." },
-    ],
+    after: {
+      stats: [{ value: "Multi-role architecture" }],
+      bullets: [
+        "Restructured Next.js frontend.",
+        "Permission-aware operational workflows.",
+        "Scheduling, regional management, notifications and real-time communication.",
+      ],
+      note: "Frontend restructuring and module development alongside the team.",
+    },
+  },
+  {
+    id: "acc",
+    title: "ACC",
+    context: "Client project",
+    before: {
+      big: "Client requirements",
+      bullets: [
+        "Branded digital presence.",
+        "Product catalog management.",
+        "Frontend and backend development requirements.",
+      ],
+    },
+    after: {
+      stats: [{ value: "3 developers", label: "Coordinated development team" }],
+      bullets: [
+        "Delivered the branded website.",
+        "Developed administrative product management.",
+        "Delegated responsibilities and handled client revisions.",
+      ],
+      note: "Client-facing product delivery and development team coordination.",
+    },
+  },
+  {
+    id: "hotel-booking",
+    title: "Hotel Booking",
+    context: "Company project",
+    before: {
+      big: "Existing booking platform",
+      bullets: [
+        "Existing coupon and discount functionality.",
+        "Room pricing and promotional requirements.",
+        "Location-specific content requirements.",
+      ],
+    },
+    after: {
+      stats: [{ value: "Expanded functionality" }],
+      bullets: [
+        "Restructured coupon and discount module.",
+        "API-driven promotional pricing.",
+        "City-specific content, sitemap updates and technical SEO.",
+      ],
+      note: "Frontend business functionality and search discoverability improvements.",
+    },
   },
 ];
