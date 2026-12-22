@@ -1,5 +1,6 @@
 "use client";
 
+import { openEmailCompose } from "@/modules/shared/lib/email";
 import { Github, Linkedin, Facebook, Mail, X } from "lucide-react";
 import { socialLinks } from "@/modules/shared/data/socials";
 import { content } from "@/config/content";
@@ -25,6 +26,7 @@ export const FooterConnect = () => {
             <a
               key={s.id}
               href={s.href}
+              onClick={s.id === "email" ? openEmailCompose : undefined}
               target={s.id === "email" ? undefined : "_blank"}
               rel="noreferrer"
               aria-label={s.label}

@@ -1,3 +1,6 @@
+"use client";
+
+import { openEmailCompose } from "@/modules/shared/lib/email";
 import { Facebook, Github, Linkedin, Mail, X } from "lucide-react";
 import { sidebarSocialLinks } from "@/modules/shared/data/socials";
 
@@ -18,6 +21,7 @@ export const SidebarSocials = () => (
         <a
           key={item.id}
           href={item.href}
+          onClick={isEmail ? openEmailCompose : undefined}
           aria-label={item.label}
           target={isEmail ? undefined : "_blank"}
           rel={isEmail ? undefined : "noopener noreferrer"}

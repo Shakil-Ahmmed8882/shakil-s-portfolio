@@ -1,3 +1,6 @@
+"use client";
+
+import { openEmailCompose } from "@/modules/shared/lib/email";
 import Image from "next/image";
 import { content } from "@/config/content";
 import { socialLinks, type TSocial } from "@/modules/shared/data/socials";
@@ -87,6 +90,7 @@ export const FooterV4 = () => (
             <a
               key={item.id}
               href={item.href}
+              onClick={item.id === "email" ? openEmailCompose : undefined}
               target={item.id === "email" ? undefined : "_blank"}
               rel={item.id === "email" ? undefined : "noreferrer"}
               aria-label={item.label}

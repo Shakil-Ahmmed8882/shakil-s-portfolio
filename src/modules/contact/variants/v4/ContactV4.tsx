@@ -1,3 +1,4 @@
+import { EmailLink } from "@/modules/shared/components/EmailLink";
 import Image from "next/image";
 import { content } from "@/config/content";
 import { CONTACT_EMAIL, socialLinks, type TSocial } from "@/modules/shared/data/socials";
@@ -58,8 +59,7 @@ export const ContactV4 = () => {
     >
       <div className="w-full">
         <header>
-          <div className="foam-eyebrow">{content.contact.eyebrow.replace(/^05/, "06")}</div>
-          <h2 className="mt-[16px] font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
+          <h2 className="font-display text-[54px] font-semibold leading-[1.12] tracking-[-.035em]">
             {titleParts[0]}{" "}
             <span className="text-primary">{titleParts.slice(1).join(" ")}</span>
           </h2>
@@ -82,15 +82,14 @@ export const ContactV4 = () => {
               Email me
             </div>
             <div className="mt-2 break-all font-display text-[clamp(18px,2.2vw,32px)] font-semibold leading-tight tracking-[-.02em] sm:break-normal">
-              {CONTACT_EMAIL}
+              <EmailLink>{CONTACT_EMAIL}</EmailLink>
             </div>
           </div>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
+          <EmailLink
             className="relative z-10 inline-flex h-[44px] flex-none items-center justify-center gap-[8px] rounded-full bg-primary px-[24px] text-[14px] font-semibold text-slate-950 shadow-[0_4px_20px_-4px_hsl(var(--accent-primary)/.45)] transition-[filter,transform] hover:brightness-110 active:scale-[.98]"
           >
             Write an email <span aria-hidden="true">↗</span>
-          </a>
+          </EmailLink>
         </div>
 
         <div className="mt-[14px] grid grid-cols-1 items-start gap-[14px] xl:grid-cols-[1.4fr_1fr]">

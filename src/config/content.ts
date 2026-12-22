@@ -10,7 +10,7 @@ export const content = {
     valueProposition: "Helping teams ship reliable software faster with AI.",
     description: "I'm a Full-Stack Developer with 3 years of hands-on experience building web applications for businesses, clients and engineering teams. Currently working as a Frontend Developer at Space Cats.",
     technologyLabels: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "MongoDB"],
-    primaryCtaLabel: "Selected Work", primaryCtaHref: "#selected-work", secondaryCtaLabel: "Download Résumé", secondaryCtaHref: "/resume.pdf",
+    primaryCtaLabel: "Selected Work", primaryCtaHref: "#selected-work", secondaryCtaLabel: "Download Resume", secondaryCtaHref: "/resume.pdf",
     location: "Chittagong, Bangladesh · Remote", yearsLabel: "Years hands-on", yearsValue: "3", projectsLabel: "Problems solved", projectsValue: "188", stackLabel: "How I work", stackValue: "Plan · Build · Test · Ship",
   },
   about: {

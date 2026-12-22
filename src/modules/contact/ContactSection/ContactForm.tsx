@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Send, User, Mail, MessageSquare } from "lucide-react";
 import { toast } from "sonner";
 import { content } from "@/config/content";
 
-type TFormState = { name: string; email: string; message: string };
-const initial: TFormState = { name: "", email: "", message: "" };
+type TFormState = { name: string; email: string; message: string; website: string };
+const initial: TFormState = { name: "", email: "", message: "", website: "" };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const ContactForm = () => {
   const [form, setForm] = useState<TFormState>(initial);
   const [submitting, setSubmitting] = useState(false);
+  const inFlight = useRef(false);
   const t = content.contact;
 
   const update = (key: keyof TFormState) =>
@@ -19,29 +21,45 @@ export const ContactForm = () => {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) {
+    if (inFlight.current) return;
+
+    const values = { ...form, name: form.name.trim(), email: form.email.trim(), message: form.message.trim() };
+    if (!values.name || !values.email || !values.message) {
       toast.error(t.formError);
       return;
     }
+    if (!EMAIL_PATTERN.test(values.email)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    inFlight.current = true;
     setSubmitting(true);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(values),
       });
 
       if (!response.ok) {
-        toast.error(t.formError);
-        setSubmitting(false);
+        // Entered values stay in the form so the visitor can retry. Only validation, duplicate
+        // and rate-limit replies are shown verbatim; delivery failures use the generic message.
+        let reason = "";
+        if ([400, 409, 429].includes(response.status)) {
+          const data = (await response.json().catch(() => null)) as { error?: string } | null;
+          reason = data?.error ?? "";
+        }
+        toast.error(reason || t.formError);
         return;
       }
 
       toast.success(t.formSuccess);
       setForm(initial);
-    } catch (error) {
+    } catch {
       toast.error(t.formError);
     } finally {
+      inFlight.current = false;
       setSubmitting(false);
     }
   };
@@ -88,6 +106,11 @@ export const ContactForm = () => {
         {submitting ? t.formSendingLabel : t.formSubmitLabel}
         <Send size={14} />
       </button>
+
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor="contact-website">Website</label>
+        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={update("website")} />
+      </div>
     </form>
   );
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { openEmailCompose } from "@/modules/shared/lib/email";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
@@ -201,6 +202,7 @@ export const ProfileCard = () => {
                 <motion.a
                   key={s.id}
                   href={s.href}
+                  onClick={s.id === "email" ? openEmailCompose : undefined}
                   target={s.id === "email" ? undefined : "_blank"}
                   rel="noreferrer"
                   aria-label={s.label}
