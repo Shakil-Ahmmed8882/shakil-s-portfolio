@@ -5,14 +5,22 @@ import { MobileMenu } from "./MobileMenu";
 import { Logo } from "@/modules/shared/components/Logo";
 import { content } from "@/config/content";
 import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { useNavbarSelector } from "./NavbarContext";
 
 export const NavbarContent = () => {
   const pathname = usePathname();
+  const { hidden, open } = useNavbarSelector();
   const { links } = content.navbar;
   const { secondaryCtaLabel, secondaryCtaHref } = content.hero;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 py-2 xl:sticky xl:inset-x-auto xl:top-0 xl:w-full">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 py-2 transition-transform duration-300 ease-out has-[:focus-visible]:translate-y-0 motion-reduce:transition-none xl:sticky xl:inset-x-auto xl:top-0 xl:w-full",
+        hidden && !open && "-translate-y-full"
+      )}
+    >
       <div className="mx-auto px-4 md:px-6 xl:max-w-[1440px]">
         <div className="flex h-[46px] items-center justify-between rounded-2xl border border-white/[0.12] bg-white/[0.06] px-3 shadow-[0_10px_30px_-12px_rgba(0,0,0,.6)] backdrop-blur-[20px]">
           <a
@@ -28,7 +36,6 @@ export const NavbarContent = () => {
             {links.map((l) => (
               <NavLink key={l.id} id={l.id} label={l.label} />
             ))}
-            <a href="/me" className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{content.navbar.meLabel}</a>
           </nav>
 
           {/* right controls */}

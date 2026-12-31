@@ -15,7 +15,7 @@ export const NavbarProvider = (props: TCommonProps) => {
 };
 
 export const useNavbarSelector = () => ({
-  scrolled: useContextSelector(Context, "Navbar", (s) => s.scrolled),
+  hidden: useContextSelector(Context, "Navbar", (s) => s.hidden),
   active: useContextSelector(Context, "Navbar", (s) => s.active),
   open: useContextSelector(Context, "Navbar", (s) => s.open),
   setOpen: useContextSelector(Context, "Navbar", (s) => s.setOpen),

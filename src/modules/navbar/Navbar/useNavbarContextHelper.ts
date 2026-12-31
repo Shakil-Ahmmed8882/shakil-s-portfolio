@@ -2,17 +2,26 @@
 
 import { useEffect, useState } from "react";
 
-const SECTIONS = ["home", "about", "skills", "experience", "projects", "contact"] as const;
+const SECTIONS = ["home", "about", "skills", "experience", "projects", "case-studies", "contact"] as const;
 export type TSectionId = (typeof SECTIONS)[number];
 
+const TOP_AREA = 80; // always visible this close to the top of the page
+const MIN_MOVE = 8; // ignore tiny scroll movements, so the bar doesn't flicker
+
 export const useNavbarContextHelper = () => {
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<TSectionId>("home");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
+    // Scrolling down hides the bar, scrolling up brings it back.
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > TOP_AREA && Math.abs(y - lastY) < MIN_MOVE) return;
+      setHidden(y > TOP_AREA && y > lastY);
+      lastY = y;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -41,7 +50,7 @@ export const useNavbarContextHelper = () => {
   }, []);
 
   return {
-    scrolled,
+    hidden,
     active,
     open,
     setOpen,

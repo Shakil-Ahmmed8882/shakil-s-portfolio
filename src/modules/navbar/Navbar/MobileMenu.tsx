@@ -62,7 +62,6 @@ export const MobileMenu = () => {
                 </a>
               ))}
               <a href={pathname === "/me" ? "/#contact" : "#contact"} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-sm text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{content.navbar.ctaLabel}</a>
-              <a href="/me" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-sm text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{content.navbar.meLabel}</a>
             </nav>
           </motion.div>
         )}
