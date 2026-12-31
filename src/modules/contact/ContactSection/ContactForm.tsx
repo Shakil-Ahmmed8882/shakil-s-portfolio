@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Send, User, Mail, MessageSquare } from "lucide-react";
 import { toast } from "sonner";
 import { content } from "@/config/content";
+import { MessageSentModal } from "./MessageSentModal";
 
 type TFormState = { name: string; email: string; message: string; website: string };
 const initial: TFormState = { name: "", email: "", message: "", website: "" };
@@ -12,7 +13,9 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const ContactForm = () => {
   const [form, setForm] = useState<TFormState>(initial);
   const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
   const inFlight = useRef(false);
+  const submitRef = useRef<HTMLButtonElement>(null);
   const t = content.contact;
 
   const update = (key: keyof TFormState) =>
@@ -54,14 +57,19 @@ export const ContactForm = () => {
         return;
       }
 
-      toast.success(t.formSuccess);
       setForm(initial);
+      setSent(true);
     } catch {
       toast.error(t.formError);
     } finally {
       inFlight.current = false;
       setSubmitting(false);
     }
+  };
+
+  const closeSent = () => {
+    setSent(false);
+    submitRef.current?.focus({ preventScroll: true });
   };
 
   const inputClass =
@@ -95,6 +103,7 @@ export const ContactForm = () => {
       </div>
 
       <button
+        ref={submitRef}
         type="submit"
         disabled={submitting}
         className="self-end inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-slate-950 transition-[filter,transform,box-shadow] duration-150 hover:brightness-110 hover:shadow-[0_8px_30px_-6px_hsl(var(--accent-primary)/0.6)] active:scale-[.96] disabled:opacity-60 disabled:pointer-events-none"
@@ -111,6 +120,8 @@ export const ContactForm = () => {
         <label htmlFor="contact-website">Website</label>
         <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={update("website")} />
       </div>
+
+      {sent ? <MessageSentModal onClose={closeSent} /> : null}
     </form>
   );
 };
