@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
-import { SmoothScrollProvider } from "@/modules/shared/scroll/SmoothScrollProvider";
+import { SmoothScroll } from "@/modules/shared/scroll/SmoothScroll";
 import { SocialBar } from "@/modules/shared/components/SocialBar";
 import { ClickRipple } from "@/modules/shared/effects/ClickRipple";
 import { Toaster } from "sonner";
@@ -40,12 +40,11 @@ export default function RootLayout(props: Props) {
       suppressHydrationWarning
     >
       <body className="font-sans">
-        <SmoothScrollProvider>
-          <SocialBar />
-          <ClickRipple />
-          <div className="relative z-10 overflow-x-clip">{children}</div>
-          <Toaster position="bottom-right" theme="dark" />
-        </SmoothScrollProvider>
+        <SmoothScroll />
+        <SocialBar />
+        <ClickRipple />
+        <div className="relative z-10 overflow-x-clip">{children}</div>
+        <Toaster position="bottom-right" theme="dark" />
       </body>
     </html>
   );
