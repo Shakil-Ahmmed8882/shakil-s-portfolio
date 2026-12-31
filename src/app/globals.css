@@ -74,14 +74,14 @@
   html {
     scrollbar-gutter: stable;
     scrollbar-width: thin;
-    scrollbar-color: hsl(var(--muted-foreground) / 0.18) transparent;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.7) hsl(var(--muted-foreground) / 0.1);
     font-size: 17px;
   }
 
-  ::-webkit-scrollbar        { width: 4px; height: 4px; }
-  ::-webkit-scrollbar-track  { background: transparent; }
-  ::-webkit-scrollbar-thumb  { background: hsl(var(--muted-foreground) / 0.18); border-radius: 999px; }
-  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.35); }
+  ::-webkit-scrollbar        { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track  { background: hsl(var(--muted-foreground) / 0.1); }
+  ::-webkit-scrollbar-thumb  { background: hsl(var(--muted-foreground) / 0.7); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
 
   body {
     @apply bg-background text-foreground antialiased;
