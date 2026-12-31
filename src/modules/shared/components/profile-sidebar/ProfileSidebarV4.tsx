@@ -9,19 +9,17 @@ import {
   ArrowUpRight,
   BriefcaseBusiness,
   Code2,
-  Facebook,
-  Github,
+  FileText,
   Grid2X2,
-  Linkedin,
   Mail,
   MapPin,
-  
   Sparkles,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
 import { content } from "@/config/content";
-import { sidebarSocialLinks } from "@/modules/shared/data/socials";
+import { FacebookLogo, GitHubLogo, GmailLogo, LinkedInLogo } from "@/modules/shared/components/SocialLogos";
+import { sidebarSocialLinks, type TSocialId } from "@/modules/shared/data/socials";
 
 const sections = [
   { id: "home", number: "01", Icon: UserRound },
@@ -29,14 +27,15 @@ const sections = [
   { id: "skills", number: "03", Icon: Code2 },
   { id: "experience", number: "04", Icon: BriefcaseBusiness },
   { id: "projects", number: "05", Icon: Grid2X2 },
-  { id: "contact", number: "06", Icon: Mail },
+  { id: "case-studies", number: "06", Icon: FileText },
+  { id: "contact", number: "07", Icon: Mail },
 ];
 
-const socialIcons: Record<string, LucideIcon> = {
-  linkedin: Linkedin,
-  email: Mail,
-  facebook: Facebook,
-  github: Github,
+const socialLogos: Partial<Record<TSocialId, () => JSX.Element>> = {
+  linkedin: LinkedInLogo,
+  email: GmailLogo,
+  facebook: FacebookLogo,
+  github: GitHubLogo,
 };
 
 export const ProfileSidebarV4 = ({ isMe }: { isMe: boolean }) => {
@@ -59,7 +58,7 @@ export const ProfileSidebarV4 = ({ isMe }: { isMe: boolean }) => {
           window.dispatchEvent(new CustomEvent("sidebar-section-change", { detail: visible.target.id }));
         }
       },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0 },
     );
 
     window.dispatchEvent(new CustomEvent("sidebar-section-change", { detail: "home" }));
@@ -126,10 +125,10 @@ export const ProfileSidebarV4 = ({ isMe }: { isMe: boolean }) => {
             </p>
           </div>
 
-          <div aria-label="Social links" style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", flex: "0 0 40px", marginTop: 18, overflow: "hidden", border: "1px solid rgba(255,255,255,.1)", borderRadius: 14, background: "rgba(255,255,255,.025)" }}>
-            {sidebarSocialLinks.filter((item) => item.href).map((item, index, links) => {
-              const Icon = socialIcons[item.id];
-              if (!Icon) return null;
+          <div role="group" aria-label="Social links" className="mt-[18px] flex flex-none justify-center gap-[14px]">
+            {sidebarSocialLinks.filter((item) => item.href).map((item) => {
+              const Logo = socialLogos[item.id];
+              if (!Logo) return null;
               const isEmail = item.href.startsWith("mailto:");
               return (
                 <a
@@ -139,15 +138,15 @@ export const ProfileSidebarV4 = ({ isMe }: { isMe: boolean }) => {
                   aria-label={item.label}
                   target={isEmail ? undefined : "_blank"}
                   rel={isEmail ? undefined : "noopener noreferrer"}
-                  style={{ display: "grid", minWidth: 0, height: 40, placeItems: "center", borderRight: index < links.length - 1 ? "1px solid rgba(255,255,255,.08)" : 0, color: "#f4f4f5" }}
+                  className="grid h-[42px] w-[42px] place-items-center rounded-full border border-white/10 bg-white/[.05] transition-colors hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <Logo />
                 </a>
               );
             })}
           </div>
 
-          <nav aria-label={content.sidebar.navLabel} style={{ display: "flex", flex: "1 1 auto", flexDirection: "column", justifyContent: "flex-start", gap: 0, minHeight: 0, margin: "14px 0 14px", borderTop: "1px solid rgba(255,255,255,.08)", paddingTop: 10 }}>
+          <nav aria-label={content.sidebar.navLabel} style={{ display: "flex", flex: "1 1 auto", flexDirection: "column", justifyContent: "flex-start", gap: "clamp(0px, calc((100vh - 640px) / 26), 9px)", minHeight: 0, margin: "clamp(12px, calc((100vh - 560px) / 11), 26px) 0 14px", borderTop: "1px solid rgba(255,255,255,.16)", paddingTop: "clamp(8px, calc((100vh - 560px) / 12), 22px)" }}>
             {sections.map(({ id, number, Icon }, index) => (
               <SidebarNavLink key={id} href={pathname === "/me" ? `/#${id}` : `#${id}`} label={content.sidebar.navItems[index]} number={number} Icon={Icon} active={active === id} />
             ))}
@@ -174,7 +173,7 @@ function SidebarNavLink({ href, label, number, Icon, active }: { href: string; l
       aria-current={active ? "location" : undefined}
       style={{
         display: "flex",
-        minHeight: 36,
+        minHeight: 30,
         maxHeight: 44,
         flex: "0 1 44px",
         alignItems: "center",

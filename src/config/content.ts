@@ -2,9 +2,9 @@
 export const content = {
   site: { name: "Shakil Ahmmed", role: "Full-Stack Developer", headline: "Full-Stack Developer | Next.js, Node.js | Helping teams ship reliable software faster with AI", metaTitle: "Shakil Ahmmed - Full-Stack Developer", metaDescription: "Full-Stack Developer with 3 years of hands-on experience building web applications for businesses, clients and engineering teams." },
   navbar: { logoLabel: "Shakil Ahmmed", ctaLabel: "Contact", ctaHref: "#contact", meLabel: "More about me", links: [
-    { id: "home", label: "Home" }, { id: "about", label: "About" }, { id: "skills", label: "Skills" }, { id: "experience", label: "Experience" }, { id: "projects", label: "Projects" },
+    { id: "home", label: "Home" }, { id: "about", label: "About" }, { id: "skills", label: "Skills" }, { id: "experience", label: "Experience" }, { id: "projects", label: "Projects" }, { id: "case-studies", label: "Case studies" },
   ] },
-  sidebar: { role: "Full-Stack Developer", statsLabel: "Hands-on experience and problems solved", navLabel: "Sections", contactLabel: "Get in touch", navItems: ["Profile", "About", "Skills", "Experience", "Projects", "Contact"], focusLabel: "My approach", focusSteps: ["Plan", "Build", "Test", "Ship"], currentLabel: "Current role", currentValue: "Front-End Developer", currentCompany: "Space Cats", breadthLabel: "Working across", breadth: ["Production front ends", "APIs and databases", "Testing and delivery"] },
+  sidebar: { role: "Full-Stack Developer", statsLabel: "Hands-on experience and problems solved", navLabel: "Sections", contactLabel: "Get in touch", navItems: ["Profile", "About", "Skills", "Experience", "Projects", "Case studies", "Contact"], focusLabel: "My approach", focusSteps: ["Plan", "Build", "Test", "Ship"], currentLabel: "Current role", currentValue: "Front-End Developer", currentCompany: "Space Cats", breadthLabel: "Working across", breadth: ["Production front ends", "APIs and databases", "Testing and delivery"] },
   hero: {
     title: "Full-Stack Developer.", titleAccent: "Full-Stack Developer.",
     valueProposition: "Helping teams ship reliable software faster with AI.",
