@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { content } from "@/config/content";
+import { caseStudyHref } from "@/modules/case-studies/data/caseStudies";
 import { ParallaxSection } from "@/modules/shared/ui/ParallaxSection";
 import { projectPreviewIds } from "@/modules/projects/data/previews";
 import { projects } from "@/modules/projects/data/projects";
 import type { TProject } from "@/modules/projects/data/projects";
 import { projectDetailById } from "@/modules/projects/data/projectDetails";
+import { projectStoryById } from "@/modules/projects/data/projectStories";
 import { ProjectDrawer } from "@/modules/projects/detail/ProjectDrawer";
 
 const projectSubtitle =
@@ -20,7 +22,7 @@ const realProjectImage = (project: TProject) => {
   return project.image;
 };
 
-const ProjectPreview = ({ project, active, className = "h-[190px]" }: { project: TProject; active: boolean; className?: string }) => {
+const ProjectPreview = ({ project, active }: { project: TProject; active: boolean }) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const [canAnimate, setCanAnimate] = useState(false);
@@ -93,7 +95,7 @@ const ProjectPreview = ({ project, active, className = "h-[190px]" }: { project:
   return (
     <div
       ref={frameRef}
-      className={`relative shrink-0 overflow-hidden rounded-[14px] border border-[rgba(255,255,255,0.08)] bg-[#111] ${className}`}
+      className="relative h-[200px] shrink-0 overflow-hidden rounded-[14px] border border-[rgba(255,255,255,0.08)] bg-[#111] md:h-[250px]"
     >
       {imageSource ? (
         <Image
@@ -138,13 +140,16 @@ const ProjectPreview = ({ project, active, className = "h-[190px]" }: { project:
             {initialLetters}
           </span>
           <span className="font-ui-mono text-[10px] leading-[normal] tracking-[.14em] text-[rgba(244,244,245,0.4)] uppercase">
-            {project.inDevelopment ? "In development" : "Preview coming soon"}
+            {projectDetailById(project.id)?.confidential ? "Confidential project" : project.inDevelopment ? "In development" : "Preview coming soon"}
           </span>
         </div>
       )}
     </div>
   );
 };
+
+const canOpenProject = (id: string) =>
+  Boolean(projectStoryById(id)) || projectDetailById(id)?.published === true;
 
 const projectLinks = (project: TProject) =>
   [
@@ -154,26 +159,18 @@ const projectLinks = (project: TProject) =>
     { label: content.projects.repoLabel, href: project.repo },
     { label: "Server", href: project.serverRepo },
     { label: content.projects.apiLabel, href: project.api },
+    { label: "Case study", href: caseStudyHref(project.id) },
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
-
-type TCardSize = "large" | "side" | "grid";
 
 const cardClass =
   "scroll-mt-28 flex min-w-0 flex-col rounded-[22px] border border-[rgba(255,255,255,0.09)] bg-[rgba(18,19,21,0.9)] p-[14px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]";
 
-const previewClass: Record<TCardSize, string> = {
-  large: "h-[220px] md:h-[300px]",
-  side: "h-[200px] md:h-[250px]",
-  grid: "h-[140px]",
-};
-
-const ProjectCard = ({ project, size, onOpen }: { project: TProject; size: TCardSize; onOpen: (id: string) => void }) => {
+const ProjectCard = ({ project, onOpen }: { project: TProject; onOpen: (id: string) => void }) => {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const links = projectLinks(project);
-  const canOpen = projectDetailById(project.id)?.published === true;
+  const canOpen = canOpenProject(project.id);
   const pillText = project.sub ? `${project.label} · ${project.sub}` : project.label;
-  const titleClass = size === "large" ? "text-[24px]" : size === "side" ? "text-[20px]" : "text-[17px]";
 
   return (
     <article
@@ -199,9 +196,9 @@ const ProjectCard = ({ project, size, onOpen }: { project: TProject; size: TCard
       }}
       className={`${cardClass} ${canOpen ? "cursor-pointer transition-colors hover:border-[rgba(23,201,240,0.28)]" : ""} h-full gap-[12px]`}
     >
-      <ProjectPreview project={project} active={hovered || focused} className={previewClass[size]} />
+      <ProjectPreview project={project} active={hovered || focused} />
       <div className={`flex min-w-0 flex-1 flex-col gap-[9px] px-[6px] pb-[4px]`}>
-        <h3 className={`font-display font-semibold leading-[1.25] tracking-[-.01em] ${titleClass}`}>{project.title}</h3>
+        <h3 className="font-display text-[20px] font-semibold leading-[1.25] tracking-[-.01em]">{project.title}</h3>
         <span
           className={`self-start whitespace-nowrap rounded-full border px-[9px] py-[3px] font-ui-mono text-[9.5px] leading-[normal] tracking-[.07em] uppercase ${project.inDevelopment ? "border-[rgba(255,200,87,0.3)] bg-[rgba(255,200,87,0.08)] text-[#ffc857]" : "border-[rgba(23,201,240,0.4)] text-[hsl(var(--accent-primary))]"}`}
         >
@@ -243,11 +240,16 @@ const ProjectCard = ({ project, size, onOpen }: { project: TProject; size: TCard
 };
 
 const PROJECT_PARAM = "project";
+const firstProjects = projects.slice(0, 6);
+const restProjects = projects.slice(6);
+const gridClass = "grid grid-cols-1 gap-[14px] md:grid-cols-2";
 
 export const ProjectsV4 = () => {
   const [openId, setOpenId] = useState<string | null>(null);
   const [exiting, setExiting] = useState(false);
   const pushedEntry = useRef(false);
+  const [showAll, setShowAll] = useState(false);
+  const restRef = useRef<HTMLDivElement>(null);
 
   const openProject = useCallback((id: string) => {
     const url = new URL(window.location.href);
@@ -279,7 +281,7 @@ export const ProjectsV4 = () => {
   useEffect(() => {
     const sync = () => {
       const id = new URLSearchParams(window.location.search).get(PROJECT_PARAM);
-      if (id && projectDetailById(id)?.published) {
+      if (id && canOpenProject(id)) {
         setExiting(false);
         setOpenId(id);
       } else {
@@ -288,16 +290,12 @@ export const ProjectsV4 = () => {
       }
     };
     const initial = new URLSearchParams(window.location.search).get(PROJECT_PARAM);
-    if (initial && projectDetailById(initial)?.published) setOpenId(initial);
+    if (initial && canOpenProject(initial)) setOpenId(initial);
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
 
   const openProjectData = openId ? projects.find((item) => item.id === openId) : undefined;
-  const openDetail = openId ? projectDetailById(openId) : undefined;
-  const [featured, ...others] = projects;
-  const sideProjects = others.slice(0, 2);
-  const moreProjects = others.slice(2);
 
   return (
     <ParallaxSection id="projects" className="py-[40px] md:py-[40px]">
@@ -309,29 +307,50 @@ export const ProjectsV4 = () => {
           {projectSubtitle}
         </p>
 
-        <div className="mt-[26px] flex flex-col gap-[14px]">
-          <ProjectCard project={featured} size="large" onOpen={openProject} />
-          <div className="grid grid-cols-1 gap-[14px] md:grid-cols-2">
-            {sideProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} size="side" onOpen={openProject} />
-            ))}
-          </div>
-        </div>
-
-        <p className="mb-[10px] mt-[22px] font-ui-mono text-[11px] leading-[normal] tracking-[.16em] text-[rgba(244,244,245,0.5)] uppercase">
-          More projects
-        </p>
-        <div className="grid grid-cols-1 gap-[14px] md:grid-cols-2 lg:grid-cols-3">
-          {moreProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} size="grid" onOpen={openProject} />
+        <div className={`${gridClass} mt-[26px]`}>
+          {firstProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} onOpen={openProject} />
           ))}
         </div>
+
+        {/* The other projects slide down once. After that the button is gone until the page is loaded again. */}
+        <div
+          id="more-projects"
+          ref={restRef}
+          className={`grid overflow-hidden transition-[grid-template-rows,opacity,visibility] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none ${showAll ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}
+        >
+          <div className="min-h-0">
+            <div className={`${gridClass} pt-[14px]`}>
+              {restProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} onOpen={openProject} />
+              ))}
+            </div>
+          </div>
+        </div>
+        {!showAll && (
+          <div className="mt-[22px] flex justify-center">
+            <button
+              type="button"
+              aria-expanded={false}
+              aria-controls="more-projects"
+              onClick={(event) => {
+                setShowAll(true);
+                // Keyboard users continue from the first new project, because the button disappears.
+                if (event.detail === 0) requestAnimationFrame(() => restRef.current?.querySelector<HTMLElement>("article")?.focus({ preventScroll: true }));
+              }}
+              className="inline-flex items-center gap-[8px] rounded-full border border-[rgba(23,201,240,0.4)] px-[22px] py-[11px] text-[14px] font-semibold text-[hsl(var(--accent-primary))] transition-colors hover:bg-[rgba(23,201,240,0.1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Show more <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        )}
       </div>
-      {openProjectData && openDetail && (
+      {openProjectData && (
         <ProjectDrawer
           key={openProjectData.id}
           project={openProjectData}
-          detail={openDetail}
+          detail={projectDetailById(openProjectData.id)}
+          story={projectStoryById(openProjectData.id)}
           exiting={exiting}
           onRequestClose={requestClose}
           onExited={finishClose}

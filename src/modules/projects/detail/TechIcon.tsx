@@ -8,6 +8,12 @@ const aliases: Record<string, string> = {
   "JWT & OAuth": "JWT & OAuth",
 };
 
+// Logos used in projects but not listed in the skills section.
+const extraIcons: Record<string, string> = {
+  NestJS: "/skill-icons/nestjs.svg",
+  OpenRouter: "/skill-icons/openrouter.svg",
+};
+
 const glyphPaths: Record<string, string> = {
   OAuth: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/>',
   NextAuth: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/>',
@@ -22,7 +28,7 @@ export const TechIcon = ({ name, size = 20 }: { name: string; size?: number }) =
   const lookup = aliases[name] ?? name;
   const skill = skills.find((item) => item.name.toLowerCase() === lookup.toLowerCase() && (item.darkIcon ?? item.icon));
 
-  const iconSrc = skill?.darkIcon ?? skill?.icon;
+  const iconSrc = skill?.darkIcon ?? skill?.icon ?? extraIcons[name];
 
   if (iconSrc) {
     return (
