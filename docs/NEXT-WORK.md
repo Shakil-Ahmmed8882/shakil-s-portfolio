@@ -50,7 +50,7 @@ Today each project card has link pills (Live, Demo, Video, Code, Server, API) bu
 - Open question for Shakil: the brief says "GitHub repository link (only client)". Confirm the meaning (probably: show the repo link only when one exists, and for client work only if he is allowed to share it). Default until he answers: show `repo` / `serverRepo` only when set, as today.
 
 **Implementation notes**
-- Reuse the existing modal pattern in `src/modules/experience/ExperienceTimelineSection/CertificateModal.tsx`: `createPortal`, `role="dialog"` + `aria-modal`, focus the close button on open, Tab focus trap, Esc to close, restore focus on close, `document.body.style.overflow = "hidden"`, and dispatch `portfolio-modal-scroll` (`"stop"` / `"start"`) so Lenis smooth scroll pauses.
+- Reuse the existing modal pattern in `src/modules/experience/ExperienceTimelineSection/CertificateModal.tsx`: `createPortal`, `role="dialog"` + `aria-modal`, focus the close button on open, Tab focus trap, Esc to close, restore focus on close, and lock the page with `document.documentElement.style.overflow = "hidden"` (the page uses the browser's own scrolling).
 - Card link pills must not trigger the drawer (keep `target="_blank"` links working). Only the "View details" button opens it.
 - Keep it in the v4 projects files (`src/modules/projects/variants/v4/`); new component for the drawer next to `ProjectsV4.tsx`. Update `docs/redesign/05-projects.md` with the new button and drawer.
 - No new dependencies. No colour, font or theme-variable changes (`--p-h: 190`; Inter / Space Grotesk / default mono only).

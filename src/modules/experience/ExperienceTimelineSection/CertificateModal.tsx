@@ -14,9 +14,10 @@ export const CertificateModal = ({ certificate, onClose }: { certificate: TCerti
   const [showThumbnail, setShowThumbnail] = useState(false);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.dispatchEvent(new CustomEvent("portfolio-modal-scroll", { detail: "stop" }));
+    // Lock <html>, not <body>: <html> has its own overflow rule, so a lock on <body> doesn't stop the page.
+    const root = document.documentElement;
+    const oldOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
     closeRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); onClose(); return; }
@@ -31,8 +32,7 @@ export const CertificateModal = ({ certificate, onClose }: { certificate: TCerti
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = oldOverflow;
-      window.dispatchEvent(new CustomEvent("portfolio-modal-scroll", { detail: "start" }));
+      root.style.overflow = oldOverflow;
       previous?.focus();
     };
   }, [onClose]);

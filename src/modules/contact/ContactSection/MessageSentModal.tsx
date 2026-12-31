@@ -10,16 +10,14 @@ export const MessageSentModal = ({ onClose }: { onClose: () => void }) => {
   const okRef = useRef<HTMLButtonElement>(null);
   const t = content.contact;
 
-  // Lock the page behind the popup. Lenis smooth scrolling is paused through the shared event.
+  // Lock the page behind the popup.
   useEffect(() => {
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
     root.style.overflow = "hidden";
-    window.dispatchEvent(new CustomEvent("portfolio-modal-scroll", { detail: "stop" }));
     okRef.current?.focus({ preventScroll: true });
     return () => {
       root.style.overflow = previousOverflow;
-      window.dispatchEvent(new CustomEvent("portfolio-modal-scroll", { detail: "start" }));
     };
   }, []);
 
