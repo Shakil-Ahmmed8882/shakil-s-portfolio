@@ -42,6 +42,30 @@ export const caseStudies = [
     cover: "/case-studies/content-automation.jpg",
     href: `${medium}/linkedin-worked-facebook-failed-designing-content-automation-system-around-failure-5e1308b78f82`,
   },
+  {
+    id: "help-tech",
+    name: "HelpTech",
+    summary: "Community for technical writing",
+    description: "People publish posts, vote, comment and follow the writers they like, and some posts are for premium members. I designed and built all of it, then redesigned the screens in 2026.",
+    cover: "/case-studies/help-tech.jpg",
+    href: `${medium}/one-vote-three-records-keeping-helptechs-data-consistent-ac0aacab70d9`,
+  },
+  {
+    id: "fixitnow",
+    name: "FixMate",
+    summary: "Marketplace for booking technicians",
+    description: "Customers book plumbers, electricians and other technicians, pay online and follow the job until it's finished. I designed and built all of it, with payments in test mode.",
+    cover: "/case-studies/fixmate.jpg",
+    href: `${medium}/who-can-move-a-booking-designing-the-life-of-a-job-in-fixmate-d6cde3df8670`,
+  },
+  {
+    id: "acc",
+    name: "ACC",
+    summary: "Product website for a luxury brand",
+    description: "Visitors browse and search four collections, and the client manages the products. I coordinated the team and built the dashboard, search and most of the product API.",
+    cover: "/case-studies/acc.jpg",
+    href: `${medium}/one-product-record-behind-every-page-how-my-team-built-a-luxury-brands-website-fc1b29b947d4`,
+  },
 ] as const;
 
 export type TCaseStudy = (typeof caseStudies)[number];
